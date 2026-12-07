@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" role="img" aria-label="شعار مرجع CCNA 200-301">
+  <defs>
+    <linearGradient id="logo-r-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07192f" />
+      <stop offset="100%" stop-color="#0c4a6e" />
+    </linearGradient>
+    <linearGradient id="logo-r-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#00bceb" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#logo-r-bg)" />
+  <circle cx="32" cy="32" r="23" fill="#0b2948" stroke="url(#logo-r-ring)" stroke-width="3" />
+
+  <g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="35" y1="29" x2="45" y2="19" />
+    <polyline points="38.5,19 45,19 45,25.5" />
+
+    <line x1="29" y1="35" x2="19" y2="45" />
+    <polyline points="25.5,45 19,45 19,38.5" />
+
+    <line x1="19" y1="19" x2="29" y2="29" />
+    <polyline points="29,22.5 29,29 22.5,29" />
+
+    <line x1="45" y1="45" x2="35" y2="35" />
+    <polyline points="35,41.5 35,35 41.5,35" />
+  </g>
+
+  <circle cx="32" cy="32" r="3" fill="#38bdf8" />
+</svg>
