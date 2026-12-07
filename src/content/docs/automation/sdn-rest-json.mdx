@@ -1,0 +1,48 @@
+---
+title: الأتمتة و SDN وواجهات REST APIs وصيغة JSON (Automation & Programmability)
+description: شرح عربي موثّق للمعمارية المعتمدة على وحدة التحكم (SDN) وواجهات REST APIs (RFC 9110) وصيغة JSON (RFC 8259) وأدوات Ansible و Terraform.
+examTopics:
+  - '6.1'
+  - '6.2'
+  - '6.3'
+  - '6.5'
+  - '6.6'
+  - '6.7'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-9110
+    tier: 1
+    section: STD 97 Section 9 (HTTP Methods — GET, POST, PUT, DELETE)
+    url: https://www.rfc-editor.org/rfc/rfc9110
+  - id: rfc-8259
+    tier: 1
+    section: STD 90 Section 3–7 (JSON Objects, Arrays & Values)
+    url: https://www.rfc-editor.org/rfc/rfc8259
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Domain 6.0 (Automation and Programmability — Topics 6.1–6.7)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { RestJsonExplorer } from '@/features/automation/components/RestJsonExplorer';
+
+## الشبكات التقليدية مقابل الشبكات المعتمدة على وحدة التحكم (<bdi dir="ltr">Controller-Based / SDN</bdi>)
+
+- **الشبكة التقليدية**: يحتوي كل جهاز على <bdi dir="ltr">Control Plane</bdi> و<bdi dir="ltr">Data Plane</bdi> محليين، وتُدار الأجهزة جهازاً تلو الآخر عبر <bdi dir="ltr">CLI</bdi>.
+- **الشبكة المعتمدة على وحدة التحكم (<bdi dir="ltr">SDN</bdi>)**: تفصل <bdi dir="ltr">Control Plane</bdi> مركزياً داخل وحدة تحكم (مثل <bdi dir="ltr">Cisco Catalyst Center / DNA Center</bdi>):
+  - **<bdi dir="ltr">Northbound APIs (NBIs)</bdi>**: واجهات <bdi dir="ltr">REST</bdi> بين وحدة التحكم والتطبيقات أو البرامج النصية العليا.
+  - **<bdi dir="ltr">Southbound APIs (SBIs)</bdi>**: واجهات بين وحدة التحكم وأجهزة الشبكة (مثل <bdi dir="ltr">NETCONF / RESTCONF / OpenFlow / SSH</bdi>).
+  - **<bdi dir="ltr">Underlay / Overlay / Fabric</bdi>**: الـ <bdi dir="ltr">Underlay</bdi> هو البنية الفيزيائية للتوصيل، والـ <bdi dir="ltr">Overlay</bdi> هو الشبكة المنطقية الافتراضية المبنية فوقه (مثل <bdi dir="ltr">VXLAN</bdi>)، ومجموعهما يشكّل الـ <bdi dir="ltr">Fabric</bdi>.
+
+## المستكشف التفاعلي: <bdi dir="ltr">REST API (CRUD)</bdi> وصيغة <bdi dir="ltr">JSON</bdi>
+
+<RestJsonExplorer client:visible />
+
+## أدوات إدارة الإعدادات (<bdi dir="ltr">Ansible</bdi> و <bdi dir="ltr">Terraform</bdi>)
+
+- **<bdi dir="ltr">Ansible</bdi>**: أداة أتمتة **بدون عميل (<bdi dir="ltr">Agentless</bdi>)** تعمل عبر <bdi dir="ltr">SSH</bdi> أو <bdi dir="ltr">API</bdi>، وتستخدم ملفات <bdi dir="ltr">Playbooks</bdi> مكتوبة بصيغة <bdi dir="ltr">YAML</bdi> بنموذج **دفع (<bdi dir="ltr">Push</bdi>)**.
+- **<bdi dir="ltr">Terraform</bdi>**: أداة تصريحية (<bdi dir="ltr">Declarative Infrastructure as Code</bdi>) لإنشاء وإدارة البنية التحتية السحابية والشبكية عبر ملفات <bdi dir="ltr">HCL</bdi> مع حفظ الحالة (<bdi dir="ltr">State File</bdi>).

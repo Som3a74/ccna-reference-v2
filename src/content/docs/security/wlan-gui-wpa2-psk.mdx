@@ -1,0 +1,23 @@
+---
+title: '5.10 إعداد WLAN عبر الواجهة الرسومية باستخدام WPA2 PSK'
+description: خطوات ضبط وتوثيق شبكة لاسلكية مؤمّنة بـ WPA2-PSK (AES) عبر واجهة Cisco WLC الرسومية.
+examTopics:
+  - '5.10'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 5.10 (Configure and verify WLAN within the GUI using WPA2 PSK)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## خطوات ضبط <bdi dir="ltr">WPA2 PSK</bdi> في واجهة <bdi dir="ltr">WLC GUI</bdi>
+1. افتح تبويب **`WLANs`** واختر الـ `WLAN` المطلوبة (أو أنشئ واحدة جديدة واربطها بالـ `VLAN` المناسبة).
+2. انتقل إلى **`Security → Layer 2`** واختر `Layer 2 Security: WPA+WPA2`.
+3. ضمن **`WPA+WPA2 Parameters`**: فعّل `WPA2 Policy` واختر تشفير **`WPA2 Encryption: AES`** (ولا تفعّل `TKIP`).
+4. ضمن **`Authentication Key Management`**: فعّل **`PSK`**، واختر `PSK Format: ASCII` ثم أدخل المفتاح المشترك القوي (`Pre-Shared Key`).
+5. احفظ عبر **`Apply`** وتحقق من حالة الـ `WLAN` (`Enabled`) ومن اتصال العميل بنجاح في تبويب **`Monitor → Clients`**.

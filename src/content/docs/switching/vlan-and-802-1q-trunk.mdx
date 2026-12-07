@@ -1,0 +1,48 @@
+---
+title: الشبكات المحلية الافتراضية ووصلات 802.1Q Trunk
+description: شرح عربي موثّق لـ VLANs ومنافذ Access ووصلات Trunk ومعيار IEEE 802.1Q و Native VLAN مع محاكي تفاعلي لوسم الإطارات.
+examTopics:
+  - '2.1'
+  - '2.2'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: ieee-802-1q
+    tier: 1
+    section: Clause 9 (VLAN Tagged Frame format — TPID 0x8100 & 12-bit VID)
+    url: https://standards.ieee.org/ieee/802.1Q/6844/
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 2.1 & Topic 2.2 (VLANs & 802.1Q Trunking)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import Term from '@/features/glossary/components/Term.astro';
+import { VlanTrunkVisualizer } from '@/features/vlan-trunk/components/VlanTrunkVisualizer';
+
+## ما هي <Term id="vlan" /> ولماذا نستخدمها؟
+
+تُقسّم <Term id="vlan" /> المبدّل (<Term id="switch" />) الفيزيائي الواحد منطقياً إلى عدة نطاقات بث (<bdi dir="ltr">Broadcast Domains</bdi>) مستقلة:
+- **منفذ <bdi dir="ltr">Access Port</bdi>**: يرتبط بجهاز طرفي (حاسوب أو هاتف <bdi dir="ltr">IP Phone</bdi>) ويحمل حركة <bdi dir="ltr">VLAN</bdi> بيانات واحدة (مع إمكانية إضافة <bdi dir="ltr">Voice VLAN</bdi>)، وتكون الإطارات عليه غير موسومة (<bdi dir="ltr">Untagged</bdi>).
+- **منفذ <Term id="trunk" />**: يربط بين مبدّلين (أو بين مبدّل وموجّه) لحمل حركة عدة <bdi dir="ltr">VLANs</bdi> معاً عبر كابل واحد باستخدام وسم **<bdi dir="ltr">IEEE 802.1Q</bdi>**.
+
+---
+
+## المحاكي التفاعلي: وسم <bdi dir="ltr">802.1Q</bdi> على وصلة <bdi dir="ltr">Trunk</bdi>
+
+اختر الـ <bdi dir="ltr">VLAN</bdi> المرسِلة ولاحظ كيف يُدرج المبدّل وسم الـ 4 بايت (أو يتركه دون وسم في حالة <bdi dir="ltr">Native VLAN</bdi>):
+
+<VlanTrunkVisualizer client:visible />
+
+---
+
+## بنية وسم <bdi dir="ltr">IEEE 802.1Q</bdi> (<bdi dir="ltr">Clause 9</bdi>)
+
+يُدرَج وسم <bdi dir="ltr">802.1Q</bdi> بحجم **4 بايت (32 بت)** مباشرةً بعد <bdi dir="ltr">Source MAC</bdi> وقبل <bdi dir="ltr">EtherType</bdi> (مما يرفع الحد الأقصى لإطار <bdi dir="ltr">Ethernet</bdi> القياسي من `1518` إلى `1522` بايت):
+- **<bdi dir="ltr">TPID</bdi> (16 بت)**: قيمته القياسية `0x8100` للإشارة إلى أن الإطار موسوم بـ <bdi dir="ltr">802.1Q</bdi>.
+- **<bdi dir="ltr">PCP</bdi> (3 بت)**: أولوية جودة الخدمة (<bdi dir="ltr">QoS / 802.1p</bdi> من `0` إلى `7`).
+- **<bdi dir="ltr">DEI</bdi> (1 بت)**: قابلية إسقاط الإطار عند الازدحام.
+- **<bdi dir="ltr">VID</bdi> (12 بت)**: رقم الـ <bdi dir="ltr">VLAN</bdi>، ويدعم القيم القابلة للاستخدام من **`1` إلى `4094`** (`1–1005` النطاق العادي <bdi dir="ltr">Normal Range</bdi>، و`1006–4094` النطاق الممتد <bdi dir="ltr">Extended Range</bdi>؛ بينما `0` و`4095` محجوزتان).

@@ -1,0 +1,106 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import type { SourceCitation } from '@/features/schema/sourceSchema';
+
+const { entry } = Astro.locals.starlightRoute;
+const data = entry.data as {
+  sources?: SourceCitation[];
+};
+const sources = data.sources ?? [];
+---
+
+{sources.length > 0 && (
+  <section class="ccna-sources-section" aria-labelledby="ccna-sources-heading">
+    <h2 id="ccna-sources-heading">المصادر (<bdi dir="ltr">Sources</bdi>)</h2>
+    <ul class="ccna-sources-list">
+      {sources.map((source) => (
+        <li class="ccna-source-item">
+          <span class={`ccna-tier-badge ccna-tier-${source.tier}`}>
+            <bdi dir="ltr">Tier {source.tier}</bdi>
+          </span>
+          <strong class="ccna-source-id">
+            {source.url.startsWith('http') ? (
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                <bdi dir="ltr">{source.id}</bdi>
+              </a>
+            ) : (
+              <bdi dir="ltr">{source.id}</bdi>
+            )}
+          </strong>
+          <span class="ccna-source-section">
+            — <bdi dir="ltr">{source.section}</bdi>
+          </span>
+          {!source.url.startsWith('http') && (
+            <span class="ccna-todo-badge">
+              <bdi dir="ltr">{source.url}</bdi>
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<DefaultFooter />
+
+<style>
+  .ccna-sources-section {
+    margin-block: 2.5rem 1.5rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--ccna-border);
+    background: var(--ccna-surface-elevated);
+  }
+
+  .ccna-sources-section h2 {
+    margin: 0 0 0.75rem 0;
+    font-size: 1.05rem;
+  }
+
+  .ccna-sources-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+  }
+
+  .ccna-source-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .ccna-tier-badge {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+  }
+
+  .ccna-tier-1 {
+    background: rgba(74, 222, 128, 0.16);
+    color: var(--ccna-success);
+  }
+
+  .ccna-tier-2 {
+    background: rgba(251, 191, 36, 0.16);
+    color: var(--ccna-warning);
+  }
+
+  .ccna-source-section {
+    color: var(--ccna-text-muted);
+  }
+
+  .ccna-todo-badge {
+    font-family: var(--sl-font-mono);
+    font-size: 0.74rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 0.3rem;
+    border: 1px dashed var(--ccna-warning);
+    color: var(--ccna-warning);
+  }
+</style>

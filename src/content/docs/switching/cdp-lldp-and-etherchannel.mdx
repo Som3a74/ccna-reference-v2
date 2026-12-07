@@ -1,0 +1,46 @@
+---
+title: بروتوكولات الاكتشاف CDP و LLDP وتجميع الوصلات EtherChannel (LACP)
+description: شرح عربي موثّق لـ CDP و LLDP (IEEE 802.1AB) وتجميع الوصلات EtherChannel باستخدام LACP (IEEE 802.1AX) مع محاكي تفاوض تفاعلي.
+examTopics:
+  - '2.3'
+  - '2.4'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: ieee-802-1ab
+    tier: 1
+    section: IEEE 802.1AB (Link Layer Discovery Protocol — LLDP)
+    url: https://standards.ieee.org/ieee/802.1AB/6047/
+  - id: ieee-802-1ax
+    tier: 1
+    section: IEEE 802.1AX (Link Aggregation / LACP)
+    url: https://standards.ieee.org/ieee/802.1AX/7170/
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 2.3 & Topic 2.4 (CDP/LLDP & LACP EtherChannel)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { LacpNegotiationSim } from '@/features/etherchannel/components/LacpNegotiationSim';
+
+## 1. بروتوكولات الاكتشاف في الطبقة الثانية (<bdi dir="ltr">CDP & LLDP — Topic 2.3</bdi>)
+
+| المقارنة | <bdi dir="ltr">CDP</bdi> | <bdi dir="ltr">LLDP (IEEE 802.1AB)</bdi> |
+| :--- | :--- | :--- |
+| التوافق | خاص بأجهزة <bdi dir="ltr">Cisco</bdi> | معيار مفتوح بين جميع الشركات (<bdi dir="ltr">Vendor-neutral</bdi>) |
+| الحالة الافتراضية على <bdi dir="ltr">Cisco IOS</bdi> | مفعّل افتراضياً (`cdp run`) | معطّل افتراضياً (يُفعّل بـ `lldp run`) |
+| مؤقت الإرسال / الاحتفاظ | كل `60s` / <bdi dir="ltr">Holdtime 180s</bdi> | كل `30s` / <bdi dir="ltr">Holdtime 120s</bdi> |
+
+## 2. تجميع الوصلات <bdi dir="ltr">EtherChannel (LACP — Topic 2.4)</bdi>
+
+يدمج <bdi dir="ltr">EtherChannel</bdi> حتى `8` وصلات فيزيائية متطابقة في وصلة منطقية واحدة (<bdi dir="ltr">Port-Channel</bdi>)، فيعاملها <bdi dir="ltr">STP</bdi> كوصلة واحدة ولا يغلق الروابط الإضافية، مما يضاعف السعة ويوفر التكرار.
+
+### محاكي تفاوض أوضاع <bdi dir="ltr">LACP</bdi>
+
+<LacpNegotiationSim client:visible />
+
+### شروط تطابق المنافذ لنجاح <bdi dir="ltr">EtherChannel</bdi>
+يجب أن تتطابق جميع المنافذ داخل نفس الـ `Port-Channel` في: **السرعة (<bdi dir="ltr">Speed</bdi>)**، **الازدواج (<bdi dir="ltr">Duplex</bdi>)**، **وضع المنفذ (<bdi dir="ltr">Access / Trunk</bdi>)**، و**الـ <bdi dir="ltr">VLANs</bdi> المسموحة و<bdi dir="ltr">Native VLAN</bdi>**.

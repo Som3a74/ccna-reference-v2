@@ -1,0 +1,28 @@
+---
+title: '3.3 إعداد التوجيه الثابت IPv4 و IPv6 (Static Routing)'
+description: 'شرح عربي موثّق لأنواع المسارات الثابتة الأربعة: Default Route و Network Route و Host Route و Floating Static Route في IPv4 و IPv6.'
+examTopics:
+  - '3.3'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 3.3 (Configure and verify IPv4 and IPv6 static routing)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## أنواع المسارات الثابتة الأربعة (<bdi dir="ltr">Topic 3.3</bdi>)
+
+| النوع | مثال <bdi dir="ltr">IPv4</bdi> | مثال <bdi dir="ltr">IPv6</bdi> |
+| :--- | :--- | :--- |
+| **<bdi dir="ltr">Default Route</bdi>** | `ip route 0.0.0.0 0.0.0.0 203.0.113.1` | `ipv6 route ::/0 2001:db8:1::1` |
+| **<bdi dir="ltr">Network Route</bdi>** | `ip route 192.168.20.0 255.255.255.0 10.0.0.2` | `ipv6 route 2001:db8:20::/64 2001:db8:1::2` |
+| **<bdi dir="ltr">Host Route</bdi>** | `ip route 10.1.1.5 255.255.255.255 10.0.0.2` | `ipv6 route 2001:db8::5/128 2001:db8:1::2` |
+| **<bdi dir="ltr">Floating Static</bdi>** | `ip route 192.168.20.0 255.255.255.0 10.0.0.6 120` | `ipv6 route 2001:db8:20::/64 2001:db8:2::2 120` |
+
+## فكرة <bdi dir="ltr">Floating Static Route</bdi>
+بما أن المسافة الإدارية الافتراضية للمسار الثابت هي `1` (أفضل من `OSPF = 110`)، نرفع قيمتها عمداً إلى رقم أكبر (مثل `120`) ليبقى المسار الثابت **احتياطياً** ولا يدخل جدول التوجيه إلا إذا سقط المسار الديناميكي الأساسي.

@@ -1,0 +1,31 @@
+---
+title: '6.5 خصائص واجهات REST APIs (CRUD, HTTP Verbs & Auth)'
+description: شرح عربي موثّق لواجهات REST APIs وأفعال HTTP (RFC 9110) وطرق المصادقة (Basic, Bearer Token, API Key) مع مستكشف تفاعلي.
+examTopics:
+  - '6.5'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-9110
+    tier: 1
+    section: STD 97 Section 9 (HTTP Methods — GET, POST, PUT, DELETE)
+    url: https://www.rfc-editor.org/rfc/rfc9110
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 6.5 (Characteristics of REST-based APIs)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { RestJsonExplorer } from '@/features/automation/components/RestJsonExplorer';
+
+## مستكشف أفعال <bdi dir="ltr">HTTP (CRUD)</bdi> التفاعلي
+
+<RestJsonExplorer client:visible />
+
+## خصائص <bdi dir="ltr">REST</bdi> وطرق المصادقة
+- **عدم حفظ الحالة (<bdi dir="ltr">Stateless</bdi>)**: كل طلب `HTTP` يحتوي على جميع المعلومات اللازمة لتنفيذه (بما فيها رمز المصادقة).
+- **أبرز طرق المصادقة (<bdi dir="ltr">Authentication</bdi>)**: `HTTP Basic Auth` (اسم مستخدم وكلمة مرور مرمّزان بـ `Base64` فوق `HTTPS`)، `Bearer Token / JWT`، و`API Key` في الترويسة.
+- **ترميز البيانات (<bdi dir="ltr">Data Encoding</bdi>)**: غالباً `JSON` (`application/json`) أو `XML`.

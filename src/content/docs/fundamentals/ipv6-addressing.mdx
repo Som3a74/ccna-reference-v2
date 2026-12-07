@@ -1,0 +1,48 @@
+---
+title: عنونة IPv6 وضغط العناوين و Modified EUI-64 (IPv6 Addressing)
+description: شرح عربي موثّق لأنواع عناوين IPv6 (Global, Unique Local, Link-Local, Multicast, Anycast) وقواعد الضغط RFC 5952 وحساب Modified EUI-64.
+examTopics:
+  - '1.8'
+  - '1.9'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-4291
+    tier: 1
+    section: Section 2.2, 2.4–2.7 & Appendix A (IPv6 Addressing Architecture)
+    url: https://www.rfc-editor.org/rfc/rfc4291
+  - id: rfc-5952
+    tier: 1
+    section: Section 4 (Canonical IPv6 Text Representation)
+    url: https://www.rfc-editor.org/rfc/rfc5952
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.8 & Topic 1.9 (IPv6 Addressing & Types)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { Ipv6Toolbox } from '@/features/ipv6/components/Ipv6Toolbox';
+
+## أدوات <bdi dir="ltr">IPv6</bdi> التفاعلية
+
+اختبر ضغط وتوسيع وتصنيف أي عنوان <bdi dir="ltr">IPv6</bdi> وفق معيار <bdi dir="ltr">RFC 5952</bdi>، أو احسب معرّف الواجهة بآلية <bdi dir="ltr">Modified EUI-64</bdi> من أي عنوان <bdi dir="ltr">MAC</bdi>:
+
+<Ipv6Toolbox client:visible />
+
+## أنواع عناوين <bdi dir="ltr">IPv6</bdi> الأساسية (<bdi dir="ltr">RFC 4291</bdi>)
+
+| النوع | البادئة (<bdi dir="ltr">Prefix</bdi>) | الوظيفة |
+| :--- | :--- | :--- |
+| <bdi dir="ltr">Global Unicast (GUA)</bdi> | <bdi dir="ltr">2000::/3</bdi> | عناوين عامة قابلة للتوجيه على الإنترنت (مقابل <bdi dir="ltr">Public IPv4</bdi>). |
+| <bdi dir="ltr">Unique Local (ULA)</bdi> | <bdi dir="ltr">fc00::/7</bdi> (`fd00::/8`) | عناوين خاصة للشبكات الداخلية (مقابل <bdi dir="ltr">RFC 1918</bdi>). |
+| <bdi dir="ltr">Link-Local</bdi> | <bdi dir="ltr">fe80::/10</bdi> | إلزامي على كل واجهة <bdi dir="ltr">IPv6</bdi> للتواصل داخل نفس الوصلة المحلية فقط (لا يُوجَّه). |
+| <bdi dir="ltr">Multicast</bdi> | <bdi dir="ltr">ff00::/8</bdi> | بث متعدد لمجموعة أجهزة (لا يوجد <bdi dir="ltr">Broadcast</bdi> في <bdi dir="ltr">IPv6</bdi>!). |
+| <bdi dir="ltr">Anycast</bdi> | من نطاق <bdi dir="ltr">Unicast</bdi> | نفس العنوان على عدة خوادم، وتُوجَّه الحزمة لأقرب خادم حسب جدول التوجيه. |
+
+## قواعد ضغط <bdi dir="ltr">IPv6</bdi> القياسية (<bdi dir="ltr">RFC 5952</bdi>)
+1. حذف الأصفار البادئة (<bdi dir="ltr">Leading Zeros</bdi>) من يسار كل خانة (مثلاً `0db8` تصبح `db8`).
+2. استبدال أطول سلسلة متتالية من **خانتين صفريتين أو أكثر** بالرمز `::` **مرة واحدة فقط** في العنوان (وعند التساوي تُختصر السلسلة اليسرى).
+3. لا يُختصر الصفر المفرد (`:0:`) بـ `::` وفق <bdi dir="ltr">RFC 5952 Section 4.2.2</bdi>.

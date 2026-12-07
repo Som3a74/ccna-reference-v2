@@ -1,0 +1,22 @@
+---
+title: '6.3 المعمارية البرمجية SDN (Underlay, Overlay, Fabric & APIs)'
+description: شرح عربي موثّق لفصل Control Plane عن Data Plane ومفاهيم Underlay و Overlay و Fabric و Northbound/Southbound APIs.
+examTopics:
+  - '6.3'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 6.3 (Controller-based software-defined architecture — SDN)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## مكونات معمارية <bdi dir="ltr">SDN</bdi>
+1. **فصل <bdi dir="ltr">Control Plane</bdi> عن <bdi dir="ltr">Data Plane</bdi>**: تتخذ وحدة التحكم قرارات السياسات والمسارات (`Control Plane`)، بينما تركز الأجهزة الفيزيائية على التمرير السريع للحزم (`Data Plane`).
+2. **<bdi dir="ltr">Northbound APIs (NBIs)</bdi>**: تربط وحدة التحكم بالتطبيقات العليا وأدوات الأتمتة (عادةً عبر `REST / JSON`).
+3. **<bdi dir="ltr">Southbound APIs (SBIs)</bdi>**: تربط وحدة التحكم بأجهزة الشبكة السفلية (مثل `NETCONF`, `RESTCONF`, `OpenFlow`, `SSH`).
+4. **<bdi dir="ltr">Underlay / Overlay / Fabric</bdi>**: الـ `Underlay` هو البنية التحتية الفيزيائية للتوصيل (`IP` + توجيه)، والـ `Overlay` هو الشبكة الافتراضية المبنية فوقه بأنفاق مثل `VXLAN`، واندماجهما يُنتج الـ **`Fabric`**.

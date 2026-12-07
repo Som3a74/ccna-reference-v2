@@ -1,0 +1,39 @@
+---
+title: أساسيات الأمن وسياسات كلمات المرور وشبكات IPsec VPN
+description: شرح عربي موثّق لمفاهيم الأمن والتهديدات والوعي الأمني والتحكم بالوصول المحلي وسياسات كلمات المرور وشبكات IPsec VPN (RFC 4301).
+examTopics:
+  - '5.1'
+  - '5.2'
+  - '5.3'
+  - '5.4'
+  - '5.5'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-4301
+    tier: 1
+    section: Security Architecture for the Internet Protocol (IPsec — obsoletes RFC 2401)
+    url: https://www.rfc-editor.org/rfc/rfc4301
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 5.1–5.5 (Security Fundamentals & IPsec VPNs)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## 1. مفاهيم الأمن الأساسية وعناصر البرنامج الأمني (<bdi dir="ltr">Topics 5.1 & 5.2</bdi>)
+
+- **المفاهيم الأربعة**: **الثغرة (<bdi dir="ltr">Vulnerability</bdi>)** هي نقطة ضعف، **التهديد (<bdi dir="ltr">Threat</bdi>)** هو خطر محتمل، **الاستغلال (<bdi dir="ltr">Exploit</bdi>)** هو آلية استثمار الثغرة، و**التخفيف (<bdi dir="ltr">Mitigation</bdi>)** هو الإجراء الوقائي (مثل التحديثات <bdi dir="ltr">Patching</bdi>، وتجزئة الشبكة، ومبدأ أقل صلاحية <bdi dir="ltr">Least Privilege</bdi>).
+- **عناصر البرنامج الأمني**: توعية المستخدمين (<bdi dir="ltr">User Awareness</bdi>) ضد التصيد (<bdi dir="ltr">Phishing</bdi>) والهندسة الاجتماعية، التدريب المستمر، والتحكم في الوصول الفيزيائي (<bdi dir="ltr">Physical Access Control</bdi>) لغرف الخوادم.
+
+## 2. التحكم في الوصول المحلي وسياسات كلمات المرور (<bdi dir="ltr">Topics 5.3 & 5.4</bdi>)
+
+- على أجهزة <bdi dir="ltr">Cisco IOS</bdi> يُستخدم الأمر `enable secret` (تجزئة آمنة) بدلاً من `enable password` (نص واضح)، مع تفعيل `service password-encryption` لإخفاء كلمات المرور الأخرى في `running-config`.
+- تشمل سياسات كلمات المرور القوية: التعقيد والطول، ومنع إعادة الاستخدام، والتكامل مع **المصادقة متعددة العوامل (<bdi dir="ltr">MFA</bdi>)**، والشهادات الرقمية (<bdi dir="ltr">Certificates</bdi>)، والقياسات الحيوية (<bdi dir="ltr">Biometrics</bdi>).
+
+## 3. شبكات <bdi dir="ltr">IPsec VPN (RFC 4301 — Topic 5.5)</bdi>
+
+- **<bdi dir="ltr">Site-to-Site VPN</bdi>**: يربط فرعين أو موقعين عبر الإنترنت باستخدام نفق <bdi dir="ltr">IPsec</bdi> مشفّر بين بوابتَي <bdi dir="ltr">VPN</bdi> (موجّهات أو جدران حماية) بشكل شفاف للأجهزة الداخلية.
+- **<bdi dir="ltr">Remote Access VPN</bdi>**: يربط الموظفين المتنقلين بشبكة الشركة عبر برنامج عميل (مثل <bdi dir="ltr">Cisco Secure Client / AnyConnect</bdi>) باستخدام <bdi dir="ltr">IPsec</bdi> أو <bdi dir="ltr">TLS/DTLS</bdi>.

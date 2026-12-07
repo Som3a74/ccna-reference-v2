@@ -1,0 +1,28 @@
+---
+title: '2.9 إعداد WLAN للعملاء عبر الواجهة الرسومية (WLC GUI Configuration)'
+description: خطوات إنشاء وتفعيل شبكة لاسلكية WLAN وإعدادات الأمان وملفات QoS والإعدادات المتقدمة عبر واجهة WLC الرسومية.
+examTopics:
+  - '2.9'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 2.9 (Configure WLAN for client connectivity using GUI only)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## خطوات إعداد <bdi dir="ltr">WLAN</bdi> على واجهة <bdi dir="ltr">Cisco WLC GUI</bdi>
+
+1. **إنشاء الواجهة الديناميكية (<bdi dir="ltr">Controller → Interfaces → New</bdi>)**: تحديد اسم الواجهة، ورقم الـ `VLAN ID`، وعنوان `IP` وقناع الشبكة والبوابة الافتراضية وخادم `DHCP`.
+2. **إنشاء الـ <bdi dir="ltr">WLAN</bdi> (<bdi dir="ltr">WLANs → Create New</bdi>)**: إدخال `Profile Name` و`SSID` واختيار رقم `ID`، ثم ربطها بالواجهة الديناميكية المنشأة وتفعيل خيار `Status: Enabled`.
+3. **إعدادات الأمان (<bdi dir="ltr">Security Tab</bdi>)**: اختيار `Layer 2 Security: WPA+WPA2` (أو `WPA3`) وتحديد `AES` وطريقة المصادقة (`PSK` أو `802.1X` مع خادم `RADIUS`).
+4. **ملف جودة الخدمة (<bdi dir="ltr">QoS Tab</bdi>)**:
+   - `Platinum`: لحركة الصوت (<bdi dir="ltr">VoIP</bdi>).
+   - `Gold`: لحركة الفيديو.
+   - `Silver`: الافتراضي للبيانات (<bdi dir="ltr">Best Effort</bdi>).
+   - `Bronze`: لحركة الخلفية منخفضة الأولوية.
+5. **الإعدادات المتقدمة (<bdi dir="ltr">Advanced Tab</bdi>)**: مثل تفعيل `FlexConnect Local Switching` للفروع أو ضبط `Session Timeout` و`Client Exclusion`.

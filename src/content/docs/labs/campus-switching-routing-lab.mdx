@@ -1,0 +1,51 @@
+---
+title: مختبر تطبيقي شامل (VLAN + Trunk + OSPF + PAT + ACL)
+description: سيناريو مختبر عملي متكامل يربط بين التبديل والتوجيه وترجمة العناوين وقوائم التحكم بالوصول لـ CCNA 200-301.
+examTopics:
+  - '2.1'
+  - '2.2'
+  - '3.4'
+  - '4.1'
+  - '5.6'
+examVersions:
+  - v1.1
+  - v2.0
+status: draft
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ios-xe-config-guides
+    tier: 1
+    section: TODO(verify) — Execute full lab topology on Cisco CML / IOS XE and record exact IOS XE version & outputs
+    url: https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/products-installation-and-configuration-guides-list.html
+---
+
+> **حالة التنفيذ على <bdi dir="ltr">IOS XE</bdi>:** `TODO(verify)` — يجب تنفيذ خطوات هذا المختبر على صورة <bdi dir="ltr">Cisco IOS XE</bdi> حقيقية أو محاكي (<bdi dir="ltr">CML / Packet Tracer</bdi>) وتسجيل رقم الإصدار قبل ترقية حالته إلى `verified`.
+
+## 1. الطوبولوجيا والأهداف
+
+- **المبدّلان (`SW1`, `SW2`)**: إنشاء `VLAN 10` (`192.168.10.0/24`) و`VLAN 20` (`192.168.20.0/24`)، وربطهما بوصلة `802.1Q Trunk` مع `Native VLAN 99`.
+- **الموجّه الداخلي (`R1`)**: تفعيل <bdi dir="ltr">Router-on-a-Stick</bdi> (واجهات فرعية `Gi0/0/1.10` و`Gi0/0/1.20`)، وتشغيل `OSPFv2 Area 0` نحو `R2`.
+- **موجّه الحافة (`R2`)**: تفعيل `PAT (Overload)` لخروج الشبكتين إلى الإنترنت، وتطبيق `Extended ACL` تمنع `Host 192.168.10.5` من الوصول عبر `SSH (TCP/22)` مع السماح لبقية الشبكة.
+
+## 2. خطوات الإعداد المقترحة على `R1` (<bdi dir="ltr">Router-on-a-Stick</bdi>)
+
+```text
+R1(config)# interface GigabitEthernet0/0/1
+R1(config-if)# no shutdown
+R1(config-if)# exit
+
+R1(config)# interface GigabitEthernet0/0/1.10
+R1(config-subif)# encapsulation dot1Q 10
+R1(config-subif)# ip address 192.168.10.1 255.255.255.0
+
+R1(config)# interface GigabitEthernet0/0/1.20
+R1(config-subif)# encapsulation dot1Q 20
+R1(config-subif)# ip address 192.168.20.1 255.255.255.0
+```
+
+## 3. قائمة التحقق (<bdi dir="ltr">Verification Checklist</bdi>)
+
+1. `show interfaces trunk` على `SW1` و`SW2` — تأكد من تطابق `Native VLAN 99` وحالة `trunking`.
+2. `show ip ospf neighbor` على `R1` و`R2` — تأكد من الوصول إلى حالة `FULL`.
+3. `show ip nat translations` على `R2` — تأكد من ترجمة `Inside Local` إلى `Inside Global` مع أرقام المنافذ.
+4. `show access-lists` على `R2` — تأكد من زيادة عدّادات المطابقة (`matches`) للـ `ACE` الصحيحة.

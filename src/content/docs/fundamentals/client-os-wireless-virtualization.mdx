@@ -1,0 +1,37 @@
+---
+title: إعدادات IP على أنظمة التشغيل ومبادئ اللاسلكي والمحاكاة الافتراضية
+description: التحقق من إعدادات IP على Windows/macOS/Linux، ومبادئ Wi-Fi والقنوات غير المتداخلة، وأساسيات المحاكاة الافتراضية والحاويات و VRFs.
+examTopics:
+  - '1.10'
+  - '1.11'
+  - '1.12'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.10, 1.11 & 1.12
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## 1. التحقق من إعدادات <bdi dir="ltr">IP</bdi> على أنظمة التشغيل (<bdi dir="ltr">Topic 1.10</bdi>)
+
+| نظام التشغيل | عرض عناوين <bdi dir="ltr">IP</bdi> والـ <bdi dir="ltr">MAC</bdi> | عرض جدول التوجيه | اختبار الاتصال وحل <bdi dir="ltr">DNS</bdi> |
+| :--- | :--- | :--- | :--- |
+| **<bdi dir="ltr">Windows</bdi>** | `ipconfig /all` | `route print` | `ping`, `tracert`, `nslookup` |
+| **<bdi dir="ltr">macOS</bdi>** | `ifconfig` | `netstat -rn` | `ping`, `traceroute`, `dig` / `nslookup` |
+| **<bdi dir="ltr">Linux</bdi>** | `ip addr show` (`ip a`) | `ip route show` | `ping`, `traceroute`, `dig` |
+
+## 2. مبادئ الشبكات اللاسلكية (<bdi dir="ltr">Topic 1.11</bdi>)
+
+- **القنوات غير المتداخلة (<bdi dir="ltr">Non-overlapping Channels</bdi>)**: في نطاق `2.4 GHz` تُعدّ القنوات **`1` و `6` و `11`** هي القنوات الثلاث غير المتداخلة (بعرض `20 MHz` لكل قناة) لتفادي التداخل بين نقاط الوصول المتجاورة، بينما يوفّر نطاق `5 GHz` عدداً أكبر بكثير من القنوات غير المتداخلة.
+- **<bdi dir="ltr">SSID</bdi>**: اسم الشبكة اللاسلكية المُعلَن؛ و**<bdi dir="ltr">RF</bdi>**: موجات التردد الراديوي التي تتأثر بالامتصاص والانعكاس والتشتت.
+
+## 3. أساسيات المحاكاة الافتراضية (<bdi dir="ltr">Topic 1.12</bdi>)
+
+- **الأجهزة الافتراضية (<bdi dir="ltr">Virtual Machines</bdi>)**: تعمل فوق مشرف افتراضي (<bdi dir="ltr">Type 1 Bare-Metal Hypervisor</bdi> مثل <bdi dir="ltr">ESXi</bdi> أو <bdi dir="ltr">Type 2 Hosted</bdi>)، ولكل <bdi dir="ltr">VM</bdi> نظام تشغيل كامل مستقل.
+- **الحاويات (<bdi dir="ltr">Containers</bdi>)**: تتشارك نواة نظام التشغيل المضيف (<bdi dir="ltr">Host OS Kernel</bdi>) مع عزل التطبيق واعتمادياته، فتكون أخف وأسرع إقلاعاً من الـ <bdi dir="ltr">VMs</bdi>.
+- **<bdi dir="ltr">VRFs (Virtual Routing and Forwarding)</bdi>**: تفصل جدول التوجيه داخل الموجّه الفيزيائي الواحد إلى عدة جداول توجيه منطقية معزولة تماماً (تشبه فكرة <bdi dir="ltr">VLAN</bdi> ولكن في الطبقة الثالثة!).

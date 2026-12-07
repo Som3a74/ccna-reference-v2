@@ -1,0 +1,34 @@
+---
+title: مفاهيم التبديل وجدول عناوين MAC (Switching Concepts)
+description: شرح عربي موثّق لكيفية تعلّم المبدّل عناوين MAC وتقادمها والغمر والتمرير مع محاكي تفاعلي حي لجدول MAC.
+examTopics:
+  - '1.13'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: ieee-802-3
+    tier: 1
+    section: Clause 3 (Ethernet MAC Addressing)
+    url: https://www.ieee802.org/3/
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.13 (Describe switching concepts)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { MacLearningSimulator } from '@/features/switching/components/MacLearningSimulator';
+
+## كيف يتخذ المبدّل (<bdi dir="ltr">Layer 2 Switch</bdi>) قراره؟
+
+1. **التعلّم (<bdi dir="ltr">MAC Learning</bdi>)**: يفحص المبدّل دائماً **عنوان <bdi dir="ltr">Source MAC</bdi>** في الإطار القادم ويسجّله مع منفذ الدخول في جدول <bdi dir="ltr">MAC Address Table</bdi> مع مؤقت تقادم افتراضي (<bdi dir="ltr">Aging Timer = 300 seconds</bdi>).
+2. **التمرير (<bdi dir="ltr">Frame Switching / Forwarding</bdi>)**: إذا كان **عنوان <bdi dir="ltr">Destination MAC</bdi>** موجوداً في الجدول، يُرسل الإطار عبر ذلك المنفذ المحدد فقط.
+3. **الغمر (<bdi dir="ltr">Frame Flooding</bdi>)**: إذا كان عنوان الوجهة غير معروف (<bdi dir="ltr">Unknown Unicast</bdi>) أو بثاً شاملاً (`FF:FF:FF:FF:FF:FF`)، يغمر المبدّل الإطار عبر جميع المنافذ في نفس الـ <bdi dir="ltr">VLAN</bdi> ما عدا منفذ الدخول.
+
+## المحاكي التفاعلي لجدول عناوين <bdi dir="ltr">MAC</bdi>
+
+جرّب الإرسال من `PC1` إلى `PC3` (ستشاهد <bdi dir="ltr">Flooding</bdi>)، ثم ردّ من `PC3` إلى `PC1` (ستشاهد <bdi dir="ltr">Forwarding</bdi> مباشرةً بعد أن تعلّم المبدّل عنوان `PC1`!):
+
+<MacLearningSimulator client:visible />

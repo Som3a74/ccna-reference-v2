@@ -1,0 +1,71 @@
+.ccna-syslog-viz {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.ccna-syslog-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+}
+
+.ccna-syslog-head select {
+  padding: 0.42rem 0.7rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  color: var(--ccna-text-primary);
+  font-family: var(--sl-font-mono);
+}
+
+.ccna-syslog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ccna-syslog-row {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 0.35rem 0.75rem;
+  align-items: center;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.45rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  font-size: 0.83rem;
+}
+
+.ccna-syslog-row.is-logged {
+  border-inline-start: 4px solid var(--ccna-success);
+}
+
+.ccna-syslog-row.is-filtered {
+  opacity: 0.45;
+}
+
+.ccna-syslog-num {
+  font-family: var(--sl-font-mono);
+  font-weight: 700;
+  color: var(--ccna-accent);
+}
+
+.ccna-syslog-sample {
+  grid-column: 1 / -1;
+  font-size: 0.76rem;
+  color: var(--ccna-text-muted);
+}
+
+.ccna-syslog-flag {
+  font-weight: 700;
+  font-size: 0.78rem;
+}

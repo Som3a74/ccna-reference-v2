@@ -1,0 +1,25 @@
+---
+title: '6.2 الشبكات التقليدية مقابل الشبكات المعتمدة على وحدة التحكم'
+description: مقارنة موثّقة بين إدارة الشبكات التقليدية (Device-by-Device CLI) والشبكات المعتمدة على وحدة التحكم (Controller-Based Networking).
+examTopics:
+  - '6.2'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 6.2 (Compare traditional networks with controller-based networking)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## مقارنة جوهرية
+
+| المعيار | الشبكات التقليدية (<bdi dir="ltr">Traditional</bdi>) | الشبكات المعتمدة على وحدة التحكم (<bdi dir="ltr">Controller-Based</bdi>) |
+| :--- | :--- | :--- |
+| موقع <bdi dir="ltr">Control Plane</bdi> | موزع داخل كل جهاز منفرداً | مركزي داخل وحدة التحكم (<bdi dir="ltr">Controller</bdi>) |
+| طريقة التهيئة | جهازاً تلو الآخر عبر <bdi dir="ltr">CLI / SSH</bdi> | مركزية عبر سياسات وقوالب وواجهات <bdi dir="ltr">API</bdi> |
+| الاتساق وتقليل الأخطاء | عرضة للأخطاء البشرية وانحراف الإعدادات (<bdi dir="ltr">Config Drift</bdi>) | اتساق عالٍ وتطبيق موحّد على مئات الأجهزة بضغطة زر |
+| الرؤية والتشخيص | محدودة بكل جهاز على حدة | رؤية شاملة لحظية للشبكة كاملة (<bdi dir="ltr">Assurance & Telemetry</bdi>) |

@@ -1,0 +1,37 @@
+---
+title: '1.9 أنواع عناوين IPv6 و Modified EUI-64 (IPv6 Address Types)'
+description: شرح عربي موثّق لأنواع عناوين IPv6 (Global Unicast, Unique Local, Link-Local, Anycast, Multicast) وحساب Modified EUI-64.
+examTopics:
+  - '1.9'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-4291
+    tier: 1
+    section: Section 2.4–2.7 & Appendix A (IPv6 Address Types & Modified EUI-64)
+    url: https://www.rfc-editor.org/rfc/rfc4291
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.9 (Describe IPv6 address types)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { Ipv6Toolbox } from '@/features/ipv6/components/Ipv6Toolbox';
+
+## مقارنة أنواع عناوين <bdi dir="ltr">IPv6</bdi>
+
+- **<bdi dir="ltr">Unicast</bdi> (واحد إلى واحد)**:
+  - **<bdi dir="ltr">Global Unicast (2000::/3)</bdi>**: عنوان عالمي قابل للتوجيه على الإنترنت.
+  - **<bdi dir="ltr">Unique Local — ULA (fc00::/7)</bdi>**: عنوان خاص للشبكات الداخلية (`fd00::/8` للتوليد المحلي).
+  - **<bdi dir="ltr">Link-Local (fe80::/10)</bdi>**: يُنشأ تلقائياً على كل واجهة <bdi dir="ltr">IPv6</bdi> للتواصل داخل نفس الوصلة المحلية فقط (يُستخدم كـ <bdi dir="ltr">Next-Hop</bdi> وفي <bdi dir="ltr">NDP</bdi>).
+- **<bdi dir="ltr">Anycast</bdi> (واحد إلى الأقرب)**: عنوان <bdi dir="ltr">Unicast</bdi> يُضبط على عدة أجهزة، فيوجّه بروتوكول التوجيه الحزمة إلى أقرب جهاز منها.
+- **<bdi dir="ltr">Multicast (ff00::/8)</bdi> (واحد إلى مجموعة)**: مثل `ff02::1` (كل الأجهزة على الوصلة)، `ff02::2` (كل الموجّهات)، و`ff02::5` (موجّهات `OSPFv3`).
+
+## حاسبة <bdi dir="ltr">Modified EUI-64</bdi> التفاعلية
+
+جرّب تبويب **حاسبة <bdi dir="ltr">Modified EUI-64</bdi>** أدناه لمشاهدة خطوات توليد معرّف الواجهة من عنوان <bdi dir="ltr">MAC</bdi>:
+
+<Ipv6Toolbox client:visible />

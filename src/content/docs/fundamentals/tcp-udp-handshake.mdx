@@ -1,0 +1,75 @@
+---
+title: مقارنة TCP و UDP وتأسيس وإنهاء الاتصال (TCP vs UDP & 3-Way Handshake)
+description: شرح عربي موثّق للفرق بين TCP و UDP، ومحاكي تفاعلي لتأسيس اتصال TCP (3-Way Handshake) وإنهائه (4-Way Teardown) مع أرقام Seq/Ack وحالات الاتصال.
+examTopics:
+  - '1.5'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-9293
+    tier: 1
+    section: Section 3.1, 3.3.2, 3.5 & 3.6 (TCP — obsoletes RFC 793)
+    url: https://www.rfc-editor.org/rfc/rfc9293
+  - id: rfc-768
+    tier: 1
+    section: Introduction & Format (UDP)
+    url: https://www.rfc-editor.org/rfc/rfc768
+  - id: iana-ports
+    tier: 1
+    section: Service Name and Transport Protocol Port Number Registry
+    url: https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.5 (Compare TCP to UDP)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import Term from '@/features/glossary/components/Term.astro';
+import { TcpExchangeVisualizer } from '@/features/tcp-handshake/components/TcpExchangeVisualizer';
+
+## دور طبقة النقل: <Term id="tcp" /> مقابل <Term id="udp" />
+
+تعمل طبقة النقل (<bdi dir="ltr">Transport Layer — Layer 4</bdi>) على إيصال البيانات بين التطبيقات عبر أرقام المنافذ (<Term id="port-number" />). يقدّم بروتوكولا <Term id="tcp" /> و<Term id="udp" /> مقاربتين مختلفتين تماماً حسب حاجة التطبيق:
+
+| الخاصية | <bdi dir="ltr">TCP</bdi> (<bdi dir="ltr">RFC 9293</bdi>) | <bdi dir="ltr">UDP</bdi> (<bdi dir="ltr">RFC 768</bdi>) |
+| :--- | :--- | :--- |
+| نوع الاتصال | متصل (<bdi dir="ltr">Connection-oriented</bdi>) عبر <Term id="three-way-handshake" /> | غير متصل (<bdi dir="ltr">Connectionless</bdi>) |
+| وحدة البيانات (<Term id="pdu" />) | <bdi dir="ltr">Segment</bdi> | <bdi dir="ltr">Datagram</bdi> |
+| حجم الترويسة | 20 بايت (حد أدنى بدون خيارات) | 8 بايت ثابتة |
+| الموثوقية وإعادة الإرسال | نعم (إشعارات <bdi dir="ltr">ACK</bdi> وإعادة الإرسال عند الفقدان) | لا (أفضل جهد <bdi dir="ltr">Best-Effort</bdi>) |
+| الترتيب والتحكم بالتدفق | نعم (<bdi dir="ltr">Sequence Numbers</bdi> و<Term id="window-size" />) | لا (يُترك للتطبيق عند الحاجة) |
+| أمثلة بروتوكولات | <bdi dir="ltr">HTTP/HTTPS, SSH, SMTP, FTP, BGP</bdi> | <bdi dir="ltr">DNS (استعلامات), DHCP, NTP, SNMP, TFTP, VoIP</bdi> |
+
+---
+
+## محاكي تأسيس وإنهاء اتصال <bdi dir="ltr">TCP</bdi>
+
+بدّل بين **تأسيس الاتصال (<bdi dir="ltr">3-Way Handshake</bdi>)** و**إنهاء الاتصال (<bdi dir="ltr">4-Way Teardown</bdi>)** وتابع تغيّر حالات الاتصال وأرقام <bdi dir="ltr">Seq</bdi> و<bdi dir="ltr">Ack</bdi> خطوةً بخطوة:
+
+<TcpExchangeVisualizer client:visible />
+
+### لماذا يزداد رقم <bdi dir="ltr">Ack</bdi> بمقدار 1 رغم عدم وجود بيانات؟
+
+وفق معيار <bdi dir="ltr">RFC 9293</bdi>، يستهلك كلٌّ من علمَي <bdi dir="ltr">SYN</bdi> و<bdi dir="ltr">FIN</bdi> **رقم تسلسل واحدًا (<bdi dir="ltr">1 sequence number</bdi>)** حتى لو كان طول البيانات (<bdi dir="ltr">Payload</bdi>) يساوي صفراً:
+- إذا أرسل العميل `SYN` برقم `Seq = 100`، فإن الخادم يؤكد استلامه بإرسال `Ack = 101` (أي: أتوقع البايت رقم 101 تالياً).
+- وإذا أرسل العميل `FIN` برقم `Seq = 500`، يؤكد الخادم استلامه بإرسال `Ack = 501`.
+
+### لماذا يحتاج الإنهاء الطبيعي إلى 4 رسائل وليس 3؟
+
+يعمل اتصال <bdi dir="ltr">TCP</bdi> بالاتجاهين معاً (<bdi dir="ltr">Full-Duplex</bdi>)، ويعامل معيار <bdi dir="ltr">RFC 9293 Section 3.6</bdi> عملية الإغلاق (<bdi dir="ltr">CLOSE</bdi>) بشكل أحادي الاتجاه (<bdi dir="ltr">Simplex</bdi>):
+1. يغلق الطرف الأول اتجاه الإرسال الخاص به عبر `FIN` ويتلقى عليه `ACK` (حالة **نصف مغلق / <bdi dir="ltr">Half-Closed</bdi>**).
+2. عندما ينهي الطرف الثاني إرسال ما تبقى لديه، يغلق اتجاهه عبر `FIN` ثانٍ ويتلقى عليه `ACK`.
+
+> **ملاحظة عملية:** في حالات الخطأ أو رفض الاتصال، يمكن إنهاء الجلسة فوراً برسالة واحدة مفعّل بها علم <bdi dir="ltr">RST</bdi> (<bdi dir="ltr">Reset</bdi>) بدلاً من الإنهاء التدريجي بـ <bdi dir="ltr">FIN</bdi>.
+
+---
+
+## نطاقات المنافذ الرسمية (<bdi dir="ltr">IANA Port Ranges</bdi>)
+
+تقسّم هيئة <bdi dir="ltr">IANA</bdi> أرقام المنافذ (16 بت: من `0` إلى `65535`) إلى ثلاث فئات:
+- **<bdi dir="ltr">0–1023</bdi> (<bdi dir="ltr">System / Well-Known Ports</bdi>)**: مخصصة للخدمات القياسية مثل <bdi dir="ltr">SSH (22/TCP)</bdi> و<bdi dir="ltr">DNS (53/UDP & TCP)</bdi> و<bdi dir="ltr">HTTP (80/TCP)</bdi> و<bdi dir="ltr">HTTPS (443/TCP)</bdi>.
+- **<bdi dir="ltr">1024–49151</bdi> (<bdi dir="ltr">User / Registered Ports</bdi>)**: منافذ مسجلة لتطبيقات وخدمات معينة.
+- **<bdi dir="ltr">49152–65535</bdi> (<bdi dir="ltr">Dynamic / Private / Ephemeral Ports</bdi>)**: منافذ مؤقتة يختارها نظام تشغيل العميل تلقائياً كـ <bdi dir="ltr">Source Port</bdi> عند فتح اتصال جديد.

@@ -1,0 +1,47 @@
+---
+title: ترجمة العناوين NAT/PAT وقوائم التحكم بالوصول (NAT/PAT & ACL Matching)
+description: شرح عربي موثّق لأنواع NAT و PAT (RFC 3022) وقواعد مطابقة قوائم التحكم بالوصول (ACLs) من الأعلى للأسفل مع محاكي تفاعلي.
+examTopics:
+  - '4.1'
+  - '5.6'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-3022
+    tier: 1
+    section: Section 2 (Traditional NAT & NAPT — obsoletes RFC 1631)
+    url: https://www.rfc-editor.org/rfc/rfc3022
+  - id: rfc-1918
+    tier: 1
+    section: BCP 5 Section 3 (Private Address Space)
+    url: https://www.rfc-editor.org/rfc/rfc1918
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 4.1 (Inside Source NAT) & Topic 5.6 (ACLs)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import Term from '@/features/glossary/components/Term.astro';
+import { NatAclVisualizer } from '@/features/nat-acl/components/NatAclVisualizer';
+
+## المحاكي التفاعلي: مطابقة <bdi dir="ltr">ACL</bdi> و <bdi dir="ltr">NAT / PAT</bdi>
+
+جرّب اختبار حزمة من `192.168.10.5` مقابل `192.168.10.20` على المنفذ `22` لتشاهد كيف يتوقف فحص الـ <bdi dir="ltr">ACL</bdi> عند أول مطابقة، وكيف يعمل <bdi dir="ltr">Implicit Deny</bdi> في النهاية:
+
+<NatAclVisualizer client:visible />
+
+## قواعد ذهبية في اختبار <bdi dir="ltr">CCNA</bdi>
+
+### قوائم التحكم بالوصول (<bdi dir="ltr">ACLs</bdi>)
+- **الفحص من الأعلى للأسفل (<bdi dir="ltr">Top-Down, First-Match</bdi>)**: بمجرد مطابقة أي سطر (`ACE`) يُنفَّذ قراره (`permit` أو `deny`) ويتوقف الفحص فوراً.
+- **الرفض الضمني (<bdi dir="ltr">Implicit deny ip any any</bdi>)**: يوجد سطر رفض خفي في نهاية كل <bdi dir="ltr">ACL</bdi>؛ لذلك يجب وجود سطر `permit` واحد على الأقل وإلا سترفض القائمة كل حركة المرور.
+- **أماكن التطبيق الموصى بها**: تُطبّق <bdi dir="ltr">Standard ACL</bdi> (تطابق عنوان المصدر فقط) **قرب الوجهة**، بينما تُطبّق <bdi dir="ltr">Extended ACL</bdi> **قرب المصدر** لتوفير عرض النطاق.
+
+### مصطلحات <Term id="nat" /> الأربعة
+- **<bdi dir="ltr">Inside Local</bdi>**: عنوان الجهاز الداخلي الخاص (<bdi dir="ltr">RFC 1918</bdi>) قبل الترجمة.
+- **<bdi dir="ltr">Inside Global</bdi>**: العنوان العام الذي يظهر به الجهاز الداخلي للإنترنت بعد الترجمة.
+- **<bdi dir="ltr">Outside Global</bdi>**: العنوان العام الفعلي للخادم الخارجي على الإنترنت.
+- **<bdi dir="ltr">Outside Local</bdi>**: عنوان الجهاز الخارجي كما يظهر للشبكة الداخلية (عادةً يطابق <bdi dir="ltr">Outside Global</bdi>).

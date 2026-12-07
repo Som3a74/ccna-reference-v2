@@ -1,0 +1,24 @@
+---
+title: '5.9 بروتوكولات أمان الشبكات اللاسلكية (WPA, WPA2, WPA3)'
+description: مقارنة موثّقة بين WPA (TKIP) و WPA2 (AES-CCMP) و WPA3 (SAE / AES-GCMP / PMF) وأوضاع Personal مقابل Enterprise.
+examTopics:
+  - '5.9'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 5.9 (Describe wireless security protocols — WPA, WPA2, WPA3)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## مقارنة أجيال أمان <bdi dir="ltr">Wi-Fi</bdi>
+
+| الجيل | التشفير والسلامة | المصادقة | الحالة الأمنية |
+| :--- | :--- | :--- | :--- |
+| **<bdi dir="ltr">WPA</bdi>** | <bdi dir="ltr">TKIP / RC4</bdi> | <bdi dir="ltr">PSK</bdi> أو <bdi dir="ltr">802.1X</bdi> | قديم وغير آمن — يجب تجنبه |
+| **<bdi dir="ltr">WPA2</bdi>** | <bdi dir="ltr">AES-CCMP</bdi> | <bdi dir="ltr">PSK</bdi> (4-Way Handshake) أو <bdi dir="ltr">802.1X / EAP</bdi> | واسع الانتشار وآمن مع كلمة مرور قوية |
+| **<bdi dir="ltr">WPA3</bdi>** | <bdi dir="ltr">AES-CCMP / GCMP-256</bdi> + <bdi dir="ltr">PMF</bdi> إلزامي | **<bdi dir="ltr">SAE (Dragonfly)</bdi>** أو <bdi dir="ltr">802.1X (192-bit)</bdi> | الأقوى — يمنع هجمات القاموس دون اتصال ويوفر <bdi dir="ltr">Forward Secrecy</bdi> |

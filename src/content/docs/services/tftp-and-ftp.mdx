@@ -1,0 +1,25 @@
+---
+title: '4.9 وظائف TFTP و FTP في الشبكة (TFTP & FTP Capabilities)'
+description: مقارنة موثّقة بين TFTP (UDP/69) و FTP (TCP/20-21) واستخداماتهما في نسخ إعدادات وصور Cisco IOS.
+examTopics:
+  - '4.9'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 4.9 (Describe the capabilities and functions of TFTP/FTP in the network)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## مقارنة <bdi dir="ltr">TFTP</bdi> و <bdi dir="ltr">FTP</bdi>
+
+| الخاصية | <bdi dir="ltr">TFTP</bdi> | <bdi dir="ltr">FTP</bdi> |
+| :--- | :--- | :--- |
+| بروتوكول النقل والمنفذ | <bdi dir="ltr">UDP / 69</bdi> | <bdi dir="ltr">TCP / 21</bdi> (تحكم) و <bdi dir="ltr">TCP / 20</bdi> (بيانات) |
+| المصادقة (<bdi dir="ltr">Authentication</bdi>) | لا توجد | اسم مستخدم وكلمة مرور (بنص واضح؛ يفضّل `SCP/SFTP` للأمان) |
+| الموثوقية وإدارة المجلدات | أساسية جداً (نقل بسيط بدون استعراض مجلدات) | كاملة (إعادة إرسال `TCP` واستعراض وحذف المجلدات) |
+| الاستخدام الشائع في <bdi dir="ltr">CCNA</bdi> | نسخ احتياطي سريع لـ `running-config` وصور `IOS` داخل شبكة داخلية | نقل ملفات كبيرة بموثوقية أعلى عبر `copy ftp: flash:` |

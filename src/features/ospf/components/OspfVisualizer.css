@@ -1,0 +1,164 @@
+.ccna-ospf-viz {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ccna-ospf-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ccna-ospf-tab {
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  color: var(--ccna-text-primary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ccna-ospf-tab.is-active {
+  border-color: var(--ccna-accent);
+  background: var(--ccna-accent-soft);
+  color: var(--ccna-accent);
+}
+
+.ccna-ospf-pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.ccna-state-pill {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  color: var(--ccna-text-primary);
+  font-family: var(--sl-font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ccna-state-pill.is-past {
+  border-color: var(--ccna-success);
+  color: var(--ccna-success);
+}
+
+.ccna-state-pill.is-current {
+  border-color: var(--ccna-accent);
+  background: var(--ccna-accent-soft);
+  color: var(--ccna-accent);
+}
+
+.ccna-ospf-detail {
+  padding: 0.9rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--ccna-surface);
+  border-inline-start: 4px solid var(--ccna-accent);
+}
+
+.ccna-ospf-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.ccna-ospf-pkt {
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 0.35rem;
+  background: var(--ccna-accent-soft);
+  color: var(--ccna-accent);
+}
+
+.ccna-ospf-detail p {
+  margin: 0 !important;
+}
+
+.ccna-ospf-router-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.ccna-ospf-card {
+  padding: 0.85rem;
+  border-radius: 0.6rem;
+  border: 1.5px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ccna-ospf-card.role-dr {
+  border-color: var(--ccna-warning);
+}
+
+.ccna-ospf-card.role-bdr {
+  border-color: var(--ccna-accent);
+}
+
+.ccna-ospf-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ccna-role-badge {
+  font-family: var(--sl-font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: var(--ccna-accent-soft);
+  color: var(--ccna-accent);
+}
+
+.ccna-ospf-card.role-dr .ccna-role-badge {
+  color: var(--ccna-warning);
+}
+
+.ccna-ospf-rid {
+  font-family: var(--sl-font-mono);
+  font-size: 0.8rem;
+  color: var(--ccna-text-muted);
+}
+
+.ccna-ospf-pri-select {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.78rem;
+}
+
+.ccna-ospf-pri-select select {
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface-elevated);
+  color: var(--ccna-text-primary);
+  font-family: var(--sl-font-mono);
+}
+
+.ccna-ospf-note {
+  margin: 0 !important;
+  font-size: 0.86rem;
+  color: var(--ccna-text-muted);
+}

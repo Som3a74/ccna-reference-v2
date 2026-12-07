@@ -1,0 +1,24 @@
+---
+title: '4.7 سلوك جودة الخدمة QoS في التوجيه (Per-Hop Behavior)'
+description: 'شرح عربي موثّق لمفاهيم QoS: التصنيف والوسم (DSCP/CoS) والصفوف (LLQ/CBWFQ) وتفادي الازدحام و Policing مقابل Shaping.'
+examTopics:
+  - '4.7'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 4.7 (Forwarding Per-Hop Behavior — PHB for QoS)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## آليات <bdi dir="ltr">QoS Per-Hop Behavior (PHB)</bdi>
+
+1. **التصنيف (<bdi dir="ltr">Classification</bdi>)**: فرز الحركة حسب المنفذ أو البروتوكول أو الـ `ACL` قرب مصدرها (<bdi dir="ltr">Trust Boundary</bdi>).
+2. **الوسم (<bdi dir="ltr">Marking</bdi>)**: كتابة قيمة الأولوية في `CoS` (3 بت بالطبقة الثانية) أو `DSCP` (6 بت بالطبقة الثالثة، مثل `EF = 46` للصوت).
+3. **الصفوف والجدولة (<bdi dir="ltr">Queuing</bdi>)**: تخصيص صف أولوية صارم (`LLQ`) للصوت لمنع التأخير والتذبذب (`Jitter`)، وتوزيع النطاق على بقية الصفوف (`CBWFQ`).
+4. **إدارة الازدحام (<bdi dir="ltr">Congestion Avoidance</bdi>)**: مثل `WRED` لإسقاط حزم مختارة مبكراً قبل امتلاء الصف وحدوث `Tail Drop`.
+5. **<bdi dir="ltr">Policing</bdi> مقابل <bdi dir="ltr">Shaping</bdi>**: `Policing` يُسقط أو يعيد وسم الفائض فوراً (يُستخدم دخولاً وخروجاً)، بينما `Shaping` يُخزّن الفائض مؤقتاً لتنعيم التدفق (يُستخدم خروجاً فقط).

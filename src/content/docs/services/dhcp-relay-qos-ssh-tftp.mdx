@@ -1,0 +1,43 @@
+---
+title: DHCP Relay وجودة الخدمة QoS والوصول الآمن SSH و TFTP/FTP
+description: شرح عربي موثّق لـ DHCP Client/Relay ومفاهيم QoS (PHB) والوصول عن بُعد عبر SSH ومقارنة TFTP و FTP.
+examTopics:
+  - '4.6'
+  - '4.7'
+  - '4.8'
+  - '4.9'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-2131
+    tier: 1
+    section: Section 4.1 (DHCP Relay Agents)
+    url: https://www.rfc-editor.org/rfc/rfc2131
+  - id: rfc-4251
+    tier: 1
+    section: SSH-2 Protocol Architecture
+    url: https://www.rfc-editor.org/rfc/rfc4251
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 4.6, 4.7, 4.8 & 4.9
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## 1. <bdi dir="ltr">DHCP Client & DHCP Relay (Topic 4.6)</bdi>
+
+- يمكن ضبط واجهة الموجّه كعميل <bdi dir="ltr">DHCP</bdi> عبر `ip address dhcp`.
+- عند وجود خادم <bdi dir="ltr">DHCP</bdi> في شبكة أخرى، نضبط واجهة البوابة الافتراضية على الموجّه كـ **<bdi dir="ltr">DHCP Relay</bdi>** عبر الأمر `ip helper-address <dhcp-server-ip>` لتحويل رسائل `DHCPDISCOVER` (<bdi dir="ltr">Broadcast</bdi>) إلى <bdi dir="ltr">Unicast</bdi> نحو الخادم.
+
+## 2. جودة الخدمة <bdi dir="ltr">QoS — Per-Hop Behavior (Topic 4.7)</bdi>
+
+- **التصنيف والوسم (<bdi dir="ltr">Classification & Marking</bdi>)**: تحديد نوع الحركة ووسمها في الطبقة الثانية (`CoS` — 3 بت في وسم `802.1Q`) أو الطبقة الثالثة (`DSCP` — 6 بت في ترويسة `IP`، مثل `EF` لصوت `VoIP`).
+- **الصفوف وإدارة الازدحام (<bdi dir="ltr">Queuing & Congestion</bdi>)**: منح حركة الصوت والفيديو أولوية قصوى (<bdi dir="ltr">LLQ — Low Latency Queuing</bdi>) لتقليل التأخير (<bdi dir="ltr">Latency</bdi>) والتذبذب (<bdi dir="ltr">Jitter</bdi>).
+- **<bdi dir="ltr">Policing</bdi> مقابل <bdi dir="ltr">Shaping</bdi>**: يقوم <bdi dir="ltr">Policing</bdi> بإسقاط (<bdi dir="ltr">Drop</bdi>) أو إعادة وسم الحزم المتجاوزة للحد فوراً، بينما يقوم <bdi dir="ltr">Shaping</bdi> بتأخيرها مؤقتاً في ذاكرة تخزين (<bdi dir="ltr">Buffer</bdi>) لتنعيم معدل التدفق.
+
+## 3. الوصول عبر <bdi dir="ltr">SSH</bdi> ونقل الملفات <bdi dir="ltr">TFTP / FTP (Topics 4.8 & 4.9)</bdi>
+
+- **<bdi dir="ltr">SSH (TCP/22 — RFC 4251)</bdi>**: يتطلب على <bdi dir="ltr">Cisco IOS</bdi> ضبط `hostname` و`ip domain-name` وتوليد مفاتيح `crypto key generate rsa modulus 2048` وتفعيل `ip ssh version 2` و`transport input ssh` على خطوط `vty`.
+- **<bdi dir="ltr">TFTP</bdi> مقابل <bdi dir="ltr">FTP</bdi>**: يعمل <bdi dir="ltr">TFTP</bdi> عبر `UDP/69` بدون مصادقة (بسيط لنسخ الإعدادات وملفات النظام داخل شبكة موثوقة)، بينما يعمل <bdi dir="ltr">FTP</bdi> عبر `TCP/21` (للتحكم) و`TCP/20` (للبيانات) مع مصادقة وبموثوقية أعلى.

@@ -1,0 +1,27 @@
+---
+title: '4.8 إعداد الوصول عن بُعد عبر SSH (Remote Access Using SSH)'
+description: شرح عربي موثّق لخطوات تفعيل SSHv2 (RFC 4251) وتأمين خطوط VTY على أجهزة Cisco IOS.
+examTopics:
+  - '4.8'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-4251
+    tier: 1
+    section: SSH-2 Protocol Architecture
+    url: https://www.rfc-editor.org/rfc/rfc4251
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 4.8 (Configure network devices for remote access using SSH)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## المتطلبات الخمسة لتفعيل <bdi dir="ltr">SSHv2</bdi> على <bdi dir="ltr">Cisco IOS</bdi>
+1. تغيير اسم الجهاز عن الافتراضي (`hostname R1`).
+2. ضبط اسم النطاق (`ip domain-name lab.local`).
+3. إنشاء مستخدم محلي (`username admin secret <strong-pass>`).
+4. توليد مفاتيح التشفير (`crypto key generate rsa modulus 2048`) وتفعيل الإصدار الثاني (`ip ssh version 2`).
+5. حصر خطوط `vty` بـ `SSH` فقط (`transport input ssh`) وتفعيل الدخول المحلي (`login local`).

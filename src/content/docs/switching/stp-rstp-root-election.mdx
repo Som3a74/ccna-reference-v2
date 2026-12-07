@@ -1,0 +1,45 @@
+---
+title: بروتوكول STP / RSTP وانتخاب الجسر الجذري (Root Bridge Election)
+description: شرح عربي موثّق لآلية منع الحلقات في الطبقة الثانية وانتخاب Root Bridge وأدوار وحالات المنافذ في Rapid PVST+ (IEEE 802.1D-2004 Clause 17).
+examTopics:
+  - '2.5'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: ieee-802-1d-2004
+    tier: 1
+    section: Clause 17 (Rapid Spanning Tree Protocol — Roles 17.7 & States 17.10)
+    url: https://standards.ieee.org/ieee/802.1D/3433/
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 2.5 (Rapid PVST+ Spanning Tree Protocol)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { StpElectionVisualizer } from '@/features/stp-election/components/StpElectionVisualizer';
+
+## لماذا نحتاج <bdi dir="ltr">STP / RSTP</bdi>؟
+
+تُوفّر الوصلات المتعددة بين المبدلات (<bdi dir="ltr">Redundant Links</bdi>) حماية ضد انقطاع الكابلات، لكنها تخلق حلقات في الطبقة الثانية (<bdi dir="ltr">Layer 2 Loops</bdi>) تؤدي إلى عواصف بث (<bdi dir="ltr">Broadcast Storms</bdi>) وعدم استقرار جدول <bdi dir="ltr">MAC</bdi>. يعمل <bdi dir="ltr">RSTP (IEEE 802.1D-2004 Clause 17)</bdi> و<bdi dir="ltr">Rapid PVST+</bdi> على وضع منفذ احتياطي واحد في حالة <bdi dir="ltr">Discarding</bdi> لكسر الحلقة منطقياً مع تفعيله فوراً عند تعطل المسار الرئيسي.
+
+## محاكي انتخاب <bdi dir="ltr">Root Bridge</bdi> وأدوار المنافذ
+
+جرّب تغيير أولوية (<bdi dir="ltr">Bridge Priority</bdi>) أو سرعة الوصلات بين المبدلات الثلاثة لمراقبة إعادة الانتخاب فورياً:
+
+<StpElectionVisualizer client:visible />
+
+## خطوات الانتخاب القياسية
+
+1. **انتخاب الجسر الجذري (<bdi dir="ltr">Root Bridge</bdi>)**: يفوز المبدّل صاحب **أقل <bdi dir="ltr">Bridge ID (BID)</bdi>** (تُقارن أولاً قيمة `Priority` — الافتراضية `32768` + رقم `VLAN` — وعند التساوي يفوز أقل عنوان <bdi dir="ltr">MAC</bdi>). جميع منافذ الـ <bdi dir="ltr">Root Bridge</bdi> تكون <bdi dir="ltr">Designated Ports (DP)</bdi>.
+2. **انتخاب <bdi dir="ltr">Root Port (RP)</bdi>**: يختار كل مبدّل غير جذري منفذاً واحداً فقط يوفّر **أقل تكلفة مسار (<bdi dir="ltr">Root Path Cost</bdi>)** نحو الـ <bdi dir="ltr">Root Bridge</bdi> (وعند التساوي: أقل <bdi dir="ltr">Sender BID</bdi> ثم أقل <bdi dir="ltr">Sender Port ID</bdi>).
+3. **انتخاب <bdi dir="ltr">Designated Port (DP)</bdi> على كل وصلة**: يُختار منفذ واحد في حالة <bdi dir="ltr">Forwarding</bdi> على كل وصلة، ويُوضع المنفذ المقابل في حالة <bdi dir="ltr">Alternate (Discarding)</bdi>.
+
+## حالات المنافذ في <bdi dir="ltr">RSTP</bdi> (<bdi dir="ltr">Clause 17.10</bdi>)
+
+- **<bdi dir="ltr">Discarding</bdi>**: لا يُمرّر الإطارات ولا يتعلم عناوين <bdi dir="ltr">MAC</bdi> (تدمج حالات `Disabled` و`Blocking` و`Listening` القديمة).
+- **<bdi dir="ltr">Learning</bdi>**: يتعلم عناوين <bdi dir="ltr">MAC</bdi> دون تمرير بيانات المستخدم بعد.
+- **<bdi dir="ltr">Forwarding</bdi>**: يُمرّر الإطارات بشكل طبيعي.
+- **ميزات الحماية والتسريع**: <bdi dir="ltr">PortFast</bdi> (انتقال فوري لمنافذ الأجهزة الطرفية)، <bdi dir="ltr">BPDU Guard</bdi> (إغلاق المنفذ `err-disabled` عند استلام <bdi dir="ltr">BPDU</bdi> غير متوقع)، <bdi dir="ltr">Root Guard</bdi>، و<bdi dir="ltr">Loop Guard</bdi>.

@@ -1,0 +1,25 @@
+---
+title: '6.6 أدوات إدارة الإعدادات: Ansible و Terraform'
+description: مقارنة موثّقة بين قدرات Ansible (Agentless / Push / YAML) و Terraform (Declarative IaC / State / HCL).
+examTopics:
+  - '6.6'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 6.6 (Capabilities of configuration management mechanisms — Ansible & Terraform)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## مقارنة <bdi dir="ltr">Ansible</bdi> و <bdi dir="ltr">Terraform</bdi>
+
+| الخاصية | <bdi dir="ltr">Ansible</bdi> | <bdi dir="ltr">Terraform</bdi> |
+| :--- | :--- | :--- |
+| الدور الأساسي | إدارة الإعدادات والأتمتة (<bdi dir="ltr">Configuration Management</bdi>) | إنشاء وتوفير البنية التحتية (<bdi dir="ltr">Infrastructure Provisioning — IaC</bdi>) |
+| الحاجة لعميل (<bdi dir="ltr">Agent</bdi>) | **بدون عميل (<bdi dir="ltr">Agentless</bdi>)** عبر `SSH` أو `REST API` | **بدون عميل** عبر `API Providers` |
+| لغة الملفات | <bdi dir="ltr">YAML (Playbooks & Inventory)</bdi> | <bdi dir="ltr">HCL (HashiCorp Configuration Language)</bdi> |
+| نموذج العمل | نموذج الدفع (<bdi dir="ltr">Push</bdi>) مع خاصية التكرار الآمن (<bdi dir="ltr">Idempotency</bdi>) | تصريحي (<bdi dir="ltr">Declarative</bdi>) مع حفظ الحالة في `State File` |

@@ -1,0 +1,31 @@
+---
+title: '2.2 الاتصال بين المبدلات ووصلات 802.1Q Trunk و Native VLAN'
+description: شرح عربي موثّق لإعداد والتحقق من منافذ Trunk ووسم IEEE 802.1Q و Native VLAN مع محاكي تفاعلي.
+examTopics:
+  - '2.2'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: ieee-802-1q
+    tier: 1
+    section: Clause 9 (VLAN Tagged Frame format — TPID 0x8100 & 12-bit VID)
+    url: https://standards.ieee.org/ieee/802.1Q/6844/
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 2.2 (Configure and verify interswitch connectivity — Trunk, 802.1Q, Native VLAN)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { VlanTrunkVisualizer } from '@/features/vlan-trunk/components/VlanTrunkVisualizer';
+
+## كيف تعمل وصلة <bdi dir="ltr">802.1Q Trunk</bdi>؟
+تحمل وصلة <bdi dir="ltr">Trunk</bdi> حركة مرور عدة <bdi dir="ltr">VLANs</bdi> بين المبدّلات عبر إدراج وسم `802.1Q` بحجم 4 بايت (`TPID 0x8100 + 12-bit VID`)، بينما تُرسل حركة **<bdi dir="ltr">Native VLAN</bdi>** بدون وسم (<bdi dir="ltr">Untagged</bdi>).
+
+<VlanTrunkVisualizer client:visible />
+
+## نقاط تحقق مهمة
+- يجب تطابق `Native VLAN` على طرفي وصلة الـ `Trunk` (ويُفضَّل تغييرها عن `VLAN 1` الافتراضية).
+- للتحقق على <bdi dir="ltr">Cisco IOS</bdi>: استخدم `show interfaces trunk` لمراجعة الوضع، والـ `Native VLAN`، والـ `Allowed VLANs`.

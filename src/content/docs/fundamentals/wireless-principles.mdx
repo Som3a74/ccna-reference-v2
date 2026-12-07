@@ -1,0 +1,25 @@
+---
+title: '1.11 مبادئ الشبكات اللاسلكية (Wireless Principles)'
+description: شرح عربي موثّق لقنوات Wi-Fi غير المتداخلة (1 و 6 و 11)، ومعرّف SSID، وموجات RF، والتشفير اللاسلكي.
+examTopics:
+  - '1.11'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.11 (Describe wireless principles)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## 1. القنوات غير المتداخلة (<bdi dir="ltr">Non-overlapping Wi-Fi Channels</bdi>)
+- في نطاق **`2.4 GHz`**: القنوات الثلاث غير المتداخلة هي **`1` و `6` و `11`** (بعرض `20 MHz`). استخدام قنوات متداخلة (مثل `1` و`3`) يسبب تداخلاً شديداً (<bdi dir="ltr">Adjacent-Channel Interference</bdi>).
+- في نطاق **`5 GHz`**: يوفر أكثر من 20 قناة غير متداخلة وسرعات أعلى، لكن مدى اختراقه للجدران أقل من `2.4 GHz`.
+
+## 2. <bdi dir="ltr">SSID</bdi> وموجات <bdi dir="ltr">RF</bdi> والتشفير
+- **<bdi dir="ltr">SSID</bdi>**: اسم الشبكة اللاسلكية المقروء للمستخدم، ويُربط عادةً بـ <bdi dir="ltr">VLAN</bdi> محددة.
+- **سلوك موجات <bdi dir="ltr">RF</bdi>**: تتأثر بالامتصاص (<bdi dir="ltr">Absorption</bdi> في الجدران والماء)، والانعكاس (<bdi dir="ltr">Reflection</bdi> عن المعادن)، والتشتت (<bdi dir="ltr">Scattering</bdi>)، والتداخل من أجهزة أخرى (مثل الميكروويف و<bdi dir="ltr">Bluetooth</bdi>).
+- **التشفير (<bdi dir="ltr">Encryption</bdi>)**: يحمي البيانات في الهواء عبر <bdi dir="ltr">AES-CCMP (WPA2)</bdi> أو <bdi dir="ltr">AES-GCMP (WPA3)</bdi>.

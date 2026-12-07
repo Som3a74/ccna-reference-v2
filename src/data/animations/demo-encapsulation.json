@@ -1,0 +1,92 @@
+{
+  "id": "encapsulation-host-to-host-demo",
+  "title": "عرض تجريبي: رحلة التغليف (Encapsulation) عبر الشبكة",
+  "actors": ["hostA", "switch", "router", "hostB"],
+  "steps": [
+    {
+      "id": 1,
+      "caption": "يُنشئ التطبيق على Host A بيانات المستخدم (Data) ويُمررها إلى طبقة النقل (Transport Layer).",
+      "highlight": ["hostA"],
+      "pdu": {
+        "name": "Data",
+        "headers": ["App Data"]
+      },
+      "sources": [
+        {
+          "id": "itu-t-x200",
+          "tier": 1,
+          "section": "Clause 7 (OSI Layers & PDUs)",
+          "url": "https://www.itu.int/rec/T-REC-X.200"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "caption": "تُضيف طبقة النقل ترويسة TCP (أرقام المنافذ) لتصبح وحدة البيانات Segment، ثم تُضيف طبقة الشبكة ترويسة IP لتصبح Packet.",
+      "highlight": ["hostA"],
+      "pdu": {
+        "name": "Packet",
+        "headers": ["IP Header", "TCP Header", "App Data"]
+      },
+      "sources": [
+        {
+          "id": "itu-t-x200",
+          "tier": 1,
+          "section": "Clause 7 (OSI Layers & PDUs)",
+          "url": "https://www.itu.int/rec/T-REC-X.200"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "caption": "تُضيف طبقة ربط البيانات ترويسة Ethernet وذيل FCS لتشكيل Frame، ثم يمر عبر Switch الذي يتخذ قراره بناءً على عنوان MAC.",
+      "highlight": ["hostA", "switch"],
+      "pdu": {
+        "name": "Frame",
+        "headers": ["Eth Header", "IP Header", "TCP Header", "App Data", "FCS"]
+      },
+      "sources": [
+        {
+          "id": "ieee-802-3",
+          "tier": 1,
+          "section": "Clause 3 (MAC frame structure & FCS)",
+          "url": "https://www.ieee802.org/3/"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "caption": "يستقبل Router الإطار، يفحص عنوان IP الوجهة لاتخاذ قرار التوجيه، ويُعيد كتابة ترويسة الطبقة الثانية للقفزة التالية مع بقاء عناوين IP كما هي.",
+      "highlight": ["router"],
+      "pdu": {
+        "name": "Frame",
+        "headers": ["New Eth Header", "IP Header", "TCP Header", "App Data", "FCS"]
+      },
+      "sources": [
+        {
+          "id": "rfc-791",
+          "tier": 1,
+          "section": "Section 3.1 (Internet Header Format)",
+          "url": "https://www.rfc-editor.org/rfc/rfc791"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "caption": "يستقبل Host B الإطار وتقوم كل طبقة بعملية فك التغليف (De-encapsulation) حتى تصل البيانات الأصلية إلى التطبيق.",
+      "highlight": ["hostB"],
+      "pdu": {
+        "name": "Data",
+        "headers": ["App Data"]
+      },
+      "sources": [
+        {
+          "id": "itu-t-x200",
+          "tier": 1,
+          "section": "Clause 7 (OSI Layers & PDUs)",
+          "url": "https://www.itu.int/rec/T-REC-X.200"
+        }
+      ]
+    }
+  ]
+}

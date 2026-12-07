@@ -1,0 +1,250 @@
+{
+  "id": "encapsulation-host-to-host",
+  "title": "التغليف وفك التغليف (Encapsulation & De-encapsulation) من Host A إلى Host B",
+  "actors": ["hostA", "switch", "router", "hostB"],
+  "actorLayers": {
+    "hostA": [7, 4, 3, 2, 1],
+    "switch": [2, 1],
+    "router": [3, 2, 1],
+    "hostB": [7, 4, 3, 2, 1]
+  },
+  "steps": [
+    {
+      "id": 1,
+      "caption": "1) Host A — طبقة التطبيقات (L7 Application): يُنشئ التطبيق بيانات المستخدم (App Data) ويُمرّرها للأسفل نحو طبقة النقل عبر Adjacent-layer interaction.",
+      "highlight": ["hostA"],
+      "activeActor": "hostA",
+      "activeLayer": 7,
+      "actionTag": "Create App Data",
+      "operation": "encapsulate",
+      "pdu": {
+        "name": "Data",
+        "headers": ["App Data (HTTP)"]
+      },
+      "sources": [
+        {
+          "id": "itu-t-x200",
+          "tier": 1,
+          "section": "Clause 7.1 (Application Layer)",
+          "url": "https://www.itu.int/rec/T-REC-X.200"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "caption": "2) Host A — طبقة النقل (L4 Transport): تُغلّف البيانات بإضافة ترويسة TCP (أرقام المنافذ Source/Dest Port وأرقام التسلسل) فتتحول وحدة البيانات إلى Segment.",
+      "highlight": ["hostA"],
+      "activeActor": "hostA",
+      "activeLayer": 4,
+      "actionTag": "+ TCP Header (Ports)",
+      "operation": "encapsulate",
+      "pdu": {
+        "name": "Segment",
+        "headers": ["TCP Header", "App Data (HTTP)"]
+      },
+      "sources": [
+        {
+          "id": "rfc-9293",
+          "tier": 1,
+          "section": "Section 3.1 (TCP Header Format)",
+          "url": "https://www.rfc-editor.org/rfc/rfc9293"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "caption": "3) Host A — طبقة الشبكة (L3 Network): تُضيف ترويسة IP (عنوان Source IP وعنوان Destination IP) حول الـ Segment فتصبح وحدة البيانات Packet.",
+      "highlight": ["hostA"],
+      "activeActor": "hostA",
+      "activeLayer": 3,
+      "actionTag": "+ IP Header (Src/Dst IP)",
+      "operation": "encapsulate",
+      "pdu": {
+        "name": "Packet",
+        "headers": ["IP Header", "TCP Header", "App Data (HTTP)"]
+      },
+      "sources": [
+        {
+          "id": "rfc-791",
+          "tier": 1,
+          "section": "Section 3.1 (Internet Header Format)",
+          "url": "https://www.rfc-editor.org/rfc/rfc791"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "caption": "4) Host A — طبقة ربط البيانات (L2 Data Link): تُضيف ترويسة Ethernet (عنوان MAC المصدر، وعنوان MAC الوجهة وهو منفذ Router) وذيل FCS للتحقق من الأخطاء فتصبح Frame.",
+      "highlight": ["hostA"],
+      "activeActor": "hostA",
+      "activeLayer": 2,
+      "actionTag": "+ Eth Header & FCS",
+      "operation": "encapsulate",
+      "pdu": {
+        "name": "Frame",
+        "headers": ["Eth Header (MAC)", "IP Header", "TCP Header", "App Data (HTTP)", "FCS"]
+      },
+      "sources": [
+        {
+          "id": "ieee-802-3",
+          "tier": 1,
+          "section": "Clause 3 (MAC frame structure & FCS)",
+          "url": "https://www.ieee802.org/3/"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "caption": "5) Host A — الطبقة الفيزيائية (L1 Physical): تُحوّل الإطار الكامل إلى إشارات وبتات (Bits: 0 و 1) تُرسل عبر الكابل النحاسي أو الليفي نحو المبدّل (Switch).",
+      "highlight": ["hostA"],
+      "activeActor": "hostA",
+      "activeLayer": 1,
+      "actionTag": "Send Bits on Wire →",
+      "operation": "transmit",
+      "pdu": {
+        "name": "Bits",
+        "headers": ["10101011...", "Encoded Frame Bits", "...01101"]
+      },
+      "sources": [
+        {
+          "id": "itu-t-x200",
+          "tier": 1,
+          "section": "Clause 7.7 (Physical Layer)",
+          "url": "https://www.itu.int/rec/T-REC-X.200"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "caption": "6) عند المبدّل (Switch — L2 Data Link): يستقبل Switch البتات في L1 ثم يفحص عنوان MAC الوجهة في L2 فقط (لا يصعد إلى L3)، ويُمرّر Frame نحو منفذ Router دون أي تعديل على IP أو TCP.",
+      "highlight": ["switch"],
+      "activeActor": "switch",
+      "activeLayer": 2,
+      "actionTag": "L2 MAC Lookup & Forward",
+      "operation": "switch",
+      "pdu": {
+        "name": "Frame",
+        "headers": ["Eth Header (MAC)", "IP Header", "TCP Header", "App Data (HTTP)", "FCS"]
+      },
+      "sources": [
+        {
+          "id": "ieee-802-3",
+          "tier": 1,
+          "section": "Clause 3 (MAC frame structure)",
+          "url": "https://www.ieee802.org/3/"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "caption": "7) عند الموجّه (Router — L3 Network): يُزيل ترويسة Ethernet القديمة و FCS في L2، ثم يصعد إلى L3 لفحص Destination IP واتخاذ قرار التوجيه، وبعدها يعيد تغليف الحزمة في L2 بترويسة Ethernet و FCS جديدين للقفزة التالية نحو Host B. تبقى عناوين IP كما هي (إلا مع NAT).",
+      "highlight": ["router"],
+      "activeActor": "router",
+      "activeLayer": 3,
+      "actionTag": "L3 Route & Rewrite L2",
+      "operation": "route",
+      "pdu": {
+        "name": "Frame",
+        "headers": ["New Eth Header (Next-Hop)", "IP Header", "TCP Header", "App Data (HTTP)", "New FCS"]
+      },
+      "sources": [
+        {
+          "id": "rfc-791",
+          "tier": 1,
+          "section": "Section 2.3 & Section 3.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc791"
+        },
+        {
+          "id": "ieee-802-3",
+          "tier": 1,
+          "section": "Clause 3 (MAC frame structure)",
+          "url": "https://www.ieee802.org/3/"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "caption": "8) Host B — طبقة ربط البيانات (L2 Data Link): بعد استقبال البتات في L1، تتحقق L2 من سلامة الإطار عبر FCS ومطابقة عنوان MAC الوجهة، ثم تُزيل ترويسة Ethernet وذيل FCS وتُصعّد Packet إلى L3.",
+      "highlight": ["hostB"],
+      "activeActor": "hostB",
+      "activeLayer": 2,
+      "actionTag": "Check FCS & Strip Eth",
+      "operation": "decapsulate",
+      "pdu": {
+        "name": "Packet",
+        "headers": ["IP Header", "TCP Header", "App Data (HTTP)"]
+      },
+      "sources": [
+        {
+          "id": "ieee-802-3",
+          "tier": 1,
+          "section": "Clause 3 (MAC frame structure & FCS)",
+          "url": "https://www.ieee802.org/3/"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "caption": "9) Host B — طبقة الشبكة (L3 Network): تتحقق من أن Destination IP يطابق عنوان Host B، ثم تُزيل ترويسة IP وتُصعّد الـ Segment إلى طبقة النقل L4.",
+      "highlight": ["hostB"],
+      "activeActor": "hostB",
+      "activeLayer": 3,
+      "actionTag": "Check IP & Strip IP",
+      "operation": "decapsulate",
+      "pdu": {
+        "name": "Segment",
+        "headers": ["TCP Header", "App Data (HTTP)"]
+      },
+      "sources": [
+        {
+          "id": "rfc-791",
+          "tier": 1,
+          "section": "Section 3.1 (Internet Header Format)",
+          "url": "https://www.rfc-editor.org/rfc/rfc791"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "caption": "10) Host B — طبقة النقل (L4 Transport): تفحص رقم المنفذ (Destination Port) لتحديد التطبيق المستهدف، وتُزيل ترويسة TCP ثم تُسلّم البيانات الأصلية إلى طبقة التطبيقات.",
+      "highlight": ["hostB"],
+      "activeActor": "hostB",
+      "activeLayer": 4,
+      "actionTag": "Check Port & Strip TCP",
+      "operation": "decapsulate",
+      "pdu": {
+        "name": "Data",
+        "headers": ["App Data (HTTP)"]
+      },
+      "sources": [
+        {
+          "id": "rfc-9293",
+          "tier": 1,
+          "section": "Section 3.1 (TCP Header Format)",
+          "url": "https://www.rfc-editor.org/rfc/rfc9293"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "caption": "11) Host B — طبقة التطبيقات (L7 Application): يستلم التطبيق البيانات الأصلية (App Data) كاملة، وبذلك يكتمل التواصل المنطقي بين كل طبقة ونظيرتها (Same-layer interaction).",
+      "highlight": ["hostB"],
+      "activeActor": "hostB",
+      "activeLayer": 7,
+      "actionTag": "Delivered to App ✓",
+      "operation": "deliver",
+      "pdu": {
+        "name": "Data",
+        "headers": ["App Data (HTTP)"]
+      },
+      "sources": [
+        {
+          "id": "itu-t-x200",
+          "tier": 1,
+          "section": "Clause 7.1 (Application Layer)",
+          "url": "https://www.itu.int/rec/T-REC-X.200"
+        }
+      ]
+    }
+  ]
+}

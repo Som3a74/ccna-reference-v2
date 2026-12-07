@@ -1,0 +1,40 @@
+---
+title: حالات جوار OSPF وانتخاب DR و BDR (OSPFv2 States & DR/BDR)
+description: شرح عربي موثّق لحالات جوار OSPFv2 السبع (RFC 2328 Section 10.1) وآلية انتخاب DR و BDR (Section 9.4) مع محاكي تفاعلي.
+examTopics:
+  - '3.4'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-2328
+    tier: 1
+    section: Section 9.4 (DR/BDR Election) & Section 10.1 (Neighbor States)
+    url: https://www.rfc-editor.org/rfc/rfc2328
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 3.4 (Configure and verify single area OSPFv2)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import Term from '@/features/glossary/components/Term.astro';
+import { OspfVisualizer } from '@/features/ospf/components/OspfVisualizer';
+
+## كيف يبني <Term id="ospf" /> علاقات الجوار؟
+
+يستخدم <bdi dir="ltr">OSPFv2 (RFC 2328)</bdi> حزم <bdi dir="ltr">Hello</bdi> المرسلة عبر عنوان البث المتعدد `224.0.0.5` (<bdi dir="ltr">AllSPFRouters</bdi>) لاكتشاف الجيران والتأكد من تطابق المعايير الأساسية (مثل رقم المنطقة <bdi dir="ltr">Area ID</bdi>، مؤقتات <bdi dir="ltr">Hello/Dead</bdi>، قناع الشبكة على وصلات <bdi dir="ltr">Broadcast</bdi>، والمصادقة).
+
+## المحاكي التفاعلي: حالات الجوار وانتخاب <bdi dir="ltr">DR / BDR</bdi>
+
+<OspfVisualizer client:visible />
+
+## قواعد اختيار <bdi dir="ltr">OSPF Router ID</bdi>
+
+يختار الموجّه معرّف <bdi dir="ltr">Router ID (32-bit)</bdi> بالترتيب التالي:
+1. الأمر اليدوي `router-id x.x.x.x` داخل إعدادات عملية <bdi dir="ltr">OSPF</bdi>.
+2. أعلى عنوان <bdi dir="ltr">IPv4</bdi> على واجهة <bdi dir="ltr">Loopback</bdi> نشطة (`up/up`).
+3. أعلى عنوان <bdi dir="ltr">IPv4</bdi> على واجهة فيزيائية نشطة (`up/up`).
+
+> **تنبيه للاختبار**: انتخاب <bdi dir="ltr">DR/BDR</bdi> **غير استباقي (<bdi dir="ltr">Non-Preemptive</bdi>)**؛ أي أن إضافة موجّه جديد بأولوية أعلى لن يُسقط الـ <bdi dir="ltr">DR</bdi> الحالي إلا بعد إعادة تشغيل عملية <bdi dir="ltr">OSPF</bdi> أو تعطل الـ <bdi dir="ltr">DR</bdi>.

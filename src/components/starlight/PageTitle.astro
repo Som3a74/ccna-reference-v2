@@ -1,0 +1,172 @@
+---
+import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import type { PageStatus } from '@/features/schema/sourceSchema';
+
+const { entry } = Astro.locals.starlightRoute;
+const data = entry.data as {
+  examTopics?: string[];
+  examVersions?: string[];
+  status?: PageStatus;
+  lastVerified?: string | Date;
+};
+
+const statusLabels: Record<PageStatus, string> = {
+  draft: 'مسودة (Draft)',
+  reviewed: 'قيد المراجعة (Reviewed)',
+  verified: 'موثّق (Verified)',
+};
+
+const formattedDate =
+  data.lastVerified instanceof Date
+    ? data.lastVerified.toISOString().slice(0, 10)
+    : data.lastVerified;
+
+const pageKey = entry.id || 'index';
+---
+
+<DefaultPageTitle />
+
+{data.status && (
+  <div class="ccna-page-meta" aria-label="بيانات التوثيق">
+    <span class={`ccna-status-badge ccna-status-${data.status}`}>
+      {statusLabels[data.status]}
+    </span>
+
+    {formattedDate && (
+      <span class="ccna-meta-item">
+        آخر تحقق: <bdi dir="ltr">{formattedDate}</bdi>
+      </span>
+    )}
+
+    {data.examVersions && data.examVersions.length > 0 && (
+      <span class="ccna-meta-item">
+        إصدار الاختبار: <bdi dir="ltr">{data.examVersions.join(' / ')}</bdi>
+      </span>
+    )}
+
+    {data.examTopics && data.examTopics.length > 0 && (
+      <span class="ccna-meta-item">
+        المواضيع: <bdi dir="ltr">{data.examTopics.join(', ')}</bdi>
+      </span>
+    )}
+
+    <button
+      type="button"
+      class="ccna-complete-toggle"
+      data-ccna-page-key={pageKey}
+      aria-pressed="false"
+    >
+      تحديد كمكتمل
+    </button>
+  </div>
+)}
+
+<script>
+  const STORAGE_KEY = 'ccna-completed-pages';
+
+  function readCompletedSet(): Set<string> {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return new Set();
+      const parsed: unknown = JSON.parse(raw);
+      return Array.isArray(parsed) ? new Set(parsed.map(String)) : new Set();
+    } catch {
+      return new Set();
+    }
+  }
+
+  function writeCompletedSet(set: Set<string>): void {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set)));
+      window.dispatchEvent(new CustomEvent('ccna-progress-updated'));
+    } catch {
+      // Ignore storage quota or private mode errors
+    }
+  }
+
+  function syncToggleButton(): void {
+    const button = document.querySelector<HTMLButtonElement>('.ccna-complete-toggle');
+    if (!button) return;
+
+    const pageKey = button.dataset.ccnaPageKey;
+    if (!pageKey) return;
+
+    const applyState = (isDone: boolean) => {
+      button.setAttribute('aria-pressed', String(isDone));
+      button.classList.toggle('is-completed', isDone);
+      button.textContent = isDone ? 'مكتمل ✓' : 'تحديد كمكتمل';
+    };
+
+    applyState(readCompletedSet().has(pageKey));
+
+    button.addEventListener('click', () => {
+      const set = readCompletedSet();
+      if (set.has(pageKey)) {
+        set.delete(pageKey);
+      } else {
+        set.add(pageKey);
+      }
+      writeCompletedSet(set);
+      applyState(set.has(pageKey));
+    });
+  }
+
+  syncToggleButton();
+</script>
+
+<style>
+  .ccna-page-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-block-start: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--ccna-border);
+    background: var(--ccna-surface-elevated);
+    font-size: 0.84rem;
+    color: var(--ccna-text-muted);
+  }
+
+  .ccna-status-badge {
+    font-weight: 600;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+
+  .ccna-status-draft {
+    background: rgba(251, 191, 36, 0.16);
+    color: var(--ccna-warning);
+  }
+
+  .ccna-status-reviewed {
+    background: var(--ccna-accent-soft);
+    color: var(--ccna-accent);
+  }
+
+  .ccna-status-verified {
+    background: rgba(74, 222, 128, 0.16);
+    color: var(--ccna-success);
+  }
+
+  .ccna-complete-toggle {
+    margin-inline-start: auto;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--ccna-border);
+    background: var(--ccna-surface);
+    color: var(--ccna-text-primary);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .ccna-complete-toggle.is-completed {
+    border-color: var(--ccna-success);
+    color: var(--ccna-success);
+    font-weight: 600;
+  }
+</style>

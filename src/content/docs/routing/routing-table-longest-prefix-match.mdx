@@ -1,0 +1,49 @@
+---
+title: جدول التوجيه وأطول بادئة مطابقة (Routing Table & Longest-Prefix Match)
+description: شرح عربي موثّق لقراءة جدول التوجيه وقواعد قرار التوجيه (Longest-Prefix Match ثم Administrative Distance ثم Metric) مع محاكي تفاعلي.
+examTopics:
+  - '3.1'
+  - '3.2'
+  - '3.3'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-4632
+    tier: 1
+    section: BCP 122 Section 5.1 (Longest Prefix Match Forwarding)
+    url: https://www.rfc-editor.org/rfc/rfc4632
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 3.1, 3.2 & 3.3 (Routing Table & Forwarding Decisions)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { LongestPrefixMatcher } from '@/features/routing-lpm/components/LongestPrefixMatcher';
+
+## كيف يقرر الموجّه إلى أين يرسل الحزمة؟
+
+عند وصول حزمة <bdi dir="ltr">IP</bdi> إلى الموجّه، يتبع الترتيب الصارم التالي:
+1. **أطول بادئة مطابقة (<bdi dir="ltr">Longest-Prefix Match — LPM</bdi>)**: يُفضَّل دائماً المسار الأكثر تحديداً (صاحب أكبر رقم قناع مثل `/28` على `/24`)، **بغض النظر عن بروتوكول التوجيه أو المسافة الإدارية (<bdi dir="ltr">AD</bdi>)**.
+2. **أقل مسافة إدارية (<bdi dir="ltr">Administrative Distance — AD</bdi>)**: تُستخدم فقط عند تعلّم **نفس البادئة بالضبط** من مصدرين مختلفين (مثل <bdi dir="ltr">Static = 1</bdi> مقابل <bdi dir="ltr">OSPF = 110</bdi>) لتحديد أي مسار يدخل جدول التوجيه.
+3. **أقل مقياس (<bdi dir="ltr">Metric</bdi>)**: يُستخدم للمقارنة بين مسارين بنفس البادئة ومن نفس بروتوكول التوجيه.
+
+## المحاكي التفاعلي لجدول التوجيه (<bdi dir="ltr">Longest-Prefix Match</bdi>)
+
+اختبر عنوان `10.1.1.50` ولاحظ كيف يتفوق مسار <bdi dir="ltr">OSPF /28 (AD=110)</bdi> على المسار الثابت <bdi dir="ltr">Static /24 (AD=1)</bdi>:
+
+<LongestPrefixMatcher client:visible />
+
+## المسافات الإدارية الافتراضية في <bdi dir="ltr">Cisco IOS</bdi>
+
+| مصدر المسار | الرمز في الجدول | <bdi dir="ltr">AD</bdi> الافتراضية |
+| :--- | :---: | :---: |
+| <bdi dir="ltr">Connected</bdi> | `C` | `0` |
+| <bdi dir="ltr">Static Route</bdi> | `S` | `1` |
+| <bdi dir="ltr">eBGP</bdi> | `B` | `20` |
+| <bdi dir="ltr">Internal EIGRP</bdi> | `D` | `90` |
+| <bdi dir="ltr">OSPF</bdi> | `O` | `110` |
+| <bdi dir="ltr">IS-IS</bdi> | `i` | `115` |
+| <bdi dir="ltr">RIP</bdi> | `R` | `120` |

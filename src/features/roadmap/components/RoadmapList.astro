@@ -1,0 +1,91 @@
+---
+import { loadTopicsConfig } from '@/features/data/loadTopics';
+
+const topicsConfig = loadTopicsConfig();
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="ccna-roadmap">
+  {topicsConfig.domains.map((domain) => (
+    <div class="ccna-domain-block">
+      <h2 id={`domain-${domain.id.replace(/\./g, '-')}`}>
+        <bdi dir="ltr">{domain.id}</bdi> {domain.titleAr} (
+        <bdi dir="ltr">{domain.titleEn} — {domain.weightPercent}%</bdi>)
+      </h2>
+      <ul class="ccna-topic-list">
+        {domain.topics.map((topic) => (
+          <li id={`topic-${topic.id.replace(/\./g, '-')}`} class="ccna-topic-item">
+            <div class="ccna-topic-main">
+              <strong class="ccna-topic-id">
+                <bdi dir="ltr">{topic.id}</bdi>
+              </strong>
+              {topic.slug ? (
+                <a href={`${baseUrl}/${topic.slug}/`}>{topic.titleAr}</a>
+              ) : (
+                <span>{topic.titleAr}</span>
+              )}
+              <span class="ccna-topic-en">
+                (<bdi dir="ltr">{topic.titleEn}</bdi>)
+              </span>
+            </div>
+            <span class="ccna-topic-status">
+              {topic.slug ? 'متاح' : 'قيد الإعداد'}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<style>
+  .ccna-domain-block {
+    margin-block-end: 2rem;
+  }
+
+  .ccna-topic-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .ccna-topic-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--ccna-border);
+    background: var(--ccna-surface-elevated);
+    scroll-margin-top: 5rem;
+  }
+
+  .ccna-topic-main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: baseline;
+  }
+
+  .ccna-topic-id {
+    color: var(--ccna-accent);
+  }
+
+  .ccna-topic-en {
+    font-size: 0.85rem;
+    color: var(--ccna-text-muted);
+  }
+
+  .ccna-topic-status {
+    font-size: 0.78rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--ccna-border);
+    color: var(--ccna-text-muted);
+    white-space: nowrap;
+  }
+</style>

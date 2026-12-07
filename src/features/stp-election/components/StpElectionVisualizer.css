@@ -1,0 +1,55 @@
+.ccna-stp-viz {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ccna-stp-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 0.65rem;
+}
+
+.ccna-stp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+}
+
+.ccna-stp-field select {
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  color: var(--ccna-text-primary);
+  font-family: var(--sl-font-mono);
+  font-size: 0.82rem;
+}
+
+.ccna-stp-stage {
+  background: var(--ccna-surface);
+  border: 1px solid var(--ccna-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  overflow-x: auto;
+}
+
+.ccna-stp-svg {
+  width: 100%;
+  height: auto;
+  min-width: 480px;
+  display: block;
+}
+
+.ccna-stp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.84rem;
+}

@@ -1,0 +1,33 @@
+---
+title: '4.5 استخدام Syslog ومستويات الرسائل (Syslog Facilities & Levels)'
+description: شرح عربي موثّق لبروتوكول Syslog (RFC 5424) ومستويات الخطورة 0–7 والـ Facilities ووجهات التسجيل مع المستكشف التفاعلي.
+examTopics:
+  - '4.5'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-5424
+    tier: 1
+    section: Section 6.2.1 (Syslog Facilities & Severity Levels 0–7)
+    url: https://www.rfc-editor.org/rfc/rfc5424
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 4.5 (Describe the use of syslog features including facilities and levels)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { SyslogSeverityExplorer } from '@/features/syslog/components/SyslogSeverityExplorer';
+
+## صيغة رسالة <bdi dir="ltr">Syslog</bdi> ومفهوم <bdi dir="ltr">Facility</bdi>
+
+تظهر رسالة <bdi dir="ltr">Syslog</bdi> على أجهزة <bdi dir="ltr">Cisco IOS</bdi> بالصيغة `%FACILITY-SEVERITY-MNEMONIC: description` (مثلاً `%LINK-3-UPDOWN`) وتُرسل إلى خادم التسجيل عبر **<bdi dir="ltr">UDP/514</bdi>**:
+- **<bdi dir="ltr">Facility</bdi>**: يحدد العملية أو النظام الفرعي الذي أصدر الرسالة (مثل `SYS`, `LINK`, `OSPF`, `SEC`، أو `local0`–`local7` وفق <bdi dir="ltr">RFC 5424</bdi>).
+- **<bdi dir="ltr">Severity Level (0–7)</bdi>**: يحدد مدى خطورة الحدث من `0` (<bdi dir="ltr">Emergency</bdi>) إلى `7` (<bdi dir="ltr">Debugging</bdi>).
+- **وجهات التسجيل (<bdi dir="ltr">Logging Destinations</bdi>)**: منفذ <bdi dir="ltr">Console</bdi>، خطوط <bdi dir="ltr">VTY</bdi> (`terminal monitor`)، الذاكرة الداخلية (`logging buffered`)، وخادم <bdi dir="ltr">Syslog</bdi> خارجي (`logging host <ip>`).
+
+## المستكشف التفاعلي لمستويات خطورة <bdi dir="ltr">Syslog</bdi>
+
+<SyslogSeverityExplorer client:visible />

@@ -1,0 +1,35 @@
+---
+title: '2.8 طرق الوصول لإدارة أجهزة الشبكة (Device Management Access)'
+description: مقارنة Telnet و SSH و HTTP و HTTPS ومنفذ Console وخوادم TACACS+/RADIUS والإدارة السحابية.
+examTopics:
+  - '2.8'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-4251
+    tier: 1
+    section: SSH-2 Protocol Architecture
+    url: https://www.rfc-editor.org/rfc/rfc4251
+  - id: rfc-8907
+    tier: 1
+    section: TACACS+ Protocol
+    url: https://www.rfc-editor.org/rfc/rfc8907
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 2.8 (Network device management access)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## مقارنة قنوات إدارة أجهزة الشبكة
+
+| الطريقة | المنفذ / النوع | التشفير | الاستخدام الموصى به |
+| :--- | :--- | :---: | :--- |
+| **<bdi dir="ltr">Console</bdi>** | <bdi dir="ltr">Out-of-Band (RS-232 / USB)</bdi> | اتصال مباشر | الإعداد الأولي واستعادة الجهاز عند تعطل الشبكة |
+| **<bdi dir="ltr">SSH</bdi>** | <bdi dir="ltr">TCP / 22</bdi> | نعم (مشفّر) | المعيار الآمن للإدارة عبر <bdi dir="ltr">CLI</bdi> عن بُعد |
+| **<bdi dir="ltr">Telnet</bdi>** | <bdi dir="ltr">TCP / 23</bdi> | لا (نص واضح) | غير آمن — يجب تعطيله في بيئة الإنتاج |
+| **<bdi dir="ltr">HTTPS / HTTP</bdi>** | <bdi dir="ltr">TCP / 443</bdi> vs <bdi dir="ltr">TCP / 80</bdi> | <bdi dir="ltr">HTTPS</bdi> فقط | الإدارة عبر واجهة الويب (<bdi dir="ltr">WLC GUI</bdi> / <bdi dir="ltr">RESTCONF</bdi>) |
+| **<bdi dir="ltr">TACACS+ / RADIUS</bdi>** | خوادم <bdi dir="ltr">AAA</bdi> مركزية | نعم | توحيد حسابات المسؤولين وتسجيل كل أمر يُنفّذ |
+| **<bdi dir="ltr">Cloud Managed</bdi>** | لوحة تحكم سحابية (<bdi dir="ltr">HTTPS</bdi>) | نعم | إدارة مركزية لآلاف الأجهزة عبر الإنترنت (مثل <bdi dir="ltr">Meraki</bdi>) |

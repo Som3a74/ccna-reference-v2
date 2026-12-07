@@ -1,0 +1,30 @@
+---
+title: '4.4 وظيفة SNMP في عمليات الشبكة (SNMPv2c & SNMPv3)'
+description: شرح عربي موثّق لمكونات SNMP (NMS, Agent, MIB, OID) ورسائل Get/Set/Trap/Inform ومستويات أمان SNMPv3 (RFC 3411).
+examTopics:
+  - '4.4'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-3411
+    tier: 1
+    section: STD 62 (SNMPv3 Architecture)
+    url: https://www.rfc-editor.org/rfc/rfc3411
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 4.4 (Explain the function of SNMP in network operations)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## مكونات ومنافذ <bdi dir="ltr">SNMP</bdi>
+- **<bdi dir="ltr">NMS (Network Management Station)</bdi>**: خادم المراقبة المركزي الذي يجمع البيانات ويستقبل التنبيهات.
+- **<bdi dir="ltr">SNMP Agent</bdi>**: البرنامج المدمج داخل الموجّه أو المبدّل الذي يقرأ المتغيرات من قاعدة **<bdi dir="ltr">MIB</bdi>** عبر معرّفات **<bdi dir="ltr">OID</bdi>**.
+- **المنافذ**: `UDP/161` لرسائل الاستعلام (`Get`, `GetNext`, `GetBulk`, `Set`)، و`UDP/162` للتنبيهات الفورية (`Trap` بدون تأكيد، أو `Inform` مع تأكيد استلام).
+
+## مستويات أمان <bdi dir="ltr">SNMPv3</bdi>
+1. `noAuthNoPriv`: اسم مستخدم فقط دون مصادقة أو تشفير.
+2. `authNoPriv`: مصادقة (<bdi dir="ltr">SHA/HMAC</bdi>) بدون تشفير.
+3. `authPriv`: مصادقة + تشفير كامل (<bdi dir="ltr">AES</bdi>) — **الخيار الموصى به في الإنتاج**.

@@ -1,0 +1,402 @@
+examCode: '200-301'
+supportedVersions:
+  - v1.1
+  - v2.0
+
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: CCNA 200-301 v1.1 Exam Topics (Domains 1.0–6.0)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+  - id: cisco-ccna-200-301-v2-0-blueprint
+    tier: 1
+    section: TODO(verify) — v2.0 (live February 3, 2027) domain overview verified; per-subtopic PDF mapping pending
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+
+v2DomainsOverview:
+  - id: '1.0'
+    titleEn: Network Infrastructure and Connectivity
+    titleAr: البنية التحتية والاتصال الشبكي
+    weightPercent: 25
+    subtopicsStatus: TODO(verify)
+  - id: '2.0'
+    titleEn: Switching and Network Access
+    titleAr: التبديل والوصول إلى الشبكة
+    weightPercent: 25
+    subtopicsStatus: TODO(verify)
+  - id: '3.0'
+    titleEn: IP Routing
+    titleAr: توجيه IP
+    weightPercent: 20
+    subtopicsStatus: TODO(verify)
+  - id: '4.0'
+    titleEn: Network Services and Security
+    titleAr: خدمات الشبكة والأمن
+    weightPercent: 20
+    subtopicsStatus: TODO(verify)
+  - id: '5.0'
+    titleEn: AI, and Network Operations and Management
+    titleAr: الذكاء الاصطناعي وعمليات وإدارة الشبكات
+    weightPercent: 10
+    subtopicsStatus: TODO(verify)
+
+domains:
+  - id: '1.0'
+    titleAr: أساسيات الشبكات
+    titleEn: Network Fundamentals
+    weightPercent: 20
+    examVersions: [v1.1]
+    topics:
+      - id: '1.1'
+        titleAr: دور ووظيفة مكونات الشبكة
+        titleEn: Explain the role and function of network components
+        slug: fundamentals/network-components-and-topologies
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '1.2'
+        titleAr: خصائص معماريات الشبكات
+        titleEn: Describe characteristics of network topology architectures
+        slug: fundamentals/network-topologies
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '1.3'
+        titleAr: مقارنة الواجهات الفيزيائية والكابلات
+        titleEn: Compare physical interface and cabling types
+        slug: fundamentals/cabling-and-interface-issues
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '1.4'
+        titleAr: تحديد مشكلات الواجهات والكابلات
+        titleEn: Identify interface and cable issues
+        slug: fundamentals/interface-and-cable-issues
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '1.5'
+        titleAr: مقارنة TCP و UDP
+        titleEn: Compare TCP to UDP
+        slug: fundamentals/tcp-udp-handshake
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '1.6'
+        titleAr: عنونة IPv4 وتقسيم الشبكات (Subnetting)
+        titleEn: Configure and verify IPv4 addressing and subnetting
+        slug: fundamentals/ipv4-subnetting
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '1.7'
+        titleAr: عنونة IPv4 الخاصة
+        titleEn: Describe private IPv4 addressing
+        slug: fundamentals/private-ipv4-addressing
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '1.8'
+        titleAr: عنونة IPv6 والبادئة (Prefix)
+        titleEn: Configure and verify IPv6 addressing and prefix
+        slug: fundamentals/ipv6-addressing
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '1.9'
+        titleAr: أنواع عناوين IPv6
+        titleEn: Describe IPv6 address types
+        slug: fundamentals/ipv6-address-types
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '1.10'
+        titleAr: التحقق من إعدادات IP على أنظمة التشغيل
+        titleEn: Verify IP parameters for Client OS (Windows, Mac OS, Linux)
+        slug: fundamentals/client-os-wireless-virtualization
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '1.11'
+        titleAr: مبادئ الشبكات اللاسلكية
+        titleEn: Describe wireless principles
+        slug: fundamentals/wireless-principles
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '1.12'
+        titleAr: أساسيات المحاكاة الافتراضية (Virtualization)
+        titleEn: Explain virtualization fundamentals
+        slug: fundamentals/virtualization-fundamentals
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '1.13'
+        titleAr: مفاهيم التبديل (Switching)
+        titleEn: Describe switching concepts
+        slug: fundamentals/switching-concepts
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+
+  - id: '2.0'
+    titleAr: الوصول إلى الشبكة
+    titleEn: Network Access
+    weightPercent: 20
+    examVersions: [v1.1]
+    topics:
+      - id: '2.1'
+        titleAr: إعداد والتحقق من VLANs عبر عدة مبدلات
+        titleEn: Configure and verify VLANs (normal range) spanning multiple switches
+        slug: switching/vlan-and-802-1q-trunk
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '2.2'
+        titleAr: إعداد الاتصال بين المبدلات (Trunk و 802.1Q)
+        titleEn: Configure and verify interswitch connectivity
+        slug: switching/interswitch-trunk-802-1q
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '2.3'
+        titleAr: بروتوكولات الاكتشاف في الطبقة الثانية (CDP و LLDP)
+        titleEn: Configure and verify Layer 2 discovery protocols (CDP and LLDP)
+        slug: switching/cdp-lldp-and-etherchannel
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '2.4'
+        titleAr: إعداد والتحقق من EtherChannel (LACP)
+        titleEn: Configure and verify (Layer 2/Layer 3) EtherChannel (LACP)
+        slug: switching/etherchannel-lacp
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '2.5'
+        titleAr: عمل بروتوكول Rapid PVST+ Spanning Tree
+        titleEn: Interpret basic operations of Rapid PVST+ Spanning Tree Protocol
+        slug: switching/stp-rstp-root-election
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '2.6'
+        titleAr: معماريات Cisco اللاسلكية وأوضاع AP
+        titleEn: Describe Cisco Wireless Architectures and AP modes
+        slug: switching/wireless-architectures-and-management
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '2.7'
+        titleAr: توصيلات البنية التحتية اللاسلكية (WLAN)
+        titleEn: Describe physical infrastructure connections of WLAN components
+        slug: switching/wlan-physical-connections
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '2.8'
+        titleAr: طرق الوصول لإدارة أجهزة الشبكة
+        titleEn: Describe network device management access
+        slug: switching/device-management-access
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '2.9'
+        titleAr: إعداد WLAN للعملاء عبر الواجهة الرسومية
+        titleEn: Configure the components of a wireless LAN access for client connectivity using GUI only
+        slug: switching/wlan-gui-configuration
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+
+  - id: '3.0'
+    titleAr: اتصال IP والتوجيه
+    titleEn: IP Connectivity
+    weightPercent: 25
+    examVersions: [v1.1]
+    topics:
+      - id: '3.1'
+        titleAr: قراءة مكونات جدول التوجيه (Routing Table)
+        titleEn: Interpret the components of routing table
+        slug: routing/routing-table-longest-prefix-match
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '3.2'
+        titleAr: قرارات التوجيه الافتراضية في الموجّه
+        titleEn: Determine how a router makes a forwarding decision by default
+        slug: routing/router-forwarding-decisions
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '3.3'
+        titleAr: إعداد التوجيه الثابت (IPv4 و IPv6 Static Routing)
+        titleEn: Configure and verify IPv4 and IPv6 static routing
+        slug: routing/ipv4-ipv6-static-routing
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '3.4'
+        titleAr: إعداد والتحقق من OSPFv2 أحادي المنطقة
+        titleEn: Configure and verify single area OSPFv2
+        slug: routing/ospf-states-and-dr-bdr
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '3.5'
+        titleAr: مفاهيم بروتوكولات تكرار البوابة الأولى (FHRP)
+        titleEn: Describe the purpose, functions, and concepts of first hop redundancy protocols (FHRP)
+        slug: routing/fhrp-hsrp-vrrp-glbp
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+
+  - id: '4.0'
+    titleAr: خدمات IP
+    titleEn: IP Services
+    weightPercent: 10
+    examVersions: [v1.1]
+    topics:
+      - id: '4.1'
+        titleAr: إعداد والتحقق من Inside Source NAT
+        titleEn: Configure and verify inside source NAT using static and pools
+        slug: services/inside-source-nat-pat
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '4.2'
+        titleAr: إعداد والتحقق من NTP (عميل وخادم)
+        titleEn: Configure and verify NTP operating in a client and server mode
+        slug: services/ntp-snmp-syslog
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '4.3'
+        titleAr: دور DHCP و DNS في الشبكة
+        titleEn: Explain the role of DHCP and DNS within the network
+        slug: services/arp-dhcp-dns
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '4.4'
+        titleAr: وظيفة SNMP في عمليات الشبكة
+        titleEn: Explain the function of SNMP in network operations
+        slug: services/snmp-network-monitoring
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '4.5'
+        titleAr: استخدام Syslog ومستويات الرسائل
+        titleEn: Describe the use of syslog features including facilities and levels
+        slug: services/syslog-facilities-levels
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '4.6'
+        titleAr: إعداد DHCP Client و DHCP Relay
+        titleEn: Configure and verify DHCP client and relay
+        slug: services/dhcp-relay-qos-ssh-tftp
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '4.7'
+        titleAr: سلوك QoS في التوجيه (PHB)
+        titleEn: Explain the forwarding per-hop behavior (PHB) for QoS
+        slug: services/qos-per-hop-behavior
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '4.8'
+        titleAr: إعداد الوصول عن بُعد عبر SSH
+        titleEn: Configure network devices for remote access using SSH
+        slug: services/ssh-remote-access
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '4.9'
+        titleAr: وظائف TFTP و FTP في الشبكة
+        titleEn: Describe the capabilities and functions of TFTP/FTP in the network
+        slug: services/tftp-and-ftp
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+
+  - id: '5.0'
+    titleAr: أساسيات الأمن
+    titleEn: Security Fundamentals
+    weightPercent: 15
+    examVersions: [v1.1]
+    topics:
+      - id: '5.1'
+        titleAr: مفاهيم الأمن الأساسية والتهديدات
+        titleEn: Define key security concepts
+        slug: security/security-fundamentals-and-vpn
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '5.2'
+        titleAr: عناصر برنامج الأمن والوعي الأمني
+        titleEn: Describe security program elements
+        slug: security/security-program-elements
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '5.3'
+        titleAr: التحكم في الوصول للجهاز بكلمات المرور المحلية
+        titleEn: Configure and verify device access control using local passwords
+        slug: security/local-password-access-control
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '5.4'
+        titleAr: سياسات كلمات المرور وبدائلها
+        titleEn: Describe security password policies elements
+        slug: security/password-policies-and-mfa
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '5.5'
+        titleAr: شبكات IPsec VPN (الوصول عن بُعد وموقع لموقع)
+        titleEn: Describe IPsec remote access and site-to-site VPNs
+        slug: security/ipsec-vpn
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '5.6'
+        titleAr: إعداد والتحقق من قوائم التحكم بالوصول (ACLs)
+        titleEn: Configure and verify access control lists
+        slug: security/nat-pat-and-acl-matching
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '5.7'
+        titleAr: ميزات أمان الطبقة الثانية (DHCP Snooping و DAI و Port Security)
+        titleEn: Configure and verify Layer 2 security features
+        slug: security/layer2-security-aaa-and-wireless
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '5.8'
+        titleAr: مفاهيم المصادقة والتفويض والمحاسبة (AAA)
+        titleEn: Compare authentication, authorization, and accounting concepts
+        slug: security/aaa-tacacs-radius
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '5.9'
+        titleAr: بروتوكولات أمان الشبكات اللاسلكية (WPA/WPA2/WPA3)
+        titleEn: Describe wireless security protocols (WPA, WPA2, and WPA3)
+        slug: security/wireless-security-wpa
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '5.10'
+        titleAr: إعداد WLAN عبر الواجهة الرسومية باستخدام WPA2 PSK
+        titleEn: Configure and verify WLAN within the GUI using WPA2 PSK
+        slug: security/wlan-gui-wpa2-psk
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+
+  - id: '6.0'
+    titleAr: الأتمتة والبرمجة
+    titleEn: Automation and Programmability
+    weightPercent: 10
+    examVersions: [v1.1]
+    topics:
+      - id: '6.1'
+        titleAr: أثر الأتمتة على إدارة الشبكات
+        titleEn: Explain how automation impacts network management
+        slug: automation/sdn-rest-json
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '6.2'
+        titleAr: مقارنة الشبكات التقليدية بالشبكات المعتمدة على وحدة التحكم
+        titleEn: Compare traditional networks with controller-based networking
+        slug: automation/traditional-vs-controller
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '6.3'
+        titleAr: المعمارية البرمجية المعتمدة على وحدة التحكم (SDN)
+        titleEn: Describe controller-based, software-defined architecture
+        slug: automation/sdn-architecture
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '6.4'
+        titleAr: الذكاء الاصطناعي وتعلم الآلة في عمليات الشبكات
+        titleEn: Explain AI (generative and predictive) and machine learning in network operations
+        slug: automation/ai-ml-in-network-operations
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '6.5'
+        titleAr: خصائص واجهات REST APIs
+        titleEn: Describe characteristics of REST-based APIs
+        slug: automation/rest-apis
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '6.6'
+        titleAr: أدوات إدارة الإعدادات مثل Ansible و Terraform
+        titleEn: Recognize the capabilities of configuration management mechanisms (Ansible, Terraform)
+        slug: automation/ansible-and-terraform
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)
+      - id: '6.7'
+        titleAr: قراءة مكونات البيانات المرمّزة بصيغة JSON
+        titleEn: Recognize components of JSON-encoded data
+        slug: automation/json-data-encoding
+        examVersions: [v1.1]
+        v2Mapping: TODO(verify)

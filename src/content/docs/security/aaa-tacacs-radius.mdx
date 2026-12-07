@@ -1,0 +1,37 @@
+---
+title: '5.8 مفاهيم AAA ومقارنة TACACS+ و RADIUS'
+description: شرح عربي موثّق لإطار المصادقة والتفويض والمحاسبة (AAA) ومقارنة تفصيلية بين TACACS+ (RFC 8907) و RADIUS (RFC 2865).
+examTopics:
+  - '5.8'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-8907
+    tier: 1
+    section: TACACS+ Protocol
+    url: https://www.rfc-editor.org/rfc/rfc8907
+  - id: rfc-2865
+    tier: 1
+    section: RADIUS Protocol
+    url: https://www.rfc-editor.org/rfc/rfc2865
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 5.8 (Compare authentication, authorization, and accounting concepts)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## أركان <bdi dir="ltr">AAA</bdi> الثلاثة
+1. **المصادقة (<bdi dir="ltr">Authentication</bdi>)**: التحقق من هوية المستخدم (من أنت؟).
+2. **التفويض (<bdi dir="ltr">Authorization</bdi>)**: تحديد الأوامر والموارد المسموح بها لهذا المستخدم (ماذا يُسمح لك؟).
+3. **المحاسبة (<bdi dir="ltr">Accounting</bdi>)**: تسجيل جلسات الدخول والأوامر المنفّذة للتدقيق (ماذا فعلت ومتى؟).
+
+## <bdi dir="ltr">TACACS+</bdi> مقابل <bdi dir="ltr">RADIUS</bdi>
+
+| الخاصية | <bdi dir="ltr">TACACS+ (RFC 8907)</bdi> | <bdi dir="ltr">RADIUS (RFC 2865)</bdi> |
+| :--- | :--- | :--- |
+| المنفذ وبروتوكول النقل | <bdi dir="ltr">TCP / 49</bdi> | <bdi dir="ltr">UDP / 1812, 1813</bdi> |
+| نطاق التشفير | كامل جسم الحزمة | كلمة المرور فقط |
+| التفويض على مستوى كل أمر | نعم (ممتاز لإدارة أجهزة الشبكة) | لا (يدمج المصادقة والتفويض معاً؛ شائع لـ `802.1X`) |

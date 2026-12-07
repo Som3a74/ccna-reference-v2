@@ -1,0 +1,27 @@
+---
+title: '1.12 أساسيات المحاكاة الافتراضية (Virtualization Fundamentals)'
+description: شرح عربي موثّق للمحاكاة الافتراضية للخوادم (Type 1 & Type 2 Hypervisors) والحاويات (Containers) و VRFs.
+examTopics:
+  - '1.12'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.12 (Explain virtualization fundamentals — VMs, Containers, VRFs)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## 1. المحاكاة الافتراضية للخوادم (<bdi dir="ltr">Server Virtualization</bdi>)
+- **<bdi dir="ltr">Type 1 Hypervisor (Bare-Metal)</bdi>**: يُثبّت مباشرةً على عتاد الخادم (مثل <bdi dir="ltr">VMware ESXi</bdi> و<bdi dir="ltr">KVM</bdi>)، وهو المعيار في مراكز البيانات لأعلى أداء.
+- **<bdi dir="ltr">Type 2 Hypervisor (Hosted)</bdi>**: يعمل كتطبيق فوق نظام تشغيل مضيف (مثل <bdi dir="ltr">VirtualBox</bdi> و<bdi dir="ltr">VMware Workstation</bdi>) ومناسب للتجارب والمختبرات.
+
+## 2. الحاويات (<bdi dir="ltr">Containers</bdi>) مقابل الأجهزة الافتراضية (<bdi dir="ltr">VMs</bdi>)
+- كل **<bdi dir="ltr">VM</bdi>** تحتوي على نظام تشغيل ضيف كامل (<bdi dir="ltr">Guest OS</bdi>)، مما يستهلك ذاكرة ومساحة أكبر.
+- أما **<bdi dir="ltr">Containers</bdi>** (مثل <bdi dir="ltr">Docker</bdi>) فتتشارك نواة نظام التشغيل المضيف (<bdi dir="ltr">Shared Kernel</bdi>) مع عزل التطبيق ومكتباته فقط، فتكون أخف وأسرع تشغيلاً.
+
+## 3. التوجيه الافتراضي المعزول (<bdi dir="ltr">VRFs — Virtual Routing and Forwarding</bdi>)
+تتيح تقنية <bdi dir="ltr">VRF</bdi> إنشاء عدة جداول توجيه مستقلة ومعزولة تماماً داخل موجّه فيزيائي واحد، مما يسمح حتى بتكرار نفس عناوين <bdi dir="ltr">IP</bdi> الخاصة لعملاء مختلفين على نفس الموجّه دون تعارض.

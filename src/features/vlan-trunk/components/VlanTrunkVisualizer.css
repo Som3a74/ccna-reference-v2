@@ -1,0 +1,84 @@
+.ccna-vlan-viz {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ccna-vlan-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ccna-vlan-tab {
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  color: var(--ccna-text-primary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ccna-vlan-tab.is-active {
+  border-color: var(--ccna-accent);
+  background: var(--ccna-accent-soft);
+  color: var(--ccna-accent);
+}
+
+.ccna-vlan-stage {
+  background: var(--ccna-surface);
+  border: 1px solid var(--ccna-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  overflow-x: auto;
+}
+
+.ccna-vlan-svg {
+  width: 100%;
+  height: auto;
+  min-width: 520px;
+  display: block;
+}
+
+.ccna-vlan-frame {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  background: var(--ccna-surface);
+  border: 1px solid var(--ccna-border);
+  font-family: var(--sl-font-mono);
+  font-size: 0.78rem;
+}
+
+.ccna-f-seg {
+  padding: 0.25rem 0.55rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface-elevated);
+}
+
+.ccna-f-tag {
+  border-width: 2px;
+  font-weight: 700;
+  background: var(--ccna-accent-soft);
+}
+
+.ccna-vlan-caption {
+  margin: 0 !important;
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--ccna-surface);
+  border-inline-start: 4px solid var(--ccna-accent);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}

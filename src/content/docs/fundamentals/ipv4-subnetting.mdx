@@ -1,0 +1,60 @@
+---
+title: عنونة IPv4 وتقسيم الشبكات بالعرض الثنائي (IPv4 Subnetting & CIDR)
+description: شرح عربي موثّق لتقسيم شبكات IPv4 وقناع الشبكة و CIDR وعناوين RFC 1918 الخاصة مع حاسبة تفاعلية بالعرض الثنائي.
+examTopics:
+  - '1.6'
+  - '1.7'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-4632
+    tier: 1
+    section: BCP 122 (CIDR — obsoletes RFC 1519)
+    url: https://www.rfc-editor.org/rfc/rfc4632
+  - id: rfc-1918
+    tier: 1
+    section: BCP 5 Section 3 (Private Address Space)
+    url: https://www.rfc-editor.org/rfc/rfc1918
+  - id: rfc-3021
+    tier: 1
+    section: Section 2 (Using 31-Bit Prefixes on Point-to-Point Links)
+    url: https://www.rfc-editor.org/rfc/rfc3021
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.6 & Topic 1.7
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import Term from '@/features/glossary/components/Term.astro';
+import { SubnetCalculator } from '@/features/subnetting/components/SubnetCalculator';
+
+## مبدأ تقسيم الشبكات (<bdi dir="ltr">CIDR & VLSM</bdi>)
+
+يتكوّن عنوان <Term id="ip" /> (<bdi dir="ltr">IPv4</bdi>) من **32 بت** مقسمة إلى 4 خانات (<bdi dir="ltr">Octets</bdi>)، ويفصل قناع الشبكة (<bdi dir="ltr">Subnet Mask / Prefix Length</bdi>) بين:
+- **بتات الشبكة (<bdi dir="ltr">Network Bits</bdi>)**: بتات قيمتها `1` في القناع، وتحدد هوية الشبكة الفرعية.
+- **بتات المضيف (<bdi dir="ltr">Host Bits</bdi>)**: بتات قيمتها `0` في القناع، وتحدد عناوين الأجهزة داخل الشبكة.
+
+## حاسبة تقسيم الشبكات التفاعلية بالعرض الثنائي
+
+أدخل أي عنوان <bdi dir="ltr">IPv4</bdi> وحرّك شريط البادئة (<bdi dir="ltr">CIDR</bdi>) لمشاهدة الفاصل الثنائي بين بتات الشبكة وبتات المضيف وحساب جميع القيم فورياً:
+
+<SubnetCalculator client:visible />
+
+## عناوين <bdi dir="ltr">IPv4</bdi> الخاصة (<bdi dir="ltr">RFC 1918</bdi>)
+
+خصّص معيار <bdi dir="ltr">RFC 1918</bdi> ثلاثة نطاقات للاستخدام داخل الشبكات الخاصة (لا تُوجَّه مباشرةً عبر الإنترنت العام، بل تحتاج <Term id="nat" /> للخروج):
+
+| النطاق (<bdi dir="ltr">CIDR</bdi>) | من عنوان | إلى عنوان |
+| :--- | :--- | :--- |
+| <bdi dir="ltr">10.0.0.0/8</bdi> | <bdi dir="ltr">10.0.0.0</bdi> | <bdi dir="ltr">10.255.255.255</bdi> |
+| <bdi dir="ltr">172.16.0.0/12</bdi> | <bdi dir="ltr">172.16.0.0</bdi> | <bdi dir="ltr">172.31.255.255</bdi> |
+| <bdi dir="ltr">192.168.0.0/16</bdi> | <bdi dir="ltr">192.168.0.0</bdi> | <bdi dir="ltr">192.168.255.255</bdi> |
+
+## معادلات سريعة للاختبار
+
+- عدد العناوين الكلي في الشبكة: <code dir="ltr">2^(32 - prefix)</code>
+- عدد الأجهزة القابلة للاستخدام (لبادئة أقل من `/31`): <code dir="ltr">2^(32 - prefix) - 2</code> (بطرح عنوان الشبكة وعنوان <Term id="broadcast" />).
+- في وصلات نقطة إلى نقطة (<bdi dir="ltr">Point-to-Point</bdi>) يجيز <bdi dir="ltr">RFC 3021</bdi> استخدام `/31` للحصول على عنوانين صالحين دون إهدار.

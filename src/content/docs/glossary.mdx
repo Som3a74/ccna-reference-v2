@@ -1,0 +1,25 @@
+---
+title: مسرد المصطلحات (Glossary)
+description: مصدر موحّد لجميع المصطلحات التقنية الإنجليزية المستخدمة في المرجع مع شرحها بالعربية ومصادرها.
+examTopics: []
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: itu-t-x200
+    tier: 1
+    section: Clause 7 (7.1–7.7 OSI Layers & PDUs)
+    url: https://www.itu.int/rec/T-REC-X.200
+  - id: rfc-2328
+    tier: 1
+    section: Section 9.4 & Section 10.1 (OSPFv2)
+    url: https://www.rfc-editor.org/rfc/rfc2328
+---
+
+import GlossaryList from '@/features/glossary/components/GlossaryList.astro';
+
+تُدار جميع المصطلحات هنا من ملف واحد (`src/data/glossary.yaml`) ويُربط بها تلقائياً كل استخدام لمكوّن `<Term />` داخل الصفحات.
+
+<GlossaryList />

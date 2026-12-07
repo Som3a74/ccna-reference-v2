@@ -1,0 +1,30 @@
+---
+title: '3.2 قرارات التوجيه الافتراضية في الموجّه (Router Forwarding Decisions)'
+description: 'شرح عربي موثّق لترتيب قرار التوجيه: Longest-Prefix Match ثم Administrative Distance ثم Metric مع محاكي تفاعلي.'
+examTopics:
+  - '3.2'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-4632
+    tier: 1
+    section: BCP 122 Section 5.1 (Longest Prefix Match Forwarding)
+    url: https://www.rfc-editor.org/rfc/rfc4632
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 3.2 (Determine how a router makes a forwarding decision by default)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { LongestPrefixMatcher } from '@/features/routing-lpm/components/LongestPrefixMatcher';
+
+## الترتيب الصارم لقرار الموجّه
+
+1. **<bdi dir="ltr">Longest-Prefix Match</bdi>** (أثناء التمرير <bdi dir="ltr">Forwarding</bdi>): البادئة الأطول (مثل `/28`) تفوز دائماً على البادئة الأقصر (مثل `/24`).
+2. **<bdi dir="ltr">Administrative Distance (AD)</bdi>** (أثناء بناء جدول التوجيه): عند تعلّم **نفس البادئة** من مصدرين مختلفين، يدخل الجدول المصدر ذو أقل `AD`.
+3. **<bdi dir="ltr">Routing Protocol Metric</bdi>**: عند وجود مسارين لنفس البادئة من نفس البروتوكول، يُختار أقل `Metric` (وإذا تساويا يتم توزيع الحمل <bdi dir="ltr">ECMP</bdi>).
+
+<LongestPrefixMatcher client:visible />

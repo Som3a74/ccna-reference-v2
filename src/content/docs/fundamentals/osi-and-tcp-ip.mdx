@@ -1,0 +1,103 @@
+---
+title: نموذج OSI ونموذج TCP/IP والتغليف (OSI, TCP/IP & Encapsulation)
+description: شرح عربي موثّق لطبقات OSI السبع ومقابلتها مع TCP/IP، والتفاعل بين الطبقات، ورحلة التغليف وفك التغليف عبر المبدّل والموجّه.
+examTopics:
+  - '1.1'
+  - '1.5'
+  - '1.13'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: itu-t-x200
+    tier: 1
+    section: Clause 7 (7.1–7.7 Seven Layers & PDUs)
+    url: https://www.itu.int/rec/T-REC-X.200
+  - id: rfc-1122
+    tier: 1
+    section: Section 1.1.3 (Internet Protocol Suite)
+    url: https://www.rfc-editor.org/rfc/rfc1122
+  - id: rfc-9293
+    tier: 1
+    section: Section 1 & Section 3.1 (TCP — obsoletes RFC 793)
+    url: https://www.rfc-editor.org/rfc/rfc9293
+  - id: rfc-768
+    tier: 1
+    section: Introduction & Format (UDP)
+    url: https://www.rfc-editor.org/rfc/rfc768
+  - id: rfc-791
+    tier: 1
+    section: Section 2.3 & Section 3.1 (IPv4)
+    url: https://www.rfc-editor.org/rfc/rfc791
+  - id: ieee-802-3
+    tier: 1
+    section: Clause 3 (MAC frame structure & FCS)
+    url: https://www.ieee802.org/3/
+---
+
+import Term from '@/features/glossary/components/Term.astro';
+import { OsiExplorer } from '@/features/osi-explorer/components/OsiExplorer';
+import { PacketPlayer } from '@/features/packet-player/components/PacketPlayer';
+import { loadAnimationByFilename } from '@/features/data/loadAnimation';
+
+export const encapsulationAnimation = loadAnimationByFilename('encapsulation-host-to-host.json');
+
+## لماذا نحتاج إلى نماذج الشبكات؟
+
+عندما يرسل تطبيق على جهازك طلباً عبر الشبكة، تمر البيانات بعدة مهام مختلفة: تنسيق الطلب، اختيار المنفذ وضمان التسليم، تحديد المسار بين الشبكات، ثم تحويل البيانات إلى إشارات على الكابل أو الهواء. تقسّم نماذج الشبكات هذه المهام إلى **طبقات مستقلة** بحيث يمكن تطوير كل طبقة أو استبدالها دون إعادة بناء بقية النظام.
+
+في منهج <bdi dir="ltr">CCNA 200-301</bdi> نستخدم نموذجين معاً:
+- **نموذج <Term id="osi-model" />**: نموذج مرجعي معياري من 7 طبقات (وفق معيار <bdi dir="ltr">ITU-T X.200</bdi>) نستخدمه كثيراً في الشرح وتحديد الأعطال (<bdi dir="ltr">Layer 1 / Layer 2 / Layer 3</bdi>).
+- **نموذج <Term id="tcp-ip-model" />**: المعمارية العملية التي تعمل بها شبكة الإنترنت فعلياً (وفق معيار <bdi dir="ltr">RFC 1122</bdi>).
+
+---
+
+## مستكشف <bdi dir="ltr">OSI</bdi> ومقابلته مع <bdi dir="ltr">TCP/IP</bdi>
+
+انقر على أي طبقة من طبقات <bdi dir="ltr">OSI</bdi> السبع أو طبقات <bdi dir="ltr">TCP/IP</bdi> لاستعراض الوظيفة ووحدة <Term id="pdu" /> والبروتوكولات والأجهزة والعنونة، ومشاهدة نوعَي التفاعل بين الطبقات:
+
+<OsiExplorer client:visible />
+
+### نوعا التفاعل في النماذج الطبقية
+
+1. **<bdi dir="ltr">Adjacent-layer interaction</bdi> (التفاعل بين الطبقات المتجاورة على الجهاز نفسه)**:
+   تقدّم كل طبقة سفلية `(N-1)` خدمة للطبقة التي تعلوها مباشرةً `(N)` على الجهاز نفسه. عند الإرسال تهبط البيانات من الطبقة 7 إلى الطبقة 1 عبر <Term id="encapsulation" />، وعند الاستقبال تصعد من الطبقة 1 إلى الطبقة 7 عبر <Term id="de-encapsulation" />.
+2. **<bdi dir="ltr">Same-layer interaction</bdi> (التفاعل المنطقي بين نفس الطبقة على جهازين)**:
+   تتخاطب الطبقة `(N)` في الجهاز المرسل منطقياً مع الطبقة `(N)` نفسها في الجهاز المستقبِل عبر الترويسة التي أضافتها. على سبيل المثال، ترويسة <Term id="tcp" /> التي تضيفها طبقة النقل في <bdi dir="ltr">Host A</bdi> تقرأها وتفسرها طبقة النقل في <bdi dir="ltr">Host B</bdi>.
+
+### أين يختلف <bdi dir="ltr">TCP/IP</bdi> عن <bdi dir="ltr">OSI</bdi>؟
+
+لا يطابق <bdi dir="ltr">TCP/IP</bdi> طبقات <bdi dir="ltr">OSI</bdi> واحدًا بواحد:
+- يجمع معيار <bdi dir="ltr">RFC 1122</bdi> طبقات <bdi dir="ltr">Application</bdi> و<bdi dir="ltr">Presentation</bdi> و<bdi dir="ltr">Session</bdi> في طبقة واحدة هي <bdi dir="ltr">Application Layer</bdi>.
+- يجمع معيار <bdi dir="ltr">RFC 1122</bdi> طبقتي <bdi dir="ltr">Data Link</bdi> و<bdi dir="ltr">Physical</bdi> في طبقة واحدة هي <bdi dir="ltr">Link Layer</bdi> (تُسمى أيضاً <bdi dir="ltr">Network Access</bdi>).
+- في بعض مواد <bdi dir="ltr">Cisco</bdi> التعليمية ستجد نموذج <bdi dir="ltr">TCP/IP</bdi> بـ 5 طبقات (يفصل <bdi dir="ltr">Data Link</bdi> عن <bdi dir="ltr">Physical</bdi> لتسهيل شرح <Term id="ethernet" /> والكابلات).
+
+---
+
+## رحلة التغليف وفك التغليف (<bdi dir="ltr">Encapsulation & De-encapsulation</bdi>)
+
+شغّل العرض التفاعلي التالي خطوةً بخطوة لمتابعة انتقال البيانات من <bdi dir="ltr">Host A</bdi> عبر <Term id="switch" /> و<Term id="router" /> وصولاً إلى <bdi dir="ltr">Host B</bdi>:
+
+<PacketPlayer client:visible animation={encapsulationAnimation} />
+
+### قاعدة ذهبية في اختبار <bdi dir="ltr">CCNA</bdi>: ما الذي يتغير عند كل قفزة؟
+
+- **عند المبدّل (<Term id="switch" /> — <bdi dir="ltr">Layer 2</bdi>)**: يتخذ قرار التمرير بناءً على عنوان <Term id="mac-address" /> الوجهة في ترويسة <Term id="ethernet" />، ولا يغيّر ترويسة <Term id="ip" /> ولا ترويسة <Term id="tcp" />.
+- **عند الموجّه (<Term id="router" /> — <bdi dir="ltr">Layer 3</bdi>)**: يُزيل ترويسة الطبقة الثانية (<bdi dir="ltr">Ethernet Header</bdi>) وذيل <Term id="fcs" />، ثم يفحص عنوان <bdi dir="ltr">Destination IP</bdi> لتحديد القفزة التالية، ويعيد بناء ترويسة <bdi dir="ltr">Ethernet</bdi> و<bdi dir="ltr">FCS</bdi> جديدين للوصلة التالية.
+- **العناوين الثابتة مقابل المتغيرة**: تتغيّر عناوين <bdi dir="ltr">Source/Destination MAC</bdi> عند كل قفزة بين شبكتين عبر موجّه، بينما تبقى عناوين <bdi dir="ltr">Source/Destination IP</bdi> ثابتة من المرسل إلى المستقبِل — **باستثناء حالة تفعيل <Term id="nat" />** حيث يُعدّل الموجّه عنوان <bdi dir="ltr">IP</bdi> (وغالباً المنفذ في حالة <bdi dir="ltr">PAT</bdi>).
+
+---
+
+## ملخص سريع لطبقات <bdi dir="ltr">OSI</bdi> و<bdi dir="ltr">PDU</bdi>
+
+| الطبقة | الاسم | <bdi dir="ltr">PDU</bdi> | أمثلة بروتوكولات | الأجهزة / العنونة |
+| :---: | :--- | :--- | :--- | :--- |
+| 7 | <bdi dir="ltr">Application</bdi> | <bdi dir="ltr">Data</bdi> | <bdi dir="ltr">HTTP, DNS, DHCP, SSH, SNMP, SMTP</bdi> | <bdi dir="ltr">Hosts / Servers</bdi> |
+| 6 | <bdi dir="ltr">Presentation</bdi> | <bdi dir="ltr">Data</bdi> | التنسيق والترميز والتشفير | <bdi dir="ltr">Hosts</bdi> |
+| 5 | <bdi dir="ltr">Session</bdi> | <bdi dir="ltr">Data</bdi> | إنشاء وإدارة الجلسات | <bdi dir="ltr">Hosts</bdi> |
+| 4 | <bdi dir="ltr">Transport</bdi> | <bdi dir="ltr">Segment (TCP) / Datagram (UDP)</bdi> | <bdi dir="ltr">TCP, UDP</bdi> | أرقام المنافذ (<bdi dir="ltr">Ports</bdi>) |
+| 3 | <bdi dir="ltr">Network</bdi> | <bdi dir="ltr">Packet</bdi> | <bdi dir="ltr">IPv4, IPv6, ICMP</bdi> | <bdi dir="ltr">Routers</bdi> — عناوين <bdi dir="ltr">IP</bdi> |
+| 2 | <bdi dir="ltr">Data Link</bdi> | <bdi dir="ltr">Frame</bdi> | <bdi dir="ltr">Ethernet (802.3), 802.11, 802.1Q</bdi> | <bdi dir="ltr">Switches</bdi> — عناوين <bdi dir="ltr">MAC</bdi> |
+| 1 | <bdi dir="ltr">Physical</bdi> | <bdi dir="ltr">Bits</bdi> | الكابلات والإشارات (<bdi dir="ltr">PHY</bdi>) | <bdi dir="ltr">NICs, Hubs, Cables</bdi> |

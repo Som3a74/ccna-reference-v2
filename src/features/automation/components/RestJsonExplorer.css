@@ -1,0 +1,79 @@
+.ccna-rest-viz {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.ccna-rest-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ccna-rest-tab {
+  padding: 0.4rem 0.9rem;
+  border-radius: 0.45rem;
+  border: 1.5px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  color: var(--ccna-text-primary);
+  font-family: var(--sl-font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ccna-rest-tab.is-active {
+  border-color: var(--ccna-accent);
+  background: var(--ccna-accent-soft);
+  color: var(--ccna-accent);
+}
+
+.ccna-rest-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+}
+
+.ccna-rest-endpoint {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.45rem;
+  background: var(--ccna-surface);
+  border: 1px solid var(--ccna-border);
+  overflow-x: auto;
+  font-size: 0.82rem;
+}
+
+.ccna-rest-verb {
+  font-family: var(--sl-font-mono);
+  font-weight: 700;
+  color: var(--ccna-accent);
+}
+
+.ccna-rest-json {
+  margin: 0 !important;
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--ccna-surface);
+  border: 1px solid var(--ccna-border);
+  font-size: 0.82rem;
+  overflow-x: auto;
+}
+
+.ccna-rest-summary {
+  margin: 0 !important;
+  padding: 0.8rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--ccna-surface);
+  border-inline-start: 4px solid var(--ccna-accent);
+  font-size: 0.94rem;
+}

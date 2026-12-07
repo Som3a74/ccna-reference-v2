@@ -1,0 +1,31 @@
+---
+title: عرض تجريبي لمشغّل الحزم (PacketPlayer Demo)
+description: صفحة تجريبية للتحقق من عمل مكوّن PacketPlayer ومكوّن المصطلحات Term في الوضعين الفاتح والداكن.
+examTopics:
+  - '1.1'
+  - '1.5'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: itu-t-x200
+    tier: 1
+    section: Clause 7 (7.1–7.7 OSI Layers & PDUs)
+    url: https://www.itu.int/rec/T-REC-X.200
+  - id: rfc-791
+    tier: 1
+    section: Section 3.1 (Internet Header Format)
+    url: https://www.rfc-editor.org/rfc/rfc791
+---
+
+import Term from '@/features/glossary/components/Term.astro';
+import { PacketPlayer } from '@/features/packet-player/components/PacketPlayer';
+import { loadAnimationByFilename } from '@/features/data/loadAnimation';
+
+export const demoAnimation = loadAnimationByFilename('demo-encapsulation.json');
+
+توضح هذه الصفحة التجريبية كيف يعمل مكوّن <bdi dir="ltr">PacketPlayer</bdi> العام بقراءة بيانات الحركة من ملف `JSON` منفصل، مع شرح خطوات <Term id="encapsulation" /> و<Term id="de-encapsulation" /> وتغيّر وحدة <Term id="pdu" /> عبر الأجهزة.
+
+<PacketPlayer client:visible animation={demoAnimation} />

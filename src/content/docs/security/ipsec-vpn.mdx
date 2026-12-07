@@ -1,0 +1,32 @@
+---
+title: '5.5 شبكات IPsec VPN: الوصول عن بُعد وموقع لموقع (IPsec VPNs)'
+description: شرح عربي موثّق لهندسة IPsec (RFC 4301) ومقارنة Site-to-Site VPN و Remote Access VPN وبروتوكولات IKE و ESP.
+examTopics:
+  - '5.5'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-4301
+    tier: 1
+    section: Security Architecture for the Internet Protocol (IPsec — obsoletes RFC 2401)
+    url: https://www.rfc-editor.org/rfc/rfc4301
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 5.5 (Describe IPsec remote access and site-to-site VPNs)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## مقارنة نوعَي <bdi dir="ltr">IPsec VPN</bdi>
+
+| المقارنة | <bdi dir="ltr">Site-to-Site VPN</bdi> | <bdi dir="ltr">Remote Access VPN</bdi> |
+| :--- | :--- | :--- |
+| الهدف | ربط شبكتين/فرعين كاملين بشكل دائم عبر الإنترنت | ربط جهاز مستخدم متنقل بشبكة المؤسسة عند الحاجة |
+| نقطة انتهاء النفق | موجّهات أو جدران حماية (<bdi dir="ltr">VPN Gateways</bdi>) | برنامج عميل على جهاز المستخدم ↔ بوابة <bdi dir="ltr">VPN</bdi> |
+| الحاجة لبرنامج عميل | لا (شفاف للأجهزة الداخلية) | نعم (مثل <bdi dir="ltr">Cisco Secure Client</bdi>) |
+
+## مكونات <bdi dir="ltr">IPsec</bdi> الأساسية (<bdi dir="ltr">RFC 4301</bdi>)
+- **<bdi dir="ltr">IKE (Internet Key Exchange)</bdi>**: يتفاوض على مفاتيح التشفير وسياسات الأمان (<bdi dir="ltr">Security Associations — SAs</bdi>) عبر `UDP/500` (و`UDP/4500` عند وجود `NAT-T`).
+- **<bdi dir="ltr">ESP (Encapsulating Security Payload — IP Protocol 50)</bdi>**: يوفّر التشفير (<bdi dir="ltr">Confidentiality</bdi>) وسلامة البيانات (<bdi dir="ltr">Integrity</bdi>) والمصادقة.

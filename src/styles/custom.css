@@ -1,0 +1,142 @@
+/* ==========================================================================
+   CCNA Reference Hub — Global Arabic RTL Typography, Themes & Accessibility
+   ========================================================================== */
+
+:root {
+  /* Fonts: IBM Plex Sans Arabic for UI/body, IBM Plex Mono for CLI/code */
+  --sl-font: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --sl-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Native browser UI color-scheme sync */
+  color-scheme: light dark;
+
+  /* Brand & semantic tokens (Dark mode default in Starlight) */
+  --sl-color-accent-low: #0c2d48;
+  --sl-color-accent: #38bdf8;
+  --sl-color-accent-high: #bae6fd;
+
+  /* Diagram & Interactive Visual Tokens (Dark mode) */
+  --ccna-surface: #0f172a;
+  --ccna-surface-elevated: #1e293b;
+  --ccna-border: #334155;
+  --ccna-text-primary: #f1f5f9;
+  --ccna-text-muted: #94a3b8;
+  --ccna-accent: #38bdf8;
+  --ccna-accent-soft: rgba(56, 189, 248, 0.14);
+  --ccna-success: #4ade80;
+  --ccna-warning: #fbbf24;
+  --ccna-danger: #f87171;
+  --ccna-pdu-data: #818cf8;
+  --ccna-pdu-segment: #38bdf8;
+  --ccna-pdu-packet: #34d399;
+  --ccna-pdu-frame: #fbbf24;
+  --ccna-pdu-bits: #f472b6;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Brand & semantic tokens (Light mode) */
+  --sl-color-accent-low: #e0f2fe;
+  --sl-color-accent: #0369a1;
+  --sl-color-accent-high: #0c4a6e;
+
+  /* Diagram & Interactive Visual Tokens (Light mode) */
+  --ccna-surface: #ffffff;
+  --ccna-surface-elevated: #f8fafc;
+  --ccna-border: #cbd5e1;
+  --ccna-text-primary: #0f172a;
+  --ccna-text-muted: #475569;
+  --ccna-accent: #0369a1;
+  --ccna-accent-soft: rgba(3, 105, 161, 0.1);
+  --ccna-success: #15803d;
+  --ccna-warning: #b45309;
+  --ccna-danger: #b91c1c;
+  --ccna-pdu-data: #4f46e5;
+  --ccna-pdu-segment: #0284c7;
+  --ccna-pdu-packet: #059669;
+  --ccna-pdu-frame: #d97706;
+  --ccna-pdu-bits: #db2777;
+}
+
+/* Arabic typography readability tuning */
+html[dir='rtl'] body {
+  line-height: 1.85;
+  text-rendering: optimizeLegibility;
+}
+
+/* Inline English technical terms inside Arabic prose */
+bdi[dir='ltr'],
+.ccna-term {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-weight: 500;
+}
+
+/* Code & CLI blocks MUST always be LTR */
+pre,
+code,
+kbd,
+samp,
+.expressive-code,
+.expressive-code pre,
+.expressive-code code {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+  font-family: var(--sl-font-mono);
+}
+
+/* Ensure inline code inside Arabic sentences does not break bidi ordering */
+:not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print-friendly styles */
+@media print {
+  header.header,
+  nav.sidebar,
+  .right-sidebar-container,
+  starlight-theme-select,
+  site-search,
+  .pagination-links {
+    display: none !important;
+  }
+
+  main,
+  .main-pane,
+  .sl-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  pre,
+  code {
+    border: 1px solid #cbd5e1;
+    page-break-inside: avoid;
+  }
+}

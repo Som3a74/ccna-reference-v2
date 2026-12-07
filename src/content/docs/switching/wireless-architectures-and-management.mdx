@@ -1,0 +1,40 @@
+---
+title: معماريات الشبكات اللاسلكية وإدارة أجهزة الشبكة (WLAN & Device Management)
+description: شرح عربي موثّق لمعماريات Cisco اللاسلكية وأوضاع AP وتوصيلات WLC وإعداد WLAN عبر الواجهة الرسومية وطرق إدارة الأجهزة.
+examTopics:
+  - '2.6'
+  - '2.7'
+  - '2.8'
+  - '2.9'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-4251
+    tier: 1
+    section: SSH-2 Protocol Architecture (Secure Remote Management)
+    url: https://www.rfc-editor.org/rfc/rfc4251
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 2.6, 2.7, 2.8 & 2.9 (WLAN & Management Access)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## 1. معماريات <bdi dir="ltr">Cisco</bdi> اللاسلكية وأوضاع <bdi dir="ltr">AP</bdi> (<bdi dir="ltr">Topic 2.6</bdi>)
+
+- **<bdi dir="ltr">Autonomous AP</bdi>**: نقطة وصول مستقلة تُدار فردياً، وتُناسب الشبكات الصغيرة جداً.
+- **<bdi dir="ltr">Split-MAC / Centralized WLC</bdi>**: تُدار نقاط الوصول الخفيفة (<bdi dir="ltr">Lightweight APs</bdi>) مركزياً عبر وحدة تحكم <bdi dir="ltr">WLC</bdi> باستخدام نفق <bdi dir="ltr">CAPWAP</bdi> (<bdi dir="ltr">UDP 5246</bdi> للتحكم المشفّر، و<bdi dir="ltr">UDP 5247</bdi> للبيانات).
+- **<bdi dir="ltr">Cloud-Managed</bdi>** (مثل <bdi dir="ltr">Cisco Meraki</bdi>): إدارة سحابية مركزية عبر لوحة تحكم سحابية.
+- **أبرز أوضاع <bdi dir="ltr">AP</bdi>**: <bdi dir="ltr">Local</bdi> (الوضع القياسي لخدمة العملاء)، <bdi dir="ltr">FlexConnect</bdi> (تبديل محلي لحركة الفروع عند انقطاع الاتصال بالـ <bdi dir="ltr">WLC</bdi>)، <bdi dir="ltr">Monitor</bdi> (مراقبة التهديدات دون خدمة عملاء)، و<bdi dir="ltr">Rogue Detector</bdi>.
+
+## 2. توصيلات البنية التحتية اللاسلكية (<bdi dir="ltr">Topic 2.7</bdi>)
+
+- يتصل الـ **<bdi dir="ltr">Lightweight AP</bdi>** في الوضع القياسي بمنفذ **<bdi dir="ltr">Access Port</bdi>** (حيث تُغلَّف حركة جميع الـ <bdi dir="ltr">VLANs</bdi> داخل نفق <bdi dir="ltr">CAPWAP</bdi> نحو الـ <bdi dir="ltr">WLC</bdi>)، بينما يحتاج <bdi dir="ltr">FlexConnect</bdi> إلى منفذ **<bdi dir="ltr">Trunk</bdi>**.
+- يتصل جهاز **<bdi dir="ltr">WLC</bdi>** بالمبدّل عبر منفذ **<bdi dir="ltr">Trunk</bdi>** (وغالباً ضمن **<bdi dir="ltr">LAG / EtherChannel</bdi>**) لربط كل <bdi dir="ltr">WLAN</bdi> بالـ <bdi dir="ltr">VLAN</bdi> المقابلة لها.
+
+## 3. طرق إدارة أجهزة الشبكة وإعداد <bdi dir="ltr">WLAN GUI</bdi> (<bdi dir="ltr">Topics 2.8 & 2.9</bdi>)
+
+- **الوصول الآمن مقابل غير الآمن**: نستخدم **<bdi dir="ltr">SSH (TCP/22)</bdi>** و**<bdi dir="ltr">HTTPS (TCP/443)</bdi>** المشفّرَين بدلاً من <bdi dir="ltr">Telnet (TCP/23)</bdi> و<bdi dir="ltr">HTTP (TCP/80)</bdi> غير المشفّرَين، مع استخدام منفذ <bdi dir="ltr">Console</bdi> للإدارة خارج النطاق (<bdi dir="ltr">Out-of-Band</bdi>) وخوادم <bdi dir="ltr">TACACS+/RADIUS</bdi> للمصادقة المركزية.
+- **خطوات إنشاء <bdi dir="ltr">WLAN</bdi> عبر واجهة <bdi dir="ltr">WLC GUI</bdi>**: إنشاء الواجهة الديناميكية وربطها بالـ `VLAN` ← إنشاء `WLAN` وتحديد `SSID` ← ضبط الأمان (`WPA2/WPA3`) وملف `QoS` (`Platinum` للصوت، `Gold` للفيديو، `Silver` للبيانات) ← تفعيل الـ `WLAN`.

@@ -1,0 +1,77 @@
+---
+title: بروتوكولات ARP و DHCP (DORA) و DNS
+description: شرح عربي موثّق لكيفية اكتشاف عناوين MAC عبر ARP، وتوزيع إعدادات IP تلقائياً عبر DHCP DORA، وترجمة أسماء النطاقات عبر DNS.
+examTopics:
+  - '4.3'
+  - '1.13'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-826
+    tier: 1
+    section: STD 37 (An Ethernet Address Resolution Protocol)
+    url: https://www.rfc-editor.org/rfc/rfc826
+  - id: rfc-2131
+    tier: 1
+    section: Section 3.1 (Client-server interaction — DORA)
+    url: https://www.rfc-editor.org/rfc/rfc2131
+  - id: rfc-1034
+    tier: 1
+    section: STD 13 (Domain names - concepts and facilities)
+    url: https://www.rfc-editor.org/rfc/rfc1034
+  - id: rfc-1035
+    tier: 1
+    section: STD 13 (Domain names - implementation and specification)
+    url: https://www.rfc-editor.org/rfc/rfc1035
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 4.3 (Explain the role of DHCP and DNS within the network)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import Term from '@/features/glossary/components/Term.astro';
+import { NetworkServicesVisualizer } from '@/features/network-services/components/NetworkServicesVisualizer';
+
+## كيف تتكامل هذه البروتوكولات الثلاثة معاً؟
+
+عندما توصل حاسوباً جديداً بالشبكة وتفتح موقعاً إلكترونياً مثل `www.example.com`، تحدث ثلاث خطوات أساسية قبل إرسال أول طلب <bdi dir="ltr">HTTP</bdi>:
+1. يحصل الجهاز على عنوان <Term id="ip" /> وقناع الشبكة والبوابة الافتراضية وخادم <Term id="dns" /> تلقائياً عبر **<Term id="dhcp" /> (<Term id="dora" />)**.
+2. يترجم اسم النطاق `www.example.com` إلى عنوان <bdi dir="ltr">IP</bdi> عبر **<Term id="dns" />**.
+3. يكتشف عنوان <Term id="mac-address" /> للبوابة الافتراضية (<Term id="router" />) ليتمكن من بناء إطار <Term id="ethernet" /> عبر **<Term id="arp" />**.
+
+---
+
+## المحاكي التفاعلي: <bdi dir="ltr">ARP</bdi> و <bdi dir="ltr">DHCP DORA</bdi> و <bdi dir="ltr">DNS</bdi>
+
+تنقّل بين التبويبات الثلاثة وشغّل الخطوات لملاحظة الفرق بين رسائل <Term id="broadcast" /> (الخط المتقطع) ورسائل <Term id="unicast" /> (الخط المتصل):
+
+<NetworkServicesVisualizer client:visible />
+
+---
+
+## ملخص النقاط المهمة لاختبار <bdi dir="ltr">CCNA</bdi>
+
+### 1. بروتوكول <Term id="arp" /> (<bdi dir="ltr">RFC 826</bdi>)
+- **الغرض**: ربط عنوان <bdi dir="ltr">IPv4</bdi> معروف بعنوان <Term id="mac-address" /> مقابل داخل نفس الشبكة المحلية (<bdi dir="ltr">Broadcast Domain</bdi>).
+- **نوع الرسائل**: رسالة <bdi dir="ltr">ARP Request</bdi> تكون <Term id="broadcast" /> (`FF:FF:FF:FF:FF:FF`)، بينما رسالة <bdi dir="ltr">ARP Reply</bdi> تكون <Term id="unicast" /> مباشرةً إلى المرسِل.
+- **ملاحظة مهمة**: لا تعبر رسائل <bdi dir="ltr">ARP</bdi> جهاز <Term id="router" />. إذا كان الهدف في شبكة أخرى، يطلب الجهاز عنوان <bdi dir="ltr">MAC</bdi> الخاص بـ **البوابة الافتراضية (<bdi dir="ltr">Default Gateway</bdi>)** وليس الجهاز البعيد.
+
+### 2. بروتوكول <Term id="dhcp" /> وخطوات <Term id="dora" /> (<bdi dir="ltr">RFC 2131</bdi>)
+- **المنافذ**: يستخدم <Term id="udp" /> المنفذ `67` للخادم (<bdi dir="ltr">Server</bdi>) والمنفذ `68` للعميل (<bdi dir="ltr">Client</bdi>).
+- **لماذا تكون رسالة <bdi dir="ltr">DHCPREQUEST</bdi> بثاً شاملاً (<bdi dir="ltr">Broadcast</bdi>)؟** لأن أكثر من خادم <bdi dir="ltr">DHCP</bdi> قد يُرسل <bdi dir="ltr">DHCPOFFER</bdi>، فيُعلن العميل للجميع أي خادم اختاره عبر حقل <bdi dir="ltr">Server Identifier</bdi> كي تسحب الخوادم الأخرى عروضها.
+- **عند وجود الخادم في شبكة أخرى**: لأن <bdi dir="ltr">DHCPDISCOVER</bdi> رسالة <bdi dir="ltr">Broadcast</bdi> لا تعبر الموجّه، نُفعّل <bdi dir="ltr">DHCP Relay</bdi> على واجهة الموجّه (عبر الأمر `ip helper-address` في <bdi dir="ltr">Cisco IOS</bdi>) لتحويلها إلى <bdi dir="ltr">Unicast</bdi> نحو الخادم.
+
+### 3. نظام أسماء النطاقات <Term id="dns" /> (<bdi dir="ltr">RFC 1034 / 1035</bdi>)
+- **المنافذ**: يستخدم <bdi dir="ltr">UDP/53</bdi> للاستعلامات القياسية، و<bdi dir="ltr">TCP/53</bdi> لنقل المناطق (<bdi dir="ltr">Zone Transfers</bdi>) والردود الكبيرة.
+- **أهم السجلات (<bdi dir="ltr">Resource Records</bdi>)**:
+
+| نوع السجل | الوظيفة |
+| :---: | :--- |
+| <bdi dir="ltr">A</bdi> | يربط اسم النطاق بعنوان <bdi dir="ltr">IPv4</bdi> |
+| <bdi dir="ltr">AAAA</bdi> | يربط اسم النطاق بعنوان <bdi dir="ltr">IPv6</bdi> |
+| <bdi dir="ltr">CNAME</bdi> | اسم مستعار (<bdi dir="ltr">Alias</bdi>) يشير إلى اسم نطاق آخر |
+| <bdi dir="ltr">MX</bdi> | يحدد خادم البريد الإلكتروني (<bdi dir="ltr">Mail Exchanger</bdi>) للنطاق |
+| <bdi dir="ltr">PTR</bdi> | البحث العكسي (<bdi dir="ltr">Reverse Lookup</bdi>) من عنوان <bdi dir="ltr">IP</bdi> إلى اسم |

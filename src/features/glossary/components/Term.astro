@@ -1,0 +1,97 @@
+---
+import { getGlossaryEntryById } from '@/features/data/loadGlossary';
+
+interface Props {
+  id: string;
+  label?: string;
+}
+
+const { id, label } = Astro.props;
+const entry = getGlossaryEntryById(id);
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+const glossaryHref = `${baseUrl}/glossary/#${entry.id}`;
+const displayTerm = label ?? entry.term;
+---
+
+<span class="ccna-term-wrapper">
+  <a href={glossaryHref} class="ccna-term-link" aria-describedby={`term-tip-${entry.id}`}>
+    <bdi dir="ltr">{displayTerm}</bdi>
+  </a>
+  <span role="tooltip" id={`term-tip-${entry.id}`} class="ccna-term-tooltip">
+    <strong class="ccna-term-tooltip-title">
+      <bdi dir="ltr">{entry.term}</bdi>
+      {entry.fullName && (
+        <span class="ccna-term-tooltip-fullname">
+          {' — '}
+          <bdi dir="ltr">{entry.fullName}</bdi>
+        </span>
+      )}
+    </strong>
+    <span class="ccna-term-tooltip-body">{entry.explanation}</span>
+  </span>
+</span>
+
+<style>
+  .ccna-term-wrapper {
+    position: relative;
+    display: inline-block;
+  }
+
+  .ccna-term-link {
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 0.22em;
+    color: var(--ccna-accent);
+    font-weight: 500;
+  }
+
+  .ccna-term-link:hover,
+  .ccna-term-link:focus-visible {
+    text-decoration-style: solid;
+  }
+
+  .ccna-term-tooltip {
+    position: absolute;
+    inset-block-end: calc(100% + 0.5rem);
+    inset-inline-start: 50%;
+    transform: translateX(50%);
+    z-index: 40;
+    width: min(20rem, 80vw);
+    padding: 0.65rem 0.85rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--ccna-border);
+    background: var(--ccna-surface-elevated);
+    color: var(--ccna-text-primary);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .ccna-term-wrapper:hover .ccna-term-tooltip,
+  .ccna-term-wrapper:focus-within .ccna-term-tooltip {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .ccna-term-tooltip-title {
+    color: var(--ccna-accent);
+    font-size: 0.88rem;
+  }
+
+  .ccna-term-tooltip-fullname {
+    font-weight: 400;
+    color: var(--ccna-text-muted);
+    font-size: 0.8rem;
+  }
+
+  .ccna-term-tooltip-body {
+    color: var(--ccna-text-primary);
+  }
+</style>

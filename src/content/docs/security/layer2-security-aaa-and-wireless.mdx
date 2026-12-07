@@ -1,0 +1,51 @@
+---
+title: أمان الطبقة الثانية ومفاهيم AAA وأمان الشبكات اللاسلكية
+description: شرح عربي موثّق لـ Port Security و DHCP Snooping و DAI، ومقارنة TACACS+ و RADIUS (AAA)، وبروتوكولات أمان Wi-Fi (WPA/WPA2/WPA3).
+examTopics:
+  - '5.7'
+  - '5.8'
+  - '5.9'
+  - '5.10'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-8907
+    tier: 1
+    section: The Terminal Access Controller Access-Control System Plus (TACACS+) Protocol
+    url: https://www.rfc-editor.org/rfc/rfc8907
+  - id: rfc-2865
+    tier: 1
+    section: Remote Authentication Dial In User Service (RADIUS)
+    url: https://www.rfc-editor.org/rfc/rfc2865
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 5.7, 5.8, 5.9 & 5.10
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { L2SecuritySim } from '@/features/l2-security/components/L2SecuritySim';
+
+## 1. ميزات أمان الطبقة الثانية (<bdi dir="ltr">Layer 2 Security — Topic 5.7</bdi>)
+
+استكشف كيف يحمي المبدّل الشبكة المحلية ضد هجمات الطبقة الثانية الثلاث الأكثر شيوعاً في اختبار <bdi dir="ltr">CCNA</bdi>:
+
+<L2SecuritySim client:visible />
+
+## 2. مفاهيم <bdi dir="ltr">AAA</bdi>: <bdi dir="ltr">TACACS+</bdi> مقابل <bdi dir="ltr">RADIUS (Topic 5.8)</bdi>
+
+يرمز <bdi dir="ltr">AAA</bdi> إلى: **المصادقة (<bdi dir="ltr">Authentication</bdi> — من أنت؟)**، **التفويض (<bdi dir="ltr">Authorization</bdi> — ماذا يُسمح لك؟)**، و**المحاسبة (<bdi dir="ltr">Accounting</bdi> — ماذا فعلت ومتى؟)**.
+
+| المقارنة | <bdi dir="ltr">TACACS+ (RFC 8907)</bdi> | <bdi dir="ltr">RADIUS (RFC 2865)</bdi> |
+| :--- | :--- | :--- |
+| بروتوكول النقل والمنفذ | <bdi dir="ltr">TCP / 49</bdi> | <bdi dir="ltr">UDP / 1812 (Auth) & 1813 (Acct)</bdi> |
+| التشفير | يشفّر كامل جسم الحزمة (<bdi dir="ltr">Entire Payload</bdi>) | يشفّر كلمة المرور فقط |
+| فصل <bdi dir="ltr">AAA</bdi> | يفصل <bdi dir="ltr">Authentication</bdi> و<bdi dir="ltr">Authorization</bdi> و<bdi dir="ltr">Accounting</bdi> (ممتاز لإدارة أجهزة الشبكة وتقييد كل أمر) | يدمج <bdi dir="ltr">Authentication</bdi> و<bdi dir="ltr">Authorization</bdi> (شائع لوصول المستخدمين و<bdi dir="ltr">802.1X</bdi>) |
+
+## 3. بروتوكولات أمان الشبكات اللاسلكية (<bdi dir="ltr">Topics 5.9 & 5.10</bdi>)
+
+- **<bdi dir="ltr">WPA</bdi>**: استخدم تشفير <bdi dir="ltr">TKIP / RC4</bdi> (قديم وغير آمن حالياً).
+- **<bdi dir="ltr">WPA2</bdi>**: يعتمد تشفير **<bdi dir="ltr">AES-CCMP</bdi>** (وضع <bdi dir="ltr">Personal / PSK</bdi> بمفتاح مشترك، أو <bdi dir="ltr">Enterprise / 802.1X</bdi> بخادم <bdi dir="ltr">RADIUS</bdi>).
+- **<bdi dir="ltr">WPA3</bdi>**: يُضيف مصادقة **<bdi dir="ltr">SAE (Simultaneous Authentication of Equals)</bdi>** لمقاومة هجمات القاموس دون اتصال، وفرض حماية إطارات الإدارة (<bdi dir="ltr">PMF</bdi>)، وتشفير <bdi dir="ltr">AES-GCMP</bdi>.

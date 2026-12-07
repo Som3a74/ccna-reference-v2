@@ -1,0 +1,33 @@
+---
+title: '1.4 تحديد مشكلات الواجهات والكابلات (Interface & Cable Issues)'
+description: شرح عربي موثّق لتشخيص التصادمات وأخطاء CRC و Runts و Giants وعدم تطابق Duplex و Speed على منافذ Cisco IOS.
+examTopics:
+  - '1.4'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: ieee-802-3
+    tier: 1
+    section: Clause 3 & Full-Duplex / Auto-Negotiation
+    url: https://www.ieee802.org/3/
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.4 (Identify interface and cable issues)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## قراءة عدّادات `show interfaces` لتشخيص الأعطال
+
+| العَرَض / العدّاد | المعنى | السبب الأكثر شيوعاً |
+| :--- | :--- | :--- |
+| **<bdi dir="ltr">Late Collisions</bdi>** | تصادم يحدث بعد أول 512 بت (64 بايت) | **<bdi dir="ltr">Duplex Mismatch</bdi>** أو كابل أطول من `100m` |
+| **<bdi dir="ltr">CRC / Input Errors</bdi>** | فشل فحص <bdi dir="ltr">FCS</bdi> عند الاستقبال | كابل تالف، تداخل <bdi dir="ltr">EMI</bdi>، أو **<bdi dir="ltr">Duplex Mismatch</bdi>** |
+| **<bdi dir="ltr">Runts</bdi>** | إطارات أصغر من الحد الأدنى (`64` بايت) | تصادمات أو كابل/بطاقة شبكة تالفة |
+| **<bdi dir="ltr">Giants</bdi>** | إطارات أكبر من الحد الأقصى (`1518/1522` بايت) | عدم تطابق <bdi dir="ltr">MTU</bdi> أو <bdi dir="ltr">Jumbo Frames</bdi> |
+| **<bdi dir="ltr">down / down</bdi>** | المنفذ لا يصعد إطلاقاً | **<bdi dir="ltr">Speed Mismatch</bdi>** أو كابل مفصول/مقطوع |
+
+## قاعدة التفاوض التلقائي (<bdi dir="ltr">Auto-Negotiation</bdi>)
+إذا ضُبط أحد الطرفين يدوياً على `speed 100` و`duplex full` وتُرك الطرف الآخر على `auto`، فإن الطرف التلقائي يستشعر السرعة `100` لكنه يعود افتراضياً إلى **`Half-Duplex`** مما يسبب **<bdi dir="ltr">Duplex Mismatch</bdi>** وأداءً بطيئاً جداً!

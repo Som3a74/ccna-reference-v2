@@ -1,0 +1,125 @@
+.ccna-svc-viz {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.ccna-svc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ccna-svc-tab {
+  padding: 0.45rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  color: var(--ccna-text-primary);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ccna-svc-tab.is-active {
+  border-color: var(--ccna-accent);
+  background: var(--ccna-accent-soft);
+  color: var(--ccna-accent);
+}
+
+.ccna-svc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ccna-svc-mode-badge {
+  font-family: var(--sl-font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ccna-accent);
+}
+
+.ccna-svc-msg-title {
+  font-size: 0.95rem;
+}
+
+.ccna-svc-step-count {
+  margin-inline-start: auto;
+  font-size: 0.8rem;
+  color: var(--ccna-text-muted);
+}
+
+.ccna-svc-stage {
+  background: var(--ccna-surface);
+  border: 1px solid var(--ccna-border);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  overflow-x: auto;
+}
+
+.ccna-svc-svg {
+  width: 100%;
+  height: auto;
+  min-width: 500px;
+  display: block;
+}
+
+.ccna-svc-detail {
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.45rem;
+  background: var(--ccna-surface);
+  border: 1px solid var(--ccna-border);
+  font-size: 0.82rem;
+  overflow-x: auto;
+}
+
+.ccna-svc-caption {
+  margin: 0 !important;
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--ccna-surface);
+  border-inline-start: 4px solid var(--ccna-accent);
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.ccna-svc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.ccna-svc-btns {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.ccna-svc-scrubber {
+  flex: 1 1 140px;
+  display: flex;
+  align-items: center;
+}
+
+.ccna-svc-scrubber input[type='range'] {
+  width: 100%;
+  accent-color: var(--ccna-accent);
+  cursor: pointer;
+}
+
+.ccna-svc-footer {
+  border-top: 1px solid var(--ccna-border);
+  padding-top: 0.65rem;
+  font-size: 0.82rem;
+  color: var(--ccna-text-muted);
+}

@@ -1,0 +1,200 @@
+.ccna-subnet-calc {
+  margin-block: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ccna-subnet-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ccna-preset-btn {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  color: var(--ccna-text-primary);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.ccna-preset-btn:hover {
+  border-color: var(--ccna-accent);
+  color: var(--ccna-accent);
+}
+
+.ccna-subnet-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.85rem;
+}
+
+.ccna-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ccna-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ccna-field input[type='text'] {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.45rem;
+  border: 1.5px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  color: var(--ccna-text-primary);
+  font-family: var(--sl-font-mono);
+  font-size: 0.95rem;
+}
+
+.ccna-field input[type='range'] {
+  accent-color: var(--ccna-accent);
+  margin-top: 0.4rem;
+}
+
+.ccna-subnet-error {
+  margin: 0 !important;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--ccna-danger);
+  color: var(--ccna-danger);
+  background: var(--ccna-surface);
+}
+
+.ccna-subnet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.65rem;
+}
+
+.ccna-stat-box {
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ccna-stat-box span {
+  font-size: 0.78rem;
+  color: var(--ccna-text-muted);
+}
+
+.ccna-stat-box strong {
+  font-family: var(--sl-font-mono);
+  font-size: 0.92rem;
+  color: var(--ccna-accent);
+}
+
+.ccna-subnet-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ccna-tag {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface);
+}
+
+.ccna-subnet-note {
+  margin: 0 !important;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.45rem;
+  background: var(--ccna-surface);
+  border-inline-start: 3px solid var(--ccna-warning);
+  font-size: 0.86rem;
+}
+
+.ccna-binary-panel {
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--ccna-border);
+  background: var(--ccna-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-x: auto;
+}
+
+.ccna-bin-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--ccna-text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.ccna-dot-net,
+.ccna-dot-host {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  margin-inline-end: 0.3rem;
+}
+
+.ccna-dot-net {
+  background: var(--ccna-pdu-packet);
+}
+
+.ccna-dot-host {
+  background: var(--ccna-pdu-frame);
+}
+
+.ccna-bin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--sl-font-mono);
+  font-size: 0.84rem;
+}
+
+.ccna-bin-label {
+  min-width: 4.5rem;
+  font-weight: 700;
+  color: var(--ccna-text-muted);
+}
+
+.ccna-bin-octets {
+  display: flex;
+  white-space: nowrap;
+}
+
+.ccna-bit {
+  display: inline-block;
+  width: 0.72em;
+  text-align: center;
+  border-radius: 2px;
+}
+
+.ccna-bit.is-net {
+  color: var(--ccna-pdu-packet);
+  font-weight: 700;
+}
+
+.ccna-bit.is-host {
+  color: var(--ccna-pdu-frame);
+}
+
+.ccna-bin-dot {
+  margin-inline: 0.25rem;
+  color: var(--ccna-text-muted);
+}

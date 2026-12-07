@@ -1,0 +1,31 @@
+---
+title: '4.1 إعداد والتحقق من Inside Source NAT و PAT (RFC 3022)'
+description: شرح عربي موثّق لـ Static NAT و Dynamic NAT Pools و PAT (Overload) ومصطلحات NAT الأربعة مع محاكي تفاعلي.
+examTopics:
+  - '4.1'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-3022
+    tier: 1
+    section: Section 2 (Traditional NAT & NAPT — obsoletes RFC 1631)
+    url: https://www.rfc-editor.org/rfc/rfc3022
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 4.1 (Configure and verify inside source NAT using static and pools)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { NatAclVisualizer } from '@/features/nat-acl/components/NatAclVisualizer';
+
+## أنواع <bdi dir="ltr">Inside Source NAT</bdi>
+- **<bdi dir="ltr">Static NAT (1-to-1)</bdi>**: ربط دائم لعنوان داخلي خاص بعنوان عام ثابت (مناسب للخوادم التي تستقبل اتصالات من الإنترنت).
+- **<bdi dir="ltr">Dynamic NAT (Pool)</bdi>**: تخصيص عنوان عام من مجمع عناوين (`ip nat pool`) عند الحاجة بنظام أولوية الوصول.
+- **<bdi dir="ltr">PAT / NAT Overload (Many-to-One)</bdi>**: ترجمة مئات الأجهزة الداخلية إلى عنوان عام واحد عبر تغيير أرقام المنافذ (`overload`).
+
+## المحاكي التفاعلي (اختر تبويب <bdi dir="ltr">NAT / PAT</bdi>)
+
+<NatAclVisualizer client:visible />

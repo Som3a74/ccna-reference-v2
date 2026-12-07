@@ -1,0 +1,35 @@
+---
+title: '1.2 خصائص معماريات الشبكات (Network Topology Architectures)'
+description: شرح عربي موثّق لمعماريات Two-tier و Three-tier و Spine-Leaf و WAN و SOHO والبنية المحلية والسحابية.
+examTopics:
+  - '1.2'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.2 (Describe characteristics of network topology architectures)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## 1. المعماريات الهرمية للشبكات المحلية (<bdi dir="ltr">Campus LAN</bdi>)
+
+- **<bdi dir="ltr">Three-Tier Architecture</bdi>** (ثلاث طبقات):
+  1. **<bdi dir="ltr">Access Layer</bdi>**: طبقة اتصال الأجهزة الطرفية (<bdi dir="ltr">PCs, APs, IP Phones</bdi>)، وتُطبّق فيها ميزات <bdi dir="ltr">VLAN</bdi> و<bdi dir="ltr">PoE</bdi> و<bdi dir="ltr">Port Security</bdi>.
+  2. **<bdi dir="ltr">Distribution Layer</bdi>**: تجميع مبدّلات الـ <bdi dir="ltr">Access</bdi>، وتنفيذ التوجيه (<bdi dir="ltr">Inter-VLAN Routing</bdi>) وقوائم <bdi dir="ltr">ACLs</bdi> وبروتوكولات <bdi dir="ltr">FHRP</bdi>.
+  3. **<bdi dir="ltr">Core Layer</bdi>**: العمود الفقري فائق السرعة لنقل الحزم بأقل تأخير ممكن دون إبطائه بسياسات تصفية معقدة.
+- **<bdi dir="ltr">Two-Tier Architecture (Collapsed Core)</bdi>** (طبقتان): تدمج طبقتي <bdi dir="ltr">Distribution</bdi> و<bdi dir="ltr">Core</bdi> في طبقة واحدة لتقليل التكلفة والتعقيد في المؤسسات الصغيرة والمتوسطة.
+
+## 2. معمارية مراكز البيانات (<bdi dir="ltr">Spine-Leaf</bdi>)
+
+- يتصل كل مبدّل **<bdi dir="ltr">Leaf</bdi>** (المتصل بالخوادم) بجميع مبدّلات **<bdi dir="ltr">Spine</bdi>** في الأعلى، ولا توجد وصلات مباشرة بين `Leaf–Leaf` أو `Spine–Spine`.
+- تضمن هذه المعمارية عدداً ثابتاً من القفزات (<bdi dir="ltr">Consistent Latency</bdi>) لحركة البيانات بين الخوادم (<bdi dir="ltr">East-West Traffic</bdi>) مع قابلية توسع عالية.
+
+## 3. <bdi dir="ltr">WAN</bdi> و <bdi dir="ltr">SOHO</bdi> و <bdi dir="ltr">On-Premise vs Cloud</bdi>
+
+- **<bdi dir="ltr">WAN</bdi>**: ربط الفروع المتباعدة جغرافياً عبر خطوط مؤجرة أو <bdi dir="ltr">MPLS</bdi> أو <bdi dir="ltr">VPN</bdi> عبر الإنترنت.
+- **<bdi dir="ltr">SOHO (Small Office / Home Office)</bdi>**: جهاز واحد مدمج يجمع وظائف <bdi dir="ltr">Router + Switch + Access Point + Firewall</bdi>.
+- **<bdi dir="ltr">On-Premise</bdi> مقابل <bdi dir="ltr">Cloud</bdi>**: استضافة الخوادم محلياً (تحكم كامل وتكلفة رأسمالية <bdi dir="ltr">CapEx</bdi>) مقابل استضافتها سحابياً (مرونة فورية وتكلفة تشغيلية <bdi dir="ltr">OpEx</bdi>).

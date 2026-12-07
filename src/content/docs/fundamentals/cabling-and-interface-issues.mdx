@@ -1,0 +1,35 @@
+---
+title: الكابلات والواجهات الفيزيائية وتشخيص أعطالها (Cabling & Interface Issues)
+description: مقارنة الألياف البصرية (SMF و MMF) وكابلات النحاس (UTP)، وتشخيص أخطاء الواجهات والتصادم وعدم تطابق Duplex/Speed.
+examTopics:
+  - '1.3'
+  - '1.4'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: ieee-802-3
+    tier: 1
+    section: Physical Media & Full-Duplex Ethernet
+    url: https://www.ieee802.org/3/
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.3 & Topic 1.4 (Cabling & Interface Issues)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## 1. مقارنة الوسائط الفيزيائية (<bdi dir="ltr">Topic 1.3</bdi>)
+
+| النوع | الوسط ومصدر الإشارة | المدى النموذجي | أبرز المزايا |
+| :--- | :--- | :--- | :--- |
+| **<bdi dir="ltr">Copper UTP (Cat5e/6/6a)</bdi>** | إشارات كهربائية | حتى `100m` | منخفض التكلفة ويدعم <bdi dir="ltr">PoE</bdi>، لكنه يتأثر بالتداخل الكهرومغناطيسي (<bdi dir="ltr">EMI</bdi>). |
+| **<bdi dir="ltr">Multimode Fiber (MMF)</bdi>** | ضوء <bdi dir="ltr">LED / VCSEL</bdi> بنواة أوسع | مئات الأمتار (داخل المباني/مراكز البيانات) | محصّن ضد <bdi dir="ltr">EMI</bdi>، وتكلفة وحدات الإرسال (<bdi dir="ltr">SFP</bdi>) أقل من <bdi dir="ltr">SMF</bdi>. |
+| **<bdi dir="ltr">Single-Mode Fiber (SMF)</bdi>** | ضوء ليزر بنواة دقيقة جداً | عشرات الكيلومترات | أقل توهين (<bdi dir="ltr">Attenuation</bdi>) للمسافات الطويلة بين المباني والمدن. |
+
+## 2. تشخيص أعطال الواجهات والكابلات (<bdi dir="ltr">Topic 1.4</bdi>)
+
+- **عدم تطابق <bdi dir="ltr">Duplex Mismatch</bdi>** (أحد الطرفين `Full-Duplex` والآخر `Half-Duplex`): يظهر في عدّادات `show interfaces` بارتفاع **<bdi dir="ltr">Late Collisions</bdi>** على طرف <bdi dir="ltr">Half-Duplex</bdi> وارتفاع **<bdi dir="ltr">CRC / Input Errors</bdi>** على طرف <bdi dir="ltr">Full-Duplex</bdi>.
+- **عدم تطابق السرعة (<bdi dir="ltr">Speed Mismatch</bdi>)**: يمنع الواجهة من الصعود أصلاً (تبقى `down/down`).
+- **الأخطاء الفيزيائية**: ارتفاع **<bdi dir="ltr">Runts</bdi>** (إطارات أصغر من `64` بايت)، **<bdi dir="ltr">Giants</bdi>** (أكبر من `1518`/`1522` بايت)، و**<bdi dir="ltr">CRC Errors</bdi>** يشير غالباً إلى كابل تالف أو تداخل كهربائي أو <bdi dir="ltr">Duplex Mismatch</bdi>.

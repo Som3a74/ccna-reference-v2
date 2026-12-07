@@ -1,0 +1,31 @@
+---
+title: '2.4 تجميع الوصلات EtherChannel باستخدام LACP (IEEE 802.1AX)'
+description: شرح عربي موثّق لإعداد والتحقق من Layer 2 و Layer 3 EtherChannel باستخدام LACP مع محاكي التفاوض التفاعلي.
+examTopics:
+  - '2.4'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: ieee-802-1ax
+    tier: 1
+    section: IEEE 802.1AX (Link Aggregation / LACP)
+    url: https://standards.ieee.org/ieee/802.1AX/7170/
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 2.4 (Configure and verify Layer 2/Layer 3 EtherChannel — LACP)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { LacpNegotiationSim } from '@/features/etherchannel/components/LacpNegotiationSim';
+
+## محاكي تفاوض أوضاع <bdi dir="ltr">LACP</bdi>
+
+<LacpNegotiationSim client:visible />
+
+## الفرق بين <bdi dir="ltr">Layer 2</bdi> و <bdi dir="ltr">Layer 3 EtherChannel</bdi>
+- **<bdi dir="ltr">Layer 2 EtherChannel</bdi>**: تُضبط المنافذ كـ `switchport` (`access` أو `trunk`) ويحمل الـ `Port-Channel` حركة الطبقة الثانية.
+- **<bdi dir="ltr">Layer 3 EtherChannel</bdi>**: تُحوَّل المنافذ إلى منافذ موجّهة بـ `no switchport` ويُعطى عنوان `IP` للواجهة المنطقية `interface Port-channel 1`.
+- للتحقق: استخدم `show etherchannel summary` وتأكد من ظهور العلم **`SU`** (لـ `L2`) أو **`RU`** (لـ `L3`) ووجود الحرف **`P`** بجانب المنافذ الأعضاء (`Bundled in port-channel`).

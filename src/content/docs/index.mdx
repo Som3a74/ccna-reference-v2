@@ -1,0 +1,75 @@
+---
+title: مرجع CCNA 200-301 العربي
+description: مرجع دراسي عربي موثّق لشهادة Cisco CCNA 200-301 مع شروحات مبسطة ورسوم تفاعلية.
+examTopics: []
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-blueprint
+    tier: 1
+    section: CCNA 200-301 Exam Topics (v1.1 & v2.0)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Term from '@/features/glossary/components/Term.astro';
+
+export const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+مرحباً بك في **مرجع <bdi dir="ltr">CCNA 200-301</bdi> العربي** — دليل دراسي مفتوح وموثّق من المصادر الرسمية، بشروحات عربية واضحة ومبسطة، مع الإبقاء على جميع المصطلحات التقنية بالإنجليزية ورسوم تفاعلية مبنية داخلياً.
+
+<CardGrid>
+  <LinkCard
+    title="نموذج OSI ونموذج TCP/IP والتغليف"
+    description="استكشف الطبقات السبع تفاعلياً مع رسوم Encapsulation و De-encapsulation."
+    href={`${baseUrl}/fundamentals/osi-and-tcp-ip/`}
+  />
+  <LinkCard
+    title="خارطة مواضيع الاختبار (200-301)"
+    description="تصفح جميع مجالات ومواضيع CCNA 200-301 الرسمية (v1.1 و v2.0)."
+    href={`${baseUrl}/roadmap/`}
+  />
+  <LinkCard
+    title="مسرد المصطلحات (Glossary)"
+    description="مرجع موحّد لجميع المصطلحات التقنية الإنجليزية مع شرحها ومصادرها."
+    href={`${baseUrl}/glossary/`}
+  />
+  <LinkCard
+    title="عرض تجريبي: مشغّل الحزم (PacketPlayer)"
+    description="اختبر مشغّل الحزم التفاعلي مع التحكم بالخطوات والسرعة."
+    href={`${baseUrl}/demo/packet-player/`}
+  />
+</CardGrid>
+
+## منهجية هذا المرجع
+
+صُمّم هذا الموقع ليكون دليلاً عملياً لدراسة اختبار <bdi dir="ltr">Cisco CCNA 200-301</bdi> باللغة العربية، مع تغطية الإصدار الحالي <bdi dir="ltr">v1.1</bdi> والاستعداد للإصدار القادم <bdi dir="ltr">v2.0</bdi>.
+
+<CardGrid>
+  <Card title="دقة ومصادر موثقة" icon="approve-check">
+    تعتمد جميع الشروحات على المصادر الرسمية مثل وثائق <bdi dir="ltr">Cisco</bdi> ومعايير <bdi dir="ltr">IETF RFC</bdi> و<bdi dir="ltr">IEEE</bdi> و<bdi dir="ltr">ITU-T</bdi>.
+  </Card>
+  <Card title="مصطلحات تقنية بالإنجليزية" icon="translate">
+    نكتب الشرح بعربية بسيطة وواضحة، ونُبقي المصطلحات التقنية كما هي بالإنجليزية مثل <Term id="encapsulation" /> و<Term id="vlan" /> و<Term id="ospf" /> و<Term id="trunk" />.
+  </Card>
+  <Card title="رسوم وتفاعلات مخصّصة" icon="laptop">
+    تُبنى المخططات والحركات التفاعلية داخلياً بـ <bdi dir="ltr">SVG</bdi> و<bdi dir="ltr">React</bdi> لتعمل بسلاسة في الوضعين الفاتح والداكن.
+  </Card>
+  <Card title="تغطية منهجية للاختبار" icon="list-format">
+    تُبنى بنية الموقع والقائمة الجانبية مباشرةً من ملف مواضيع الاختبار الرسمي <bdi dir="ltr">CCNA 200-301</bdi>.
+  </Card>
+</CardGrid>
+
+## مثال على عرض أوامر <bdi dir="ltr">Cisco IOS CLI</bdi>
+
+تُعرض جميع المقاطع البرمجية وأوامر <bdi dir="ltr">CLI</bdi> دائماً باتجاه <bdi dir="ltr">LTR</bdi> للحفاظ على وضوح الصياغة:
+
+```text
+Router# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0/0   192.168.1.1     YES manual up                    up
+GigabitEthernet0/0/1   10.0.0.1        YES manual up                    up
+```

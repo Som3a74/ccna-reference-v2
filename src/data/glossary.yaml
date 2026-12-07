@@ -1,0 +1,407 @@
+- id: encapsulation
+  term: Encapsulation
+  explanation: عملية إضافة ترويسة (Header) وأحياناً ذيل (Trailer) خاص بكل طبقة إلى البيانات أثناء نزولها عبر نموذج الشبكة قبل إرسالها.
+  aliases: []
+  examTopics: ['1.1', '1.5']
+  sources:
+    - id: itu-t-x200
+      tier: 1
+      section: Clause 5 & Clause 7 (Protocol Data Units)
+      url: https://www.itu.int/rec/T-REC-X.200
+
+- id: de-encapsulation
+  term: De-encapsulation
+  explanation: العملية العكسية للتغليف في الجهاز المستقبِل، حيث تفحص كل طبقة ترويستها وتزيلها ثم تمرر البيانات للطبقة الأعلى.
+  aliases: [Decapsulation]
+  examTopics: ['1.1', '1.5']
+  sources:
+    - id: itu-t-x200
+      tier: 1
+      section: Clause 5 & Clause 7 (Protocol Data Units)
+      url: https://www.itu.int/rec/T-REC-X.200
+
+- id: pdu
+  term: PDU
+  fullName: Protocol Data Unit
+  explanation: وحدة البيانات في كل طبقة من طبقات الشبكة، مثل Data و Segment و Packet و Frame و Bits.
+  aliases: []
+  examTopics: ['1.1', '1.5']
+  sources:
+    - id: itu-t-x200
+      tier: 1
+      section: Clause 7 (7.1–7.7)
+      url: https://www.itu.int/rec/T-REC-X.200
+
+- id: osi-model
+  term: OSI Model
+  fullName: Open Systems Interconnection Reference Model
+  explanation: نموذج مرجعي مكوّن من 7 طبقات يصف كيفية اتصال أنظمة الشبكة وتبادل البيانات فيما بينها.
+  aliases: [OSI]
+  examTopics: ['1.1']
+  sources:
+    - id: itu-t-x200
+      tier: 1
+      section: Clause 7 (7.1–7.7)
+      url: https://www.itu.int/rec/T-REC-X.200
+
+- id: tcp-ip-model
+  term: TCP/IP Model
+  fullName: Internet Protocol Suite Architecture
+  explanation: 'النموذج العملي المعتمد على الإنترنت، ويُقسّم في معيار RFC 1122 إلى 4 طبقات: Application و Transport و Internet و Link.'
+  aliases: [Internet Protocol Suite]
+  examTopics: ['1.1', '1.5']
+  sources:
+    - id: rfc-1122
+      tier: 1
+      section: Section 1.1.3 (Internet Protocol Suite)
+      url: https://www.rfc-editor.org/rfc/rfc1122
+
+- id: tcp
+  term: TCP
+  fullName: Transmission Control Protocol
+  explanation: بروتوكول نقل موثوق يعتمد على إنشاء اتصال (Connection-oriented)، يضمن تسليم البيانات بالترتيب وإعادة الإرسال عند الفقدان.
+  aliases: []
+  examTopics: ['1.5']
+  sources:
+    - id: rfc-9293
+      tier: 1
+      section: Section 1 & Section 3 (obsoletes RFC 793)
+      url: https://www.rfc-editor.org/rfc/rfc9293
+
+- id: udp
+  term: UDP
+  fullName: User Datagram Protocol
+  explanation: بروتوكول نقل خفيف بدون إنشاء اتصال (Connectionless) يُرسل وحدات Datagram بأقل عبء إضافي ودون ضمان التسليم.
+  aliases: []
+  examTopics: ['1.5']
+  sources:
+    - id: rfc-768
+      tier: 1
+      section: Introduction & Format
+      url: https://www.rfc-editor.org/rfc/rfc768
+
+- id: ip
+  term: IP
+  fullName: Internet Protocol
+  explanation: بروتوكول الطبقة الثالثة المسؤول عن العنونة المنطقية وتوجيه الحزم (Packets) بين الشبكات المختلفة.
+  aliases: [IPv4, IPv6]
+  examTopics: ['1.6', '1.8', '3.1']
+  sources:
+    - id: rfc-791
+      tier: 1
+      section: Section 1 & Section 3.1
+      url: https://www.rfc-editor.org/rfc/rfc791
+
+- id: ethernet
+  term: Ethernet
+  explanation: عائلة تقنيات الشبكات المحلية السلكية المعرّفة في معيار IEEE 802.3، وتعمل في طبقتي Data Link و Physical.
+  aliases: [IEEE 802.3]
+  examTopics: ['1.3', '1.13']
+  sources:
+    - id: ieee-802-3
+      tier: 1
+      section: Clause 3 (MAC frame structure)
+      url: https://www.ieee802.org/3/
+
+- id: fcs
+  term: FCS
+  fullName: Frame Check Sequence
+  explanation: حقل بحجم 4 بايت (32-bit CRC) يُضاف في نهاية إطار Ethernet للتحقق من سلامة الإطار واكتشاف أخطاء النقل.
+  aliases: [CRC]
+  examTopics: ['1.4', '1.13']
+  sources:
+    - id: ieee-802-3
+      tier: 1
+      section: Clause 3 (MAC frame structure)
+      url: https://www.ieee802.org/3/
+
+- id: mac-address
+  term: MAC Address
+  fullName: Media Access Control Address
+  explanation: عنوان فيزيائي من الطبقة الثانية (48 بت في Ethernet) يُستخدم لتحديد الواجهات داخل الشبكة المحلية نفسها.
+  aliases: [Physical Address]
+  examTopics: ['1.13']
+  sources:
+    - id: ieee-802-3
+      tier: 1
+      section: Clause 3 (Destination & Source Address)
+      url: https://www.ieee802.org/3/
+
+- id: nat
+  term: NAT
+  fullName: Network Address Translation
+  explanation: آلية تُعدّل عناوين IP المصدر أو الوجهة داخل ترويسة الحزمة أثناء عبورها الموجّه، مثل ترجمة العناوين الخاصة إلى عامة.
+  aliases: [PAT]
+  examTopics: ['4.1']
+  sources:
+    - id: rfc-3022
+      tier: 1
+      section: Section 2 (Traditional NAT & NAPT)
+      url: https://www.rfc-editor.org/rfc/rfc3022
+
+- id: switch
+  term: Switch
+  explanation: جهاز يعمل أساساً في الطبقة الثانية (Data Link) لتمرير إطارات Ethernet بناءً على جدول عناوين MAC.
+  aliases: [Layer 2 Switch]
+  examTopics: ['1.1', '1.13']
+  sources:
+    - id: cisco-ccna-200-301-v1-1-blueprint
+      tier: 1
+      section: Topic 1.1.b & 1.13
+      url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+
+- id: router
+  term: Router
+  explanation: جهاز يعمل في الطبقة الثالثة (Network) لربط الشبكات المختلفة وتوجيه الحزم (Packets) بناءً على عناوين IP وجدول التوجيه.
+  aliases: []
+  examTopics: ['1.1', '3.1', '3.2']
+  sources:
+    - id: cisco-ccna-200-301-v1-1-blueprint
+      tier: 1
+      section: Topic 1.1.a & 3.2
+      url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+
+- id: vlan
+  term: VLAN
+  fullName: Virtual Local Area Network
+  explanation: شبكة محلية افتراضية تُقسّم الشبكة الفيزيائية منطقياً إلى نطاقات بث (Broadcast Domains) مستقلة على المبدّل.
+  aliases: []
+  examTopics: ['2.1']
+  sources:
+    - id: ieee-802-1q
+      tier: 1
+      section: Clause 9 (VLAN Tagged Frame format)
+      url: https://standards.ieee.org/ieee/802.1Q/6844/
+
+- id: trunk
+  term: Trunk
+  explanation: وصلة بين مبدّلين (أو بين مبدّل وموجّه) تحمل حركة مرور عدة VLANs في وقت واحد باستخدام وسم 802.1Q.
+  aliases: [Trunk Port]
+  examTopics: ['2.2']
+  sources:
+    - id: ieee-802-1q
+      tier: 1
+      section: Clause 9 (VLAN Tagged Frame format)
+      url: https://standards.ieee.org/ieee/802.1Q/6844/
+
+- id: ospf
+  term: OSPF
+  fullName: Open Shortest Path First
+  explanation: بروتوكول توجيه ديناميكي من نوع Link-State يحسب أقصر مسار باستخدام خوارزمية Dijkstra.
+  aliases: [OSPFv2]
+  examTopics: ['3.4']
+  sources:
+    - id: rfc-2328
+      tier: 1
+      section: Section 9.4 & Section 10.1
+      url: https://www.rfc-editor.org/rfc/rfc2328
+
+- id: three-way-handshake
+  term: 3-Way Handshake
+  explanation: آلية تأسيس اتصال TCP الموثوق عبر ثلاث رسائل متتابعة (SYN ثم SYN-ACK ثم ACK) لمزامنة أرقام التسلسل قبل نقل البيانات.
+  aliases: [Three-Way Handshake]
+  examTopics: ['1.5']
+  sources:
+    - id: rfc-9293
+      tier: 1
+      section: Section 3.5 (Establishing a Connection)
+      url: https://www.rfc-editor.org/rfc/rfc9293
+
+- id: port-number
+  term: Port Number
+  explanation: رقم مكوّن من 16 بت (0 إلى 65535) في ترويسة TCP أو UDP لتحديد التطبيق أو الخدمة المستهدفة على الجهاز.
+  aliases: [TCP Port, UDP Port]
+  examTopics: ['1.5']
+  sources:
+    - id: iana-ports
+      tier: 1
+      section: Service Name and Transport Protocol Port Number Registry
+      url: https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+
+- id: window-size
+  term: Window Size
+  explanation: حقل في ترويسة TCP يعلن فيه المستقبِل مقدار البيانات (بالبايت) التي يستطيع استقبالها قبل الحاجة إلى إشعار استلام (Flow Control).
+  aliases: [Receive Window, Sliding Window]
+  examTopics: ['1.5']
+  sources:
+    - id: rfc-9293
+      tier: 1
+      section: Section 3.1 (Header Format — Window)
+      url: https://www.rfc-editor.org/rfc/rfc9293
+
+- id: arp
+  term: ARP
+  fullName: Address Resolution Protocol
+  explanation: بروتوكول يُستخدم في شبكات IPv4 لاكتشاف عنوان MAC المقابل لعنوان IP معروف داخل الشبكة المحلية نفسها.
+  aliases: []
+  examTopics: ['1.13', '4.3']
+  sources:
+    - id: rfc-826
+      tier: 1
+      section: STD 37 (An Ethernet Address Resolution Protocol)
+      url: https://www.rfc-editor.org/rfc/rfc826
+
+- id: dhcp
+  term: DHCP
+  fullName: Dynamic Host Configuration Protocol
+  explanation: بروتوكول يوزّع تلقائياً عناوين IPv4 وقناع الشبكة والبوابة الافتراضية وخوادم DNS على الأجهزة عبر أربع خطوات (DORA).
+  aliases: [DHCPv4]
+  examTopics: ['4.3', '4.6']
+  sources:
+    - id: rfc-2131
+      tier: 1
+      section: Section 3.1 (Client-server interaction)
+      url: https://www.rfc-editor.org/rfc/rfc2131
+
+- id: dora
+  term: DORA
+  fullName: Discover, Offer, Request, Acknowledge
+  explanation: اختصار للخطوات الأربع القياسية للحصول على عنوان IP عبر DHCP (DHCPDISCOVER ثم DHCPOFFER ثم DHCPREQUEST ثم DHCPACK).
+  aliases: []
+  examTopics: ['4.3', '4.6']
+  sources:
+    - id: rfc-2131
+      tier: 1
+      section: Section 3.1 (Client-server interaction)
+      url: https://www.rfc-editor.org/rfc/rfc2131
+
+- id: dns
+  term: DNS
+  fullName: Domain Name System
+  explanation: نظام هرمي موزع يترجم أسماء النطاقات (مثل cisco.com) إلى عناوين IPv4 أو IPv6 المقابلة لها.
+  aliases: []
+  examTopics: ['4.3']
+  sources:
+    - id: rfc-1034
+      tier: 1
+      section: STD 13 (Domain names - concepts and facilities)
+      url: https://www.rfc-editor.org/rfc/rfc1034
+
+- id: broadcast
+  term: Broadcast
+  explanation: رسالة تُرسل إلى جميع الأجهزة داخل نفس نطاق البث (Broadcast Domain)، مثل عنوان MAC FF:FF:FF:FF:FF:FF أو عنوان IP 255.255.255.255.
+  aliases: []
+  examTopics: ['1.13', '4.3']
+  sources:
+    - id: rfc-826
+      tier: 1
+      section: STD 37 (Packet Reception & Broadcast)
+      url: https://www.rfc-editor.org/rfc/rfc826
+
+- id: unicast
+  term: Unicast
+  explanation: اتصال مباشر من جهاز مرسِل واحد إلى جهاز مستقبِل واحد محدد (One-to-One).
+  aliases: []
+  examTopics: ['1.9', '1.13']
+  sources:
+    - id: rfc-791
+      tier: 1
+      section: Section 1 & Section 2.3
+      url: https://www.rfc-editor.org/rfc/rfc791
+
+- id: poe
+  term: PoE
+  fullName: Power over Ethernet
+  explanation: تقنية تنقل الطاقة الكهربائية والبيانات معاً عبر كابل Ethernet النحاسي لتشغيل نقاط الوصول والهواتف والكاميرات.
+  aliases: [802.3af, 802.3at]
+  examTopics: ['1.1']
+  sources:
+    - id: ieee-802-3af
+      tier: 1
+      section: IEEE 802.3af / 802.3at / 802.3bt
+      url: https://www.ieee802.org/3/
+
+- id: lacp
+  term: LACP
+  fullName: Link Aggregation Control Protocol
+  explanation: بروتوكول معياري (IEEE 802.1AX) للتفاوض الديناميكي وتجميع عدة وصلات Ethernet في وصلة منطقية واحدة (EtherChannel).
+  aliases: [802.1AX, EtherChannel]
+  examTopics: ['2.4']
+  sources:
+    - id: ieee-802-1ax
+      tier: 1
+      section: IEEE 802.1AX (Link Aggregation)
+      url: https://standards.ieee.org/ieee/802.1AX/7170/
+
+- id: lldp
+  term: LLDP
+  fullName: Link Layer Discovery Protocol
+  explanation: بروتوكول مفتوح في الطبقة الثانية (IEEE 802.1AB) لاكتشاف أجهزة الشبكة المجاورة المتصلة مباشرةً.
+  aliases: [802.1AB]
+  examTopics: ['2.3']
+  sources:
+    - id: ieee-802-1ab
+      tier: 1
+      section: IEEE 802.1AB (LLDP)
+      url: https://standards.ieee.org/ieee/802.1AB/6047/
+
+- id: hsrp
+  term: HSRP
+  fullName: Hot Standby Router Protocol
+  explanation: بروتوكول تكرار البوابة الأولى (FHRP) خاص بـ Cisco يوفر عنوان IP و MAC افتراضيين لضمان استمرار الاتصال عند تعطل الموجّه النشط.
+  aliases: [FHRP]
+  examTopics: ['3.5']
+  sources:
+    - id: rfc-2281
+      tier: 1
+      section: Cisco HSRP Specification
+      url: https://www.rfc-editor.org/rfc/rfc2281
+
+- id: ntp
+  term: NTP
+  fullName: Network Time Protocol
+  explanation: بروتوكول يعمل عبر UDP/123 لمزامنة ساعات أجهزة الشبكة وفق تسلسل Stratum الهرمي.
+  aliases: [NTPv4]
+  examTopics: ['4.2']
+  sources:
+    - id: rfc-5905
+      tier: 1
+      section: NTPv4 Specification
+      url: https://www.rfc-editor.org/rfc/rfc5905
+
+- id: syslog
+  term: Syslog
+  explanation: بروتوكول معياري (UDP/514) لإرسال رسائل وأحداث أجهزة الشبكة إلى خادم مركزي مصنّفة حسب مستويات خطورة من 0 إلى 7.
+  aliases: []
+  examTopics: ['4.5']
+  sources:
+    - id: rfc-5424
+      tier: 1
+      section: Section 6.2.1 (Severity Levels 0–7)
+      url: https://www.rfc-editor.org/rfc/rfc5424
+
+- id: ssh
+  term: SSH
+  fullName: Secure Shell
+  explanation: بروتوكول إدارة عن بُعد مشفّر يعمل عبر TCP/22 بديلاً آمناً عن Telnet.
+  aliases: [SSHv2]
+  examTopics: ['2.8', '4.8']
+  sources:
+    - id: rfc-4251
+      tier: 1
+      section: SSH-2 Protocol Architecture
+      url: https://www.rfc-editor.org/rfc/rfc4251
+
+- id: ipsec
+  term: IPsec
+  fullName: Internet Protocol Security
+  explanation: حزمة بروتوكولات لتشفير ومصادقة حزم IP وبناء أنفاق VPN آمنة بين المواقع أو للوصول عن بُعد.
+  aliases: [IPsec VPN]
+  examTopics: ['5.5']
+  sources:
+    - id: rfc-4301
+      tier: 1
+      section: IPsec Security Architecture
+      url: https://www.rfc-editor.org/rfc/rfc4301
+
+- id: aaa
+  term: AAA
+  fullName: Authentication, Authorization, and Accounting
+  explanation: إطار أمني للتحقق من هوية المستخدم وتحديد صلاحياته وتسجيل أنشطته عبر TACACS+ أو RADIUS.
+  aliases: [TACACS+, RADIUS]
+  examTopics: ['5.8']
+  sources:
+    - id: rfc-8907
+      tier: 1
+      section: TACACS+ Protocol
+      url: https://www.rfc-editor.org/rfc/rfc8907

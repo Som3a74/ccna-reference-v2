@@ -1,0 +1,25 @@
+---
+title: '2.7 توصيلات البنية التحتية اللاسلكية (WLAN Infrastructure Connections)'
+description: شرح عربي موثّق لكيفية ربط AP و WLC بالمبدلات عبر منافذ Access و Trunk و LAG.
+examTopics:
+  - '2.7'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 2.7 (Physical infrastructure connections of WLAN components)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+## كيف تتصل مكونات <bdi dir="ltr">WLAN</bdi> فيزيائياً بالمبدّل؟
+
+| المكوّن | نوع منفذ المبدّل | السبب |
+| :--- | :--- | :--- |
+| **<bdi dir="ltr">Lightweight AP (Local Mode)</bdi>** | **<bdi dir="ltr">Access Port</bdi>** (مع <bdi dir="ltr">PoE</bdi>) | تُغلَّف حركة جميع الـ <bdi dir="ltr">VLANs</bdi> داخل نفق <bdi dir="ltr">CAPWAP</bdi> واحد نحو <bdi dir="ltr">WLC</bdi>. |
+| **<bdi dir="ltr">Lightweight AP (FlexConnect)</bdi>** | **<bdi dir="ltr">Trunk Port</bdi>** | يبدّل حركة بعض الـ <bdi dir="ltr">VLANs</bdi> محلياً على المبدّل القريب دون إرسالها للـ <bdi dir="ltr">WLC</bdi>. |
+| **<bdi dir="ltr">Autonomous AP</bdi>** | **<bdi dir="ltr">Trunk Port</bdi>** | يربط كل <bdi dir="ltr">SSID</bdi> مباشرةً بـ <bdi dir="ltr">VLAN</bdi> مقابلة على وصلة الـ <bdi dir="ltr">Trunk</bdi>. |
+| **<bdi dir="ltr">WLC (Wireless LAN Controller)</bdi>** | **<bdi dir="ltr">Trunk Port</bdi>** + **<bdi dir="ltr">LAG</bdi>** | يحمل جميع <bdi dir="ltr">VLANs</bdi> الخاصة بالعملاء والإدارة، ويستخدم <bdi dir="ltr">LAG</bdi> (<bdi dir="ltr">EtherChannel mode on</bdi>) للتكرار وزيادة السعة. |

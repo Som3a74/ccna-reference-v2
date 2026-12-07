@@ -1,0 +1,42 @@
+---
+title: بروتوكولات تكرار البوابة الأولى FHRP (HSRP, VRRP, GLBP)
+description: شرح عربي موثّق لغرض ومفاهيم بروتوكولات تكرار البوابة الافتراضية (HSRP و VRRP و GLBP) مع محاكي تفاعلي لتعافي HSRP.
+examTopics:
+  - '3.5'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-2281
+    tier: 1
+    section: Cisco Hot Standby Router Protocol (HSRP)
+    url: https://www.rfc-editor.org/rfc/rfc2281
+  - id: rfc-9568
+    tier: 1
+    section: Virtual Router Redundancy Protocol (VRRPv3 — obsoletes RFC 5798)
+    url: https://www.rfc-editor.org/rfc/rfc9568
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 3.5 (First Hop Redundancy Protocols — FHRP)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { HsrpFailoverSim } from '@/features/fhrp/components/HsrpFailoverSim';
+
+## لماذا نحتاج <bdi dir="ltr">FHRP</bdi>؟
+
+لا يمتلك الجهاز الطرفي سوى عنوان بوابة افتراضية (<bdi dir="ltr">Default Gateway</bdi>) واحد؛ فإذا تعطل الموجّه المسؤول عن تلك البوابة ينقطع اتصال الشبكة بالكامل. تحلّ بروتوكولات **<bdi dir="ltr">FHRP</bdi>** هذه المشكلة بتشارك عدة موجّهات في **عنوان <bdi dir="ltr">IP</bdi> افتراضي (<bdi dir="ltr">VIP</bdi>)** و**عنوان <bdi dir="ltr">MAC</bdi> افتراضي (<bdi dir="ltr">VMAC</bdi>)**.
+
+## المحاكي التفاعلي لتعافي <bdi dir="ltr">HSRP</bdi>
+
+<HsrpFailoverSim client:visible />
+
+## مقارنة سريعة بين <bdi dir="ltr">HSRP</bdi> و <bdi dir="ltr">VRRP</bdi> و <bdi dir="ltr">GLBP</bdi>
+
+| البروتوكول | المعيار | أدوار الموجّهات | توزيع الحمل (<bdi dir="ltr">Load Balancing</bdi>) |
+| :--- | :--- | :--- | :--- |
+| **<bdi dir="ltr">HSRP</bdi>** (<bdi dir="ltr">RFC 2281</bdi>) | خاص بـ <bdi dir="ltr">Cisco</bdi> | <bdi dir="ltr">Active / Standby</bdi> | عبر مجموعات متعددة (<bdi dir="ltr">Per-VLAN</bdi>) |
+| **<bdi dir="ltr">VRRP</bdi>** (<bdi dir="ltr">RFC 9568</bdi>) | معيار مفتوح (<bdi dir="ltr">IETF</bdi>) | <bdi dir="ltr">Master / Backup</bdi> | عبر مجموعات متعددة |
+| **<bdi dir="ltr">GLBP</bdi>** | خاص بـ <bdi dir="ltr">Cisco</bdi> | <bdi dir="ltr">AVG</bdi> + حتى 4 <bdi dir="ltr">AVFs</bdi> | تلقائي داخل نفس المجموعة عبر عدة <bdi dir="ltr">VMACs</bdi> |

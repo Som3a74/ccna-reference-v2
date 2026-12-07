@@ -1,0 +1,48 @@
+---
+title: مزامنة الوقت NTP والمراقبة SNMP وتسجيل الأحداث Syslog
+description: شرح عربي موثّق لبروتوكولات NTPv4 (RFC 5905) و SNMPv3 (RFC 3411) و Syslog (RFC 5424) مع مستكشف تفاعلي لمستويات الخطورة 0–7.
+examTopics:
+  - '4.2'
+  - '4.4'
+  - '4.5'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-5905
+    tier: 1
+    section: NTPv4 Protocol Specification (UDP 123 & Stratum)
+    url: https://www.rfc-editor.org/rfc/rfc5905
+  - id: rfc-3411
+    tier: 1
+    section: STD 62 (SNMPv3 Architecture)
+    url: https://www.rfc-editor.org/rfc/rfc3411
+  - id: rfc-5424
+    tier: 1
+    section: Section 6.2.1 (Syslog Facilities & Severity Levels 0–7)
+    url: https://www.rfc-editor.org/rfc/rfc5424
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 4.2, 4.4 & 4.5 (NTP, SNMP & Syslog)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import { SyslogSeverityExplorer } from '@/features/syslog/components/SyslogSeverityExplorer';
+
+## 1. بروتوكول مزامنة الوقت <bdi dir="ltr">NTP (RFC 5905 — Topic 4.2)</bdi>
+
+يستخدم <bdi dir="ltr">NTP</bdi> منفذ **<bdi dir="ltr">UDP/123</bdi>** لمزامنة ساعات أجهزة الشبكة، وهو ضروري لربط سجلات <bdi dir="ltr">Syslog</bdi> والتحقق من الشهادات الرقمية. يعتمد على مقياس هرمي يسمى **<bdi dir="ltr">Stratum</bdi>** (من `0` للساعات الذرية المرجعية، و`1` للخوادم المتصلة بها مباشرةً، حتى `15`، بينما `16` تعني غير متزامن).
+
+## 2. بروتوكول المراقبة <bdi dir="ltr">SNMP (RFC 3411 — Topic 4.4)</bdi>
+
+يربط <bdi dir="ltr">SNMP</bdi> بين نظام الإدارة (<bdi dir="ltr">NMS</bdi>) والوكلاء (<bdi dir="ltr">SNMP Agents</bdi>) عبر قاعدة <bdi dir="ltr">MIB</bdi> ومعرّفات <bdi dir="ltr">OIDs</bdi>:
+- **المنافذ**: `UDP/161` للاستعلامات (`Get`/`Set`)، و`UDP/162` للتنبيهات الفورية (`Traps`/`Informs`).
+- **الإصدارات**: يُوصى دوماً بـ **<bdi dir="ltr">SNMPv3</bdi>** لأنه يدعم المصادقة والتشفير (`authPriv`) بخلاف `v1/v2c` التي تعتمد على `Community Strings` بنص واضح.
+
+## 3. تسجيل الأحداث <bdi dir="ltr">Syslog (RFC 5424 — Topic 4.5)</bdi>
+
+يُرسل <bdi dir="ltr">Syslog</bdi> رسائل النظام عبر **<bdi dir="ltr">UDP/514</bdi>**، وتُصنَّف الرسائل من المستوى `0` (الأشد خطورة) إلى `7` (التصحيح). عند ضبط حدّ معين (`logging trap <level>`) يتم تسجيل ذلك المستوى **وكل المستويات الأقل رقماً (الأكثر خطورة)** منه:
+
+<SyslogSeverityExplorer client:visible />

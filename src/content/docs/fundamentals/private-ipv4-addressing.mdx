@@ -1,0 +1,36 @@
+---
+title: '1.7 عنونة IPv4 الخاصة (Private IPv4 Addressing — RFC 1918)'
+description: شرح عربي موثّق لنطاقات IPv4 الخاصة الثلاثة (RFC 1918) والفرق بينها وبين العناوين العامة ودور NAT.
+examTopics:
+  - '1.7'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: rfc-1918
+    tier: 1
+    section: BCP 5 Section 3 (Private Address Space)
+    url: https://www.rfc-editor.org/rfc/rfc1918
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.7 (Describe private IPv4 addressing)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+---
+
+import Term from '@/features/glossary/components/Term.astro';
+
+## النطاقات الخاصة الثلاثة (<bdi dir="ltr">RFC 1918</bdi>)
+
+للتخفيف من استنفاد عناوين <bdi dir="ltr">IPv4</bdi> العامة، خصّص معيار <bdi dir="ltr">RFC 1918</bdi> ثلاثة نطاقات مجانية يمكن لأي مؤسسة استخدامها داخلياً دون تسجيل:
+
+| الفئة التقليدية | النطاق (<bdi dir="ltr">CIDR</bdi>) | أول عنوان | آخر عنوان | عدد العناوين |
+| :---: | :--- | :--- | :--- | :--- |
+| <bdi dir="ltr">Class A</bdi> | <bdi dir="ltr">10.0.0.0/8</bdi> | <bdi dir="ltr">10.0.0.0</bdi> | <bdi dir="ltr">10.255.255.255</bdi> | `16,777,216` |
+| <bdi dir="ltr">Class B</bdi> | <bdi dir="ltr">172.16.0.0/12</bdi> | <bdi dir="ltr">172.16.0.0</bdi> | <bdi dir="ltr">172.31.255.255</bdi> | `1,048,576` |
+| <bdi dir="ltr">Class C</bdi> | <bdi dir="ltr">192.168.0.0/16</bdi> | <bdi dir="ltr">192.168.0.0</bdi> | <bdi dir="ltr">192.168.255.255</bdi> | `65,536` |
+
+## قواعد مهمة للاختبار
+- **غير قابلة للتوجيه على الإنترنت العام**: يُسقط مزودو الخدمة (<bdi dir="ltr">ISPs</bdi>) أي حزمة تحمل عنواناً خاصاً على الإنترنت؛ للوصول للإنترنت تُترجم عبر <Term id="nat" />.
+- انتبه لفخ شائع في الاختبار: العنوان `172.32.0.1` هو عنوان **عام (<bdi dir="ltr">Public</bdi>)** وليس خاصاً لأن النطاق الخاص ينتهي عند `172.31.255.255`!

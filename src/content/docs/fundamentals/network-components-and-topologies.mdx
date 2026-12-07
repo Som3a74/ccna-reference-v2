@@ -1,0 +1,40 @@
+---
+title: مكونات الشبكة ومعماريات الطوبولوجيا (Network Components & Topologies)
+description: شرح عربي موثّق لدور أجهزة الشبكة (Router, Switch, NGFW, IPS, AP, WLC, PoE) ومعماريات Two-tier و Three-tier و Spine-Leaf و WAN و Cloud.
+examTopics:
+  - '1.1'
+  - '1.2'
+examVersions:
+  - v1.1
+  - v2.0
+status: verified
+lastVerified: '2026-12-07'
+sources:
+  - id: cisco-ccna-200-301-v1-1-blueprint
+    tier: 1
+    section: Topic 1.1 & Topic 1.2 (Network Components & Topologies)
+    url: https://learningnetwork.cisco.com/s/ccna-exam-topics
+  - id: ieee-802-3af
+    tier: 1
+    section: IEEE 802.3af / 802.3at / 802.3bt (Power over Ethernet)
+    url: https://www.ieee802.org/3/
+---
+
+import Term from '@/features/glossary/components/Term.astro';
+
+## 1. مكونات الشبكة الأساسية (<bdi dir="ltr">Topic 1.1</bdi>)
+
+- **الموجّهات (<Term id="router" />)**: تعمل في الطبقة الثالثة (<bdi dir="ltr">Layer 3</bdi>) لربط الشبكات المختلفة وتوجيه الحزم عبر جدول التوجيه، وتفصل نطاقات البث (<bdi dir="ltr">Broadcast Domains</bdi>).
+- **المبدّلات (<Term id="switch" /> — <bdi dir="ltr">Layer 2 & Layer 3</bdi>)**: مبدّلات <bdi dir="ltr">L2</bdi> تمرر الإطارات بناءً على عناوين <Term id="mac-address" /> وتفصل نطاقات التصادم (<bdi dir="ltr">Collision Domains</bdi>) لكل منفذ؛ أما مبدّلات <bdi dir="ltr">L3</bdi> فتجمع التبديل السريع والتوجيه (<bdi dir="ltr">Inter-VLAN Routing</bdi>) عبر دوائر <bdi dir="ltr">ASICs</bdi>.
+- **جدران الحماية المتقدمة (<bdi dir="ltr">NGFW</bdi>) وأنظمة منع التسلل (<bdi dir="ltr">IPS</bdi>)**: تفحص حركة المرور بعمق حتى طبقة التطبيقات (<bdi dir="ltr">Deep Packet Inspection</bdi>) وتكتشف التهديدات وتمنعها فورياً (<bdi dir="ltr">Inline</bdi>).
+- **نقاط الوصول (<bdi dir="ltr">Access Points</bdi>) ووحدات التحكم (<bdi dir="ltr">WLC & Catalyst/DNA Center</bdi>)**: تربط نقاط الوصول العملاء اللاسلكيين بالشبكة السلكية، وتديرها <bdi dir="ltr">WLC</bdi> مركزياً، بينما يؤتمت <bdi dir="ltr">Cisco Catalyst Center</bdi> كامل البنية الشبكية.
+- **الطاقة عبر إيثرنت (<bdi dir="ltr">PoE</bdi>)**: توصيل الكهرباء والبيانات معاً عبر كابل النحاس المجدول لتشغيل هواتف <bdi dir="ltr">IP</bdi> والكاميرات ونقاط الوصول (`802.3af`: حتى `15.4W`، `802.3at PoE+`: حتى `30W`، `802.3bt`: حتى `60W/100W`).
+
+## 2. معماريات الشبكات (<bdi dir="ltr">Topic 1.2</bdi>)
+
+| المعمارية | الفكرة الأساسية والاستخدام |
+| :--- | :--- |
+| **<bdi dir="ltr">Two-Tier (Collapsed Core)</bdi>** | طبقة <bdi dir="ltr">Access</bdi> + طبقة مدمجة <bdi dir="ltr">Distribution/Core</bdi> للمؤسسات الصغيرة والمتوسطة. |
+| **<bdi dir="ltr">Three-Tier</bdi>** | <bdi dir="ltr">Access</bdi> (اتصال المستخدمين) ← <bdi dir="ltr">Distribution</bdi> (التوجيه والسياسات) ← <bdi dir="ltr">Core</bdi> (نقل فائق السرعة دون تبطيء بالسياسات). |
+| **<bdi dir="ltr">Spine-Leaf</bdi>** | معمارية مراكز البيانات (<bdi dir="ltr">Data Center</bdi>): يتصل كل <bdi dir="ltr">Leaf</bdi> بجميع <bdi dir="ltr">Spines</bdi> (دون ربط `Leaf–Leaf` أو `Spine–Spine`) لضمان تأخير ثابت وموحد لحركة <bdi dir="ltr">East-West</bdi>. |
+| **<bdi dir="ltr">WAN / SOHO / Cloud</bdi>** | ربط الفروع المتباعدة (<bdi dir="ltr">WAN</bdi>)، المكاتب المنزلية (<bdi dir="ltr">SOHO</bdi>)، والاختيار بين البنية المحلية (<bdi dir="ltr">On-Premise</bdi>) والسحابة (<bdi dir="ltr">Cloud</bdi>). |
