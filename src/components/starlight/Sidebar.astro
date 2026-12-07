@@ -10,6 +10,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
       تثبيت التطبيق للعمل بدون إنترنت
     </button>
   </div>
+  <div class="ccna-offline-status" aria-live="polite" hidden></div>
   <DefaultSidebar />
 </div>
 
@@ -67,7 +68,6 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
     });
   }
 
-  // Register Offline PWA Service Worker & handle Install App prompt
   interface BeforeInstallPromptEvent extends Event {
     prompt(): Promise<void>;
     userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
@@ -77,12 +77,36 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
     const host = document.querySelector<HTMLElement>('.ccna-sidebar-host');
     const basePath = host?.dataset.basePath ?? '';
     const swUrl = `${basePath}/sw.js`;
+    const statusEl = document.querySelector<HTMLElement>('.ccna-offline-status');
+
+    const setStatus = (text: string, isReady: boolean) => {
+      if (!statusEl) return;
+      statusEl.hidden = false;
+      statusEl.textContent = text;
+      statusEl.classList.toggle('is-ready', isReady);
+    };
 
     if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', (event: MessageEvent) => {
+        const data = event.data as { type?: string } | null;
+        if (data?.type === 'CCNA_OFFLINE_READY') {
+          setStatus('جاهز للعمل بدون إنترنت ✓ (جميع الصفحات محفوظة)', true);
+        }
+      });
+
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register(swUrl).catch(() => {
-          // Ignore registration errors in restricted dev contexts
-        });
+        navigator.serviceWorker
+          .register(swUrl)
+          .then((registration) => {
+            if (registration.installing) {
+              setStatus('جارٍ تنزيل جميع صفحات الموقع للعمل بدون إنترنت...', false);
+            } else if (registration.active) {
+              setStatus('جاهز للعمل بدون إنترنت ✓ (جميع الصفحات محفوظة)', true);
+            }
+          })
+          .catch(() => {
+            // Ignore registration errors in restricted contexts
+          });
       });
     }
 
@@ -125,7 +149,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
   }
 
   .ccna-pwa-install-wrap {
-    margin-block-end: 0.75rem;
+    margin-block-end: 0.5rem;
   }
 
   .ccna-pwa-install-btn {
@@ -145,5 +169,22 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
   .ccna-pwa-install-btn:hover {
     background: var(--ccna-accent);
     color: var(--ccna-surface);
+  }
+
+  .ccna-offline-status {
+    margin-block-end: 0.75rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--ccna-border);
+    background: var(--ccna-surface);
+    color: var(--ccna-text-muted);
+    font-size: 0.76rem;
+    text-align: center;
+  }
+
+  .ccna-offline-status.is-ready {
+    border-color: var(--ccna-success);
+    color: var(--ccna-success);
+    font-weight: 600;
   }
 </style>
