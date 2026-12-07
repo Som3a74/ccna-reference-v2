@@ -51,6 +51,13 @@ export default defineConfig({
           },
         },
         {
+          tag: 'link',
+          attrs: {
+            rel: 'apple-touch-icon',
+            href: `${normalizedBase}/icons/icon-192.png`,
+          },
+        },
+        {
           tag: 'meta',
           attrs: {
             name: 'color-scheme',

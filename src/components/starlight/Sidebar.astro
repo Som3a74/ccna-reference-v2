@@ -5,6 +5,11 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <div class="ccna-sidebar-host" data-base-path={basePath}>
+  <div class="ccna-pwa-install-wrap" hidden>
+    <button type="button" class="ccna-pwa-install-btn">
+      تثبيت التطبيق للعمل بدون إنترنت
+    </button>
+  </div>
   <DefaultSidebar />
 </div>
 
@@ -62,8 +67,54 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
     });
   }
 
+  // Register Offline PWA Service Worker & handle Install App prompt
+  interface BeforeInstallPromptEvent extends Event {
+    prompt(): Promise<void>;
+    userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+  }
+
+  function initPwa(): void {
+    const host = document.querySelector<HTMLElement>('.ccna-sidebar-host');
+    const basePath = host?.dataset.basePath ?? '';
+    const swUrl = `${basePath}/sw.js`;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register(swUrl).catch(() => {
+          // Ignore registration errors in restricted dev contexts
+        });
+      });
+    }
+
+    let deferredPrompt: BeforeInstallPromptEvent | null = null;
+    const installWrap = document.querySelector<HTMLElement>('.ccna-pwa-install-wrap');
+    const installBtn = document.querySelector<HTMLButtonElement>('.ccna-pwa-install-btn');
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      deferredPrompt = event as BeforeInstallPromptEvent;
+      if (installWrap) installWrap.hidden = false;
+    });
+
+    installBtn?.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      await deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if (choice.outcome === 'accepted' && installWrap) {
+        installWrap.hidden = true;
+      }
+      deferredPrompt = null;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      if (installWrap) installWrap.hidden = true;
+      deferredPrompt = null;
+    });
+  }
+
   updateSidebarCheckmarks();
   window.addEventListener('ccna-progress-updated', updateSidebarCheckmarks);
+  initPwa();
 </script>
 
 <style is:global>
@@ -71,5 +122,28 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
     color: var(--ccna-success);
     font-weight: 700;
     margin-inline-start: 0.35rem;
+  }
+
+  .ccna-pwa-install-wrap {
+    margin-block-end: 0.75rem;
+  }
+
+  .ccna-pwa-install-btn {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1.5px solid var(--ccna-accent);
+    background: var(--ccna-accent-soft);
+    color: var(--ccna-accent);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .ccna-pwa-install-btn:hover {
+    background: var(--ccna-accent);
+    color: var(--ccna-surface);
   }
 </style>
