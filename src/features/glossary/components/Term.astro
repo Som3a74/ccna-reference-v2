@@ -56,7 +56,7 @@ const displayTerm = label ?? entry.term;
     inset-inline-start: 50%;
     transform: translateX(50%);
     z-index: 40;
-    width: min(20rem, 80vw);
+    width: min(20rem, calc(100dvw - 2rem));
     padding: 0.65rem 0.85rem;
     border-radius: 0.5rem;
     border: 1px solid var(--ccna-border);
@@ -72,6 +72,17 @@ const displayTerm = label ?? entry.term;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+  }
+
+  @media (max-width: 40rem) {
+    .ccna-term-tooltip {
+      position: fixed;
+      inset-block-end: max(0.85rem, env(safe-area-inset-bottom, 0px));
+      inset-inline: 0.85rem;
+      transform: none;
+      width: auto;
+      max-inline-size: calc(100dvw - 1.7rem);
+    }
   }
 
   .ccna-term-wrapper:hover .ccna-term-tooltip,

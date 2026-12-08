@@ -1,6 +1,6 @@
 .ccna-ipv6-box {
   margin-block: 1.5rem;
-  padding: 1.25rem;
+  padding: clamp(0.75rem, 0.5rem + 1.5vw, 1.25rem);
   border-radius: 0.75rem;
   border: 1px solid var(--ccna-border);
   background: var(--ccna-surface-elevated);
@@ -54,6 +54,8 @@
 }
 
 .ccna-ipv6-field input {
+  width: 100%;
+  min-width: 0;
   padding: 0.5rem 0.75rem;
   border-radius: 0.45rem;
   border: 1.5px solid var(--ccna-border);
@@ -65,7 +67,7 @@
 
 .ccna-ipv6-results {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 0.65rem;
 }
 

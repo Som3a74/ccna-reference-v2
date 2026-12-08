@@ -1,6 +1,6 @@
 .ccna-natacl-viz {
   margin-block: 1.5rem;
-  padding: 1.25rem;
+  padding: clamp(0.75rem, 0.5rem + 1.5vw, 1.25rem);
   border-radius: 0.75rem;
   border: 1px solid var(--ccna-border);
   background: var(--ccna-surface-elevated);
@@ -35,7 +35,7 @@
 
 .ccna-acl-controls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
   gap: 0.7rem;
   margin-bottom: 0.9rem;
 }
@@ -49,6 +49,8 @@
 
 .ccna-acl-field input,
 .ccna-acl-field select {
+  width: 100%;
+  min-width: 0;
   padding: 0.42rem 0.65rem;
   border-radius: 0.4rem;
   border: 1px solid var(--ccna-border);

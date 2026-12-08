@@ -67,6 +67,243 @@
 html[dir='rtl'] body {
   line-height: 1.85;
   text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+
+/* Fluid responsive headings (max <= 2.5x min for WCAG 1.4.4 zoom compliance) */
+:root {
+  --sl-text-h1: clamp(1.55rem, 1.15rem + 1.8vw, 2.5rem);
+  --sl-text-h2: clamp(1.3rem, 1.05rem + 1.1vw, 1.95rem);
+  --sl-text-h3: clamp(1.12rem, 0.98rem + 0.65vw, 1.5rem);
+  --sl-text-h4: clamp(1rem, 0.92rem + 0.4vw, 1.25rem);
+  --sl-nav-height: 3.5rem;
+  --sl-nav-pad-x: 0.75rem;
+  --sl-nav-pad-y: 0.5rem;
+  --sl-nav-gap: 0.5rem;
+  --sl-menu-button-size: 2.25rem;
+  --sl-content-pad-x: 0.9rem;
+}
+
+@media (min-width: 30rem) {
+  :root {
+    --sl-nav-pad-x: 1rem;
+    --sl-nav-gap: 0.75rem;
+    --sl-menu-button-size: 2.35rem;
+    --sl-content-pad-x: 1.1rem;
+  }
+}
+
+@media (min-width: 50rem) {
+  :root {
+    --sl-nav-height: 4rem;
+    --sl-nav-pad-x: 1.5rem;
+    --sl-nav-pad-y: 0.75rem;
+    --sl-nav-gap: 1rem;
+  }
+}
+
+@media (min-width: 72rem) {
+  :root {
+    --sl-content-pad-x: 1.5rem;
+  }
+}
+
+/* Dynamic viewport heights to avoid mobile browser bar jumps */
+.page {
+  min-height: 100dvh;
+}
+
+/* ==========================================================================
+   Responsive Header, Search, Mobile Menu & Mobile TOC Alignment
+   ========================================================================== */
+
+header.header {
+  padding-inline: var(--sl-nav-pad-x);
+  padding-block: var(--sl-nav-pad-y);
+}
+
+:root[data-has-sidebar] header.header {
+  padding-inline-end: calc(var(--sl-nav-pad-x) + var(--sl-menu-button-size) + 0.45rem);
+}
+
+@media (min-width: 50rem) {
+  :root[data-has-sidebar] header.header {
+    padding-inline-end: var(--sl-nav-pad-x);
+  }
+}
+
+/* Unified sleek icon buttons for Search & Mobile Menu on < 50rem */
+@media (max-width: 49.999rem) {
+  header.header site-search button[data-open-modal] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--sl-menu-button-size);
+    height: var(--sl-menu-button-size);
+    padding: 0;
+    border-radius: 0.5rem;
+    border: 1px solid var(--ccna-border);
+    background-color: var(--ccna-surface);
+    color: var(--ccna-text-primary);
+    font-size: 1.05rem;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  header.header site-search button[data-open-modal]:hover,
+  header.header site-search button[data-open-modal]:focus-visible {
+    border-color: var(--ccna-accent);
+    color: var(--ccna-accent);
+  }
+}
+
+starlight-menu-button button {
+  top: calc((var(--sl-nav-height) - var(--sl-menu-button-size)) / 2);
+  inset-inline-end: var(--sl-nav-pad-x);
+  width: var(--sl-menu-button-size);
+  height: var(--sl-menu-button-size);
+  padding: 0.45rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--ccna-border);
+  background-color: var(--ccna-surface);
+  color: var(--ccna-text-primary);
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+starlight-menu-button button:hover,
+starlight-menu-button button:focus-visible {
+  border-color: var(--ccna-accent);
+  color: var(--ccna-accent);
+}
+
+starlight-menu-button[aria-expanded='true'] button,
+:root[data-theme='light'] starlight-menu-button[aria-expanded='true'] button {
+  border-color: var(--ccna-accent);
+  background-color: var(--ccna-accent-soft);
+  color: var(--ccna-accent);
+}
+
+:root[data-theme='light'] starlight-menu-button button {
+  background-color: var(--ccna-surface);
+  color: var(--ccna-text-primary);
+}
+
+/* Mobile Table of Contents bar polish on narrow screens */
+mobile-starlight-toc summary {
+  padding-inline: var(--sl-nav-pad-x);
+  gap: 0.5rem;
+}
+
+mobile-starlight-toc .toggle {
+  gap: 0.5rem;
+  padding-inline: 0.65rem 0.5rem;
+  font-size: 0.8rem;
+}
+
+mobile-starlight-toc .display-current {
+  min-width: 0;
+  font-size: 0.82rem;
+}
+
+mobile-starlight-toc .dropdown {
+  max-height: calc(85dvh - var(--sl-nav-height) - var(--sl-mobile-toc-height));
+}
+
+/* Fix Pagefind search modal RTL icon, padding & narrow-screen overflow */
+html[dir='rtl'] #starlight__search .pagefind-ui__form::before {
+  left: auto;
+  inset-inline-start: calc(16px * var(--pagefind-ui-scale));
+}
+
+html[dir='rtl'] #starlight__search .pagefind-ui__search-input {
+  padding-block: 0;
+  padding-inline-start: calc(46px * var(--pagefind-ui-scale));
+  padding-inline-end: calc(56px * var(--pagefind-ui-scale));
+  font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.15rem);
+}
+
+html[dir='rtl'] #starlight__search .pagefind-ui__search-clear {
+  right: auto;
+  inset-inline-end: var(--sl-search-cancel-space);
+}
+
+#starlight__search .pagefind-ui__result-excerpt {
+  min-width: 0;
+}
+
+#starlight__search .pagefind-ui__results-area {
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Global Content Typography, Wrapping & Responsive Safeguards
+   ========================================================================== */
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+.sl-markdown-content p,
+.sl-markdown-content li {
+  text-wrap: pretty;
+}
+
+.sl-markdown-content :where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+/* Fix Starlight RTL markdown <details open> caret direction */
+html[dir='rtl'] .sl-markdown-content details[open] > summary:not(:where(.not-content *))::before {
+  transform: rotateZ(90deg);
+}
+
+/* Responsive markdown tables & code blocks */
+.sl-markdown-content table:not(:where(.not-content *)) {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 36rem) {
+  .content-panel {
+    padding-block: 1.1rem;
+  }
+
+  .sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+    padding: 0.45rem 0.65rem;
+    font-size: 0.88rem;
+  }
+
+  .pagination-links .link-title {
+    font-size: clamp(1rem, 0.9rem + 1vw, 1.35rem);
+  }
+
+  .sl-link-card {
+    padding: 0.85rem;
+  }
+}
+
+/* Ensure touch targets on coarse pointers stay comfortable */
+@media (pointer: coarse) {
+  .ccna-btn,
+  .ccna-preset-btn,
+  .ccna-speed-btn,
+  .ccna-complete-toggle,
+  .ccna-osi-explorer button,
+  .ccna-tcp-tab,
+  .ccna-svc-tab,
+  .ccna-vlan-tab,
+  .ccna-ospf-tab,
+  .ccna-ipv6-tab,
+  .ccna-natacl-tab,
+  .ccna-l2sec-tab,
+  .ccna-rest-tab {
+    min-block-size: 2.5rem;
+  }
 }
 
 /* Inline English technical terms inside Arabic prose */

@@ -1,0 +1,245 @@
+---
+import config from 'virtual:starlight/user-config';
+
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import SiteTitle from './SiteTitle.astro';
+
+const shouldRenderSearch =
+  config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+---
+
+<div class="header ccna-header">
+  <div class="title-wrapper sl-flex">
+    <SiteTitle />
+  </div>
+
+  <div class="ccna-header-actions sl-flex print:hidden">
+    {
+      shouldRenderSearch && (
+        <div class="ccna-search-slot sl-flex">
+          <Search />
+        </div>
+      )
+    }
+
+    <button
+      type="button"
+      class="ccna-mobile-theme-btn md:sl-hidden"
+      aria-label="تبديل المظهر الفاتح والداكن"
+      title="تبديل المظهر"
+    >
+      <svg
+        class="ccna-theme-icon ccna-theme-icon-sun"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2"></path>
+        <path d="M12 20v2"></path>
+        <path d="m4.93 4.93 1.41 1.41"></path>
+        <path d="m17.66 17.66 1.41 1.41"></path>
+        <path d="M2 12h2"></path>
+        <path d="M20 12h2"></path>
+        <path d="m6.34 17.66-1.41 1.41"></path>
+        <path d="m19.07 4.93-1.41 1.41"></path>
+      </svg>
+      <svg
+        class="ccna-theme-icon ccna-theme-icon-moon"
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <ThemeSelect />
+  </div>
+</div>
+
+<script>
+  const THEME_STORAGE_KEY = 'starlight-theme';
+
+  function getActiveTheme(): 'dark' | 'light' {
+    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  }
+
+  function applyTheme(nextTheme: 'dark' | 'light'): void {
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch {
+      // Ignore storage restrictions
+    }
+
+    const themeProvider = (
+      window as Window & {
+        StarlightThemeProvider?: { updatePickers?: (theme?: string) => void };
+      }
+    ).StarlightThemeProvider;
+
+    themeProvider?.updatePickers?.(nextTheme);
+  }
+
+  function initMobileThemeToggle(): void {
+    const toggleBtn = document.querySelector<HTMLButtonElement>('.ccna-mobile-theme-btn');
+    if (!toggleBtn) return;
+
+    const syncLabel = () => {
+      const current = getActiveTheme();
+      const nextLabel =
+        current === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن';
+      toggleBtn.setAttribute('aria-label', nextLabel);
+      toggleBtn.setAttribute('title', nextLabel);
+      toggleBtn.setAttribute('aria-pressed', String(current === 'light'));
+    };
+
+    syncLabel();
+
+    toggleBtn.addEventListener('click', () => {
+      const nextTheme = getActiveTheme() === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      syncLabel();
+    });
+
+    const observer = new MutationObserver(syncLabel);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  }
+
+  initMobileThemeToggle();
+</script>
+
+<style>
+  @layer starlight.core {
+    .ccna-header {
+      display: flex;
+      gap: var(--sl-nav-gap);
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+      min-width: 0;
+    }
+
+    .title-wrapper {
+      overflow: clip;
+      padding: 0.2rem;
+      margin: -0.2rem;
+      min-width: 0;
+      flex: 1 1 auto;
+      align-items: center;
+    }
+
+    .ccna-header-actions {
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .ccna-search-slot {
+      align-items: center;
+      min-width: 0;
+    }
+
+    .ccna-mobile-theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--sl-menu-button-size);
+      height: var(--sl-menu-button-size);
+      padding: 0;
+      border-radius: 0.5rem;
+      border: 1px solid var(--ccna-border);
+      background: var(--ccna-surface);
+      color: var(--ccna-text-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ccna-mobile-theme-btn:hover,
+    .ccna-mobile-theme-btn:focus-visible {
+      border-color: var(--ccna-accent);
+      color: var(--ccna-accent);
+    }
+
+    .ccna-theme-icon-moon {
+      display: none;
+    }
+
+    :global([data-theme='light']) .ccna-theme-icon-sun {
+      display: none;
+    }
+
+    :global([data-theme='light']) .ccna-theme-icon-moon {
+      display: block;
+    }
+
+    .right-group {
+      gap: 0.75rem;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 50rem) {
+      :global(:root[data-has-sidebar]) {
+        --__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
+      }
+      :global(:root:not([data-has-toc])) {
+        --__toc-width: 0rem;
+      }
+
+      .ccna-header {
+        --__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
+        --__main-column-fr: calc(
+          (
+              100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
+                (2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
+                var(--sl-content-width)
+            ) / 2
+        );
+        display: grid;
+        grid-template-columns:
+          minmax(
+            calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))),
+            auto
+          )
+          minmax(0, 1fr)
+          auto;
+        align-items: center;
+      }
+
+      .title-wrapper {
+        flex: initial;
+      }
+
+      .ccna-header-actions {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .ccna-search-slot {
+        width: 100%;
+      }
+    }
+  }
+</style>

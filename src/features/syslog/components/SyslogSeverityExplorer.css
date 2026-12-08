@@ -1,12 +1,13 @@
 .ccna-syslog-viz {
   margin-block: 1.5rem;
-  padding: 1.25rem;
+  padding: clamp(0.75rem, 0.5rem + 1.5vw, 1.25rem);
   border-radius: 0.75rem;
   border: 1px solid var(--ccna-border);
   background: var(--ccna-surface-elevated);
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+  container-type: inline-size;
 }
 
 .ccna-syslog-head {
@@ -25,6 +26,7 @@
   background: var(--ccna-surface);
   color: var(--ccna-text-primary);
   font-family: var(--sl-font-mono);
+  max-width: 100%;
 }
 
 .ccna-syslog-list {
@@ -35,14 +37,29 @@
 
 .ccna-syslog-row {
   display: grid;
-  grid-template-columns: 140px 1fr auto;
-  gap: 0.35rem 0.75rem;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'num flag'
+    'desc desc'
+    'sample sample';
+  gap: 0.3rem 0.65rem;
   align-items: center;
-  padding: 0.55rem 0.8rem;
+  padding: 0.55rem 0.75rem;
   border-radius: 0.45rem;
   border: 1px solid var(--ccna-border);
   background: var(--ccna-surface);
   font-size: 0.83rem;
+}
+
+@container (min-width: 32rem) {
+  .ccna-syslog-row {
+    grid-template-columns: 140px 1fr auto;
+    grid-template-areas:
+      'num desc flag'
+      'sample sample sample';
+    gap: 0.35rem 0.75rem;
+    padding: 0.55rem 0.8rem;
+  }
 }
 
 .ccna-syslog-row.is-logged {
@@ -54,18 +71,26 @@
 }
 
 .ccna-syslog-num {
+  grid-area: num;
   font-family: var(--sl-font-mono);
   font-weight: 700;
   color: var(--ccna-accent);
 }
 
+.ccna-syslog-desc {
+  grid-area: desc;
+}
+
 .ccna-syslog-sample {
-  grid-column: 1 / -1;
+  grid-area: sample;
   font-size: 0.76rem;
   color: var(--ccna-text-muted);
+  overflow-wrap: anywhere;
 }
 
 .ccna-syslog-flag {
+  grid-area: flag;
   font-weight: 700;
   font-size: 0.78rem;
+  white-space: nowrap;
 }
